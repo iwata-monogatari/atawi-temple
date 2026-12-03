@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（163本）
+## ブログ｜大石浩之のお寺ノート（164本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 仏像の見分け方｜如来・菩薩・明王・天部の4種類（2026-12-03）: https://temple.atawi.link/blog/20261203-butsuzo-miwakekata-iwata/
 - 位牌とは｜戒名を記す木の札と仏壇での役割（2026-12-02）: https://temple.atawi.link/blog/20261202-ihai-toha-iwata/
 - 六地蔵とは｜六道のどこへ行っても救う6体の地蔵（2026-12-01）: https://temple.atawi.link/blog/20261201-rokujizo-iwata/
 - 回向とは｜功徳を振り向ける法要の締めの言葉（2026-11-30）: https://temple.atawi.link/blog/20261130-ekou-toha-iwata/
@@ -48,7 +49,6 @@
 - お彼岸の数え方｜彼岸入り・中日・彼岸明けの決まり方（2026-11-18）: https://temple.atawi.link/blog/20261118-higan-hairi-ake-iwata/
 - 四十九日法要の準備｜満中陰の数え方と当日の段取り（2026-11-17）: https://temple.atawi.link/blog/20261117-shijukunichi-houyou-junbi-iwata/
 - 施餓鬼会と棚経の違い｜お盆に寺と家で営む2つの供養（2026-11-16）: https://temple.atawi.link/blog/20261116-segaki-tanagyo-obon-iwata/
-- 焼香の回数は宗派で違う｜1回・2回・決まりなしの分かれ方（2026-11-14）: https://temple.atawi.link/blog/20261114-shoko-kaisu-shuha-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-02 時点・全896ページ）
+（2026-12-03 時点・全897ページ）
