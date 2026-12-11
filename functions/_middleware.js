@@ -1,3 +1,4 @@
+import {withNetwork} from '../shared/site-network/network-directory.mjs';
 const FOOTER_PATH = "/partials/footer.html";
 const LEGACY_PATHS = new Map([
   ["/contact", "/correction/"],
@@ -10,7 +11,7 @@ const LEGACY_PATHS = new Map([
   ["/topics/dan/ridan-jitsumu", "/guide/danka/"],
 ]);
 
-export async function onRequest(context) {
+async function onRequestOriginal(context) {
   const url = new URL(context.request.url);
   let pathname = url.pathname;
   try {
@@ -56,4 +57,8 @@ export async function onRequest(context) {
       },
     })
     .transform(response);
+}
+
+export async function onRequest(context) {
+  return withNetwork(context, () => onRequestOriginal(context));
 }
