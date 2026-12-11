@@ -132,7 +132,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/blog/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://temple.atawi.link/blog/20261211-goshuin-iwata/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
