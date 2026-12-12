@@ -5,8 +5,18 @@
   <link>https://temple.atawi.link/blog/</link>
   <description>菩提寺・法要・墓じまい・実家じまいの相談を磐田市で受けている大石浩之（不動産業・宅地建物取引士）が、現場で見たことを書いているブログです。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0900</lastBuildDate>
   <atom:link href="https://temple.atawi.link/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>鐘楼とは｜梵鐘を吊す建物の見方と名鐘楼</title>
+    <link>https://temple.atawi.link/blog/20261212-shoro-iwata/</link>
+    <guid isPermaLink="true">https://temple.atawi.link/blog/20261212-shoro-iwata/</guid>
+    <description>鐘楼は寺院で梵鐘を吊す建物です。壁のある袴腰と壁のない吹放ちの2つの形があり、東大寺鐘楼は1207年から1210年に栄西が再建した国宝、知恩院大鐘楼は1678年建立です。磐田の宣光寺梵鐘と遠江国分寺跡とあわせて整理します。</description>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+    <author>oishi@ATAWI TEMPLE (大石浩之)</author>
+    <category>拝観</category>
+    <category>寺の行事</category>
+  </item>
   <item>
     <title>御朱印とは｜納経の証と参拝の記録、いただき方</title>
     <link>https://temple.atawi.link/blog/20261211-goshuin-iwata/</link>
@@ -523,17 +533,6 @@
     <category>菩提寺</category>
     <category>実家整理</category>
     <category>法要</category>
-  </item>
-  <item>
-    <title>法事の香典の郵送方法｜磐田の実家を離れた後に</title>
-    <link>https://temple.atawi.link/blog/20261028-houji-kouden-yusou-iwata/</link>
-    <guid isPermaLink="true">https://temple.atawi.link/blog/20261028-houji-kouden-yusou-iwata/</guid>
-    <description>法事の香典を郵送する前に、施主が受け取れる住所を確認します。磐田の実家を離れた家族へ、現金書留の準備、祝日の配達、発送後の記録を家の整理と分けて説明します。</description>
-    <pubDate>Wed, 28 Oct 2026 09:00:00 +0900</pubDate>
-    <author>oishi@ATAWI TEMPLE (大石浩之)</author>
-    <category>法事</category>
-    <category>実家整理</category>
-    <category>郵送</category>
   </item>
 </channel>
 </rss>
