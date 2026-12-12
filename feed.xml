@@ -5,8 +5,18 @@
   <link>https://temple.atawi.link/blog/</link>
   <description>菩提寺・法要・墓じまい・実家じまいの相談を磐田市で受けている大石浩之（不動産業・宅地建物取引士）が、現場で見たことを書いているブログです。</description>
   <language>ja</language>
-  <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0900</lastBuildDate>
   <atom:link href="https://temple.atawi.link/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>七堂伽藍とは｜寺の7つの建物と禅・奈良の並べ方</title>
+    <link>https://temple.atawi.link/blog/20261213-shichido-garan-iwata/</link>
+    <guid isPermaLink="true">https://temple.atawi.link/blog/20261213-shichido-garan-iwata/</guid>
+    <description>七堂伽藍は寺院に必要な7つの建物がそろった状態です。奈良の七堂は本堂・塔・講堂・鐘楼・食堂・僧房・経蔵、禅の七堂は仏殿・法堂・庫裏・僧堂・山門・東司・浴室です。塔から仏殿へ中心が移った理由と、磐田の国分寺跡・曹洞宗の寺での読み方を整理します。</description>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+    <author>oishi@ATAWI TEMPLE (大石浩之)</author>
+    <category>拝観</category>
+    <category>寺の行事</category>
+  </item>
   <item>
     <title>鐘楼とは｜梵鐘を吊す建物の見方と名鐘楼</title>
     <link>https://temple.atawi.link/blog/20261212-shoro-iwata/</link>
@@ -522,17 +532,6 @@
     <category>墓の管理</category>
     <category>実家売却</category>
     <category>遠方の家族</category>
-  </item>
-  <item>
-    <title>お寺は年末年始に休み？磐田の実家整理で確認</title>
-    <link>https://temple.atawi.link/blog/20261030-otera-nenmatsu-nenshi-yasumi-iwata/</link>
-    <guid isPermaLink="true">https://temple.atawi.link/blog/20261030-otera-nenmatsu-nenshi-yasumi-iwata/</guid>
-    <description>お寺の年末年始の休みは宗派・寺院・地域で異なります。遍照尊院の案内を例に、実家整理と菩提寺への相談の段取りを考えます。</description>
-    <pubDate>Fri, 30 Oct 2026 09:00:00 +0900</pubDate>
-    <author>oishi@ATAWI TEMPLE (大石浩之)</author>
-    <category>菩提寺</category>
-    <category>実家整理</category>
-    <category>法要</category>
   </item>
 </channel>
 </rss>
