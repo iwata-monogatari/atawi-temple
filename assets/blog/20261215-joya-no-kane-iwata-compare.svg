@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="sans-serif">
+<rect width="1200" height="675" fill="#17203a"/>
+<text x="60" y="80" font-size="40" font-weight="bold" fill="#ffffff">除夜の鐘 袋井3寺の時刻（前回2025/12/31）</text>
+<g font-size="30" fill="#ffffff">
+<text x="60" y="170">法多山</text><text x="60" y="280">可睡斎</text><text x="60" y="390">油山寺</text>
+</g>
+<g font-size="26">
+<rect x="260" y="125" width="300" height="56" rx="10" fill="#c98a2d"/><text x="280" y="162" fill="#fff">22:30 整理券配布</text>
+<rect x="580" y="125" width="300" height="56" rx="10" fill="#7a4a21"/><text x="600" y="162" fill="#fff">23:00 鐘撞き開始</text>
+<rect x="360" y="235" width="300" height="56" rx="10" fill="#c98a2d"/><text x="380" y="272" fill="#fff">23:00頃 整理券配布</text>
+<rect x="680" y="235" width="300" height="56" rx="10" fill="#7a4a21"/><text x="700" y="272" fill="#fff">23:30頃 開始</text>
+<rect x="680" y="345" width="440" height="56" rx="10" fill="#2e6b4f"/><text x="700" y="382" fill="#fff">23:30〜1:00 一般参加無料</text>
+</g>
+<text x="60" y="500" font-size="28" fill="#ffd98a">磐田市内：公式一覧に除夜の鐘の寺の掲載なし（神社2件のみ）</text>
+<text x="60" y="560" font-size="26" fill="#cfd6ea">駐車場 法多山 約1,600台／可睡斎 約300台／油山寺 約200台</text>
+<text x="60" y="620" font-size="24" fill="#9aa6c4">出典：浜松市観光インフォメーションセンター一覧（2025年12月13日現在）ほか。当年案内で再確認を。</text>
+</svg>
