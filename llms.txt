@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（177本）
+## ブログ｜大石浩之のお寺ノート（178本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 合格祈願はいつ受ける｜共通テスト31日前の逆算（2026-12-16）: https://temple.atawi.link/blog/20261216-goukaku-kigan-iwata/
 - 2027年の厄年は誰｜法多山・油山寺の祈祷料（2026-12-15）: https://temple.atawi.link/blog/20261215-yakudoshi-2027-iwata/
 - 磐田・袋井の除夜の鐘2026｜法多山・可睡斎・油山寺の確認先（2026-12-15）: https://temple.atawi.link/blog/20261215-joya-no-kane-iwata/
 - 五重塔とは｜心柱と相輪、磐田の七重塔跡の大きさ（2026-12-14）: https://temple.atawi.link/blog/20261214-gojunoto-iwata/
@@ -48,7 +49,6 @@
 - 回向とは｜功徳を振り向ける法要の締めの言葉（2026-11-30）: https://temple.atawi.link/blog/20261130-ekou-toha-iwata/
 - 大般若会とは｜600巻を転読し祈る新春の法要（2026-11-29）: https://temple.atawi.link/blog/20261129-daihannya-tendoku-iwata/
 - 施餓鬼法要とは｜餓鬼へ施す供養の由来と壇の設え（2026-11-28）: https://temple.atawi.link/blog/20261128-segaki-hoyo-iwata/
-- 塔婆とは｜法要で立てる意味と卒塔婆の形（2026-11-27）: https://temple.atawi.link/blog/20261127-toba-sotoba-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-15 時点・全910ページ）
+（2026-12-16 時点・全911ページ）
