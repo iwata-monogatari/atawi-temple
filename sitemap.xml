@@ -132,7 +132,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/blog/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://temple.atawi.link/blog/20261217-anzan-kigan-iwata/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
