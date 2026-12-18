@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（179本）
+## ブログ｜大石浩之のお寺ノート（180本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 古いお守りの納め先｜法多山24時間・他寺社も可（2026-12-18）: https://temple.atawi.link/blog/20261218-furui-omamori-iwata/
 - 安産祈願はいつ受ける｜戌の日12月26日と1月31日（2026-12-17）: https://temple.atawi.link/blog/20261217-anzan-kigan-iwata/
 - 合格祈願はいつ受ける｜共通テスト31日前の逆算（2026-12-16）: https://temple.atawi.link/blog/20261216-goukaku-kigan-iwata/
 - 2027年の厄年は誰｜法多山・油山寺の祈祷料（2026-12-15）: https://temple.atawi.link/blog/20261215-yakudoshi-2027-iwata/
@@ -48,7 +49,6 @@
 - 位牌とは｜戒名を記す木の札と仏壇での役割（2026-12-02）: https://temple.atawi.link/blog/20261202-ihai-toha-iwata/
 - 六地蔵とは｜六道のどこへ行っても救う6体の地蔵（2026-12-01）: https://temple.atawi.link/blog/20261201-rokujizo-iwata/
 - 回向とは｜功徳を振り向ける法要の締めの言葉（2026-11-30）: https://temple.atawi.link/blog/20261130-ekou-toha-iwata/
-- 大般若会とは｜600巻を転読し祈る新春の法要（2026-11-29）: https://temple.atawi.link/blog/20261129-daihannya-tendoku-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-17 時点・全912ページ）
+（2026-12-18 時点・全913ページ）
