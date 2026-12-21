@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#fdf8ef"/>
+<text x="60" y="70" font-size="40" font-weight="bold" fill="#3a2a1a">可睡斎 拝観＋御朱印の金額比較（大人1名）</text>
+<g font-size="30" fill="#3a2a1a">
+<rect x="60" y="120" width="1080" height="105" rx="14" fill="#fff" stroke="#c9a86a" stroke-width="3"/>
+<text x="90" y="165">現地払い：拝観志納金700円＋御朱印代300円</text>
+<text x="90" y="210" font-weight="bold">合計 1,000円（御朱印受付は17:00まで）</text>
+<rect x="60" y="250" width="1080" height="105" rx="14" fill="#fff" stroke="#8a4b2a" stroke-width="3"/>
+<text x="90" y="295">JR東海プラン：拝観料＋特別御朱印（書置き）</text>
+<text x="90" y="340" font-weight="bold">900円（現地より100円安い／引換は萬松閣16:00まで）</text>
+<rect x="60" y="380" width="1080" height="105" rx="14" fill="#fff3e0" stroke="#b3541e" stroke-width="3"/>
+<text x="90" y="425">10％割引クーポン適用時（12月24日予約分まで）</text>
+<text x="90" y="470" font-weight="bold">810円（現地との差190円／出発日条件は予約画面で確認）</text>
+</g>
+<text x="60" y="535" font-size="24" fill="#6b5a44">拝観だけなら現地700円がプランより200円安い。小学生以下無料（プランは大人のみ設定）。</text>
+</svg>
