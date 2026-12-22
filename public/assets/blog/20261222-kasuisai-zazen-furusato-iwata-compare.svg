@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+<rect width="1200" height="640" fill="#fdf8ef"/>
+<text x="60" y="70" font-size="40" font-weight="bold" fill="#3a2a1a">可睡斎 坐禅宿泊 寄付78,000円の自己負担の目安</text>
+<g font-size="28" fill="#3a2a1a">
+<rect x="60" y="110" width="1080" height="88" rx="14" fill="#fff" stroke="#8a4b2a" stroke-width="3"/>
+<text x="90" y="150">控除上限の残り 78,000円以上</text>
+<text x="90" y="188" font-weight="bold">自己負担の目安 2,000円</text>
+<rect x="60" y="212" width="1080" height="88" rx="14" fill="#fff" stroke="#c9a86a" stroke-width="3"/>
+<text x="90" y="252">控除上限の残り 71,000円</text>
+<text x="90" y="290" font-weight="bold">自己負担の目安 9,000円（志納金が2名合計9,000円なら分岐点）</text>
+<rect x="60" y="314" width="1080" height="88" rx="14" fill="#fff3e0" stroke="#b3541e" stroke-width="3"/>
+<text x="90" y="354">控除上限の残り 62,000円</text>
+<text x="90" y="392" font-weight="bold">自己負担の目安 18,000円（志納金が1名9,000円×2名なら分岐点）</text>
+<rect x="60" y="416" width="1080" height="88" rx="14" fill="#fff" stroke="#c9a86a" stroke-width="3"/>
+<text x="90" y="456">控除上限の残り 50,000円</text>
+<text x="90" y="494" font-weight="bold">自己負担の目安 30,000円（直接18,000円より12,000円高い）</text>
+<rect x="60" y="518" width="1080" height="88" rx="14" fill="#fff" stroke="#8a4b2a" stroke-width="3"/>
+<text x="90" y="558">控除上限の残り 30,000円</text>
+<text x="90" y="596" font-weight="bold">自己負担の目安 50,000円</text>
+</g>
+</svg>
