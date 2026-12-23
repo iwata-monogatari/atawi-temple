@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（184本）
+## ブログ｜大石浩之のお寺ノート（185本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 法多山の護摩祈祷は15時30分まで｜札守りは18時（2026-12-23）: https://temple.atawi.link/blog/20261223-hattasan-goma-uketsuke-iwata/
 - 可睡斎の坐禅宿泊78,000円｜ふるさと納税の分岐点（2026-12-22）: https://temple.atawi.link/blog/20261222-kasuisai-zazen-furusato-iwata/
 - 可睡斎の拝観と特別御朱印900円｜現地1,000円との差（2026-12-21）: https://temple.atawi.link/blog/20261221-kasuisai-jr-plan-iwata/
 - 法多山の正月限定は年内から｜御朱印帳は元日のみ（2026-12-20）: https://temple.atawi.link/blog/20261220-shougatsu-juyohin-nennai-iwata/
@@ -48,7 +49,6 @@
 - 節分会とは｜立春の前日、寺で豆をまく追儺の行事（2026-12-07）: https://temple.atawi.link/blog/20261207-setsubune-iwata/
 - 地蔵盆とは｜8月24日の縁日、子どもが主役の町内の行事（2026-12-06）: https://temple.atawi.link/blog/20261206-jizobon-iwata/
 - 修二会とは｜お水取りとお松明、東大寺二月堂の二週間（2026-12-05）: https://temple.atawi.link/blog/20261205-shunie-omizutori-iwata/
-- 仏名会とは｜12月に三千仏の名を唱え懺悔する法要（2026-12-04）: https://temple.atawi.link/blog/20261204-butsumyoe-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-22 時点・全917ページ）
+（2026-12-23 時点・全918ページ）
