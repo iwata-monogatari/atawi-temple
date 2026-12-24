@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（186本）
+## ブログ｜大石浩之のお寺ノート（187本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 油山寺星祭は1月11日｜2,000円・要事前予約（2026-12-25）: https://temple.atawi.link/blog/20261225-yusanji-hoshimatsuri-iwata/
 - 可睡斎ひなまつり外階段は5日だけ｜元日は館内のみ（2026-12-24）: https://temple.atawi.link/blog/20261224-kasuisai-hina-sotokaidan-iwata/
 - 法多山の護摩祈祷は15時30分まで｜札守りは18時（2026-12-23）: https://temple.atawi.link/blog/20261223-hattasan-goma-uketsuke-iwata/
 - 可睡斎の坐禅宿泊78,000円｜ふるさと納税の分岐点（2026-12-22）: https://temple.atawi.link/blog/20261222-kasuisai-zazen-furusato-iwata/
@@ -39,7 +40,7 @@
 - 安産祈願はいつ受ける｜戌の日12月26日と1月31日（2026-12-17）: https://temple.atawi.link/blog/20261217-anzan-kigan-iwata/
 - 合格祈願はいつ受ける｜共通テスト31日前の逆算（2026-12-16）: https://temple.atawi.link/blog/20261216-goukaku-kigan-iwata/
 - 2027年の厄年は誰｜法多山・油山寺の祈祷料（2026-12-15）: https://temple.atawi.link/blog/20261215-yakudoshi-2027-iwata/
-- 磐田・袋井の除夜の鐘2026｜法多山の整理券は22時30分から（2026-12-15）: https://temple.atawi.link/blog/20261215-joya-no-kane-iwata/
+- 磐田・袋井の除夜の鐘2026｜法多山・可睡斎・油山寺の確認先（2026-12-15）: https://temple.atawi.link/blog/20261215-joya-no-kane-iwata/
 - 五重塔とは｜心柱と相輪、磐田の七重塔跡の大きさ（2026-12-14）: https://temple.atawi.link/blog/20261214-gojunoto-iwata/
 - 七堂伽藍とは｜寺の7つの建物と禅・奈良の並べ方（2026-12-13）: https://temple.atawi.link/blog/20261213-shichido-garan-iwata/
 - 鐘楼とは｜梵鐘を吊す建物の見方と名鐘楼（2026-12-12）: https://temple.atawi.link/blog/20261212-shoro-iwata/
@@ -48,7 +49,6 @@
 - 梵鐘とは｜お寺の鐘の意味と撞き方、名鐘の見方（2026-12-09）: https://temple.atawi.link/blog/20261209-bonsho-iwata/
 - 百箇日とは｜100日目の法要、泣き悲しむ区切り（2026-12-08）: https://temple.atawi.link/blog/20261208-hyakkakunichi-iwata/
 - 節分会とは｜立春の前日、寺で豆をまく追儺の行事（2026-12-07）: https://temple.atawi.link/blog/20261207-setsubune-iwata/
-- 地蔵盆とは｜8月24日の縁日、子どもが主役の町内の行事（2026-12-06）: https://temple.atawi.link/blog/20261206-jizobon-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-24 時点・全919ページ）
+（2026-12-25 時点・全920ページ）

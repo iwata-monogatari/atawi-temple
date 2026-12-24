@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<rect width="1200" height="520" fill="#f7f2e7"/>
+<text x="60" y="70" font-size="40" font-weight="bold" fill="#2b2b2b">油山寺の金額を比べる（公式案内）</text>
+<g font-size="30" fill="#2b2b2b">
+<text x="60" y="150">星祭特別護摩（1月11日・弁当付）</text><rect x="560" y="122" width="80" height="34" fill="#b5452f"/><text x="660" y="150">2,000円</text>
+<text x="60" y="230">通常の個人祈祷 1回</text><rect x="560" y="202" width="120" height="34" fill="#7a6a4f"/><text x="700" y="230">3,000円</text>
+<text x="60" y="310">拝観料（大人1人）</text><rect x="560" y="282" width="12" height="34" fill="#4f6a7a"/><text x="592" y="310">300円</text>
+<text x="60" y="390">特別護摩祈祷（別の行事）</text><rect x="560" y="362" width="500" height="34" fill="#999"/><text x="60" y="455">30,000円＝星祭の15倍。名前が似ているので日付まで言って申し込む</text>
+</g></svg>
