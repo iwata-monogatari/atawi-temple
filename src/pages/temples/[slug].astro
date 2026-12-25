@@ -300,6 +300,8 @@ const deity = historicalDeityDisplay
 const officialSite = dankaInfo?.official_site;
 const officialSiteStatus = officialSite?.status || "未確認";
 const officialSiteLabel = officialSite?.status === "あり" ? "公式サイトあり" : officialSiteStatus;
+const officialPhone = "official_phone" in temple && typeof temple.official_phone === "string" && /^0[0-9-]{9,13}$/.test(temple.official_phone) ? temple.official_phone : null;
+const officialPhoneCheckedAt = "official_phone_checked_at" in temple && typeof temple.official_phone_checked_at === "string" ? temple.official_phone_checked_at : null;
 const phoneStatus = "未確認（公式情報または寺院へご確認ください）";
 const houyouStatus = annualEvents.length > 0
   ? `${annualEvents.length}件の年中行事・法要情報を掲載`
@@ -423,7 +425,7 @@ const showHouyouBridge = true;
             )}
           </dd>
         </div>
-        <div><dt>電話番号</dt><dd class="pending-text">{phoneStatus}</dd></div>
+        <div><dt>電話番号</dt><dd class={!officialPhone ? "pending-text" : undefined}>{officialPhone ? <><a href={`tel:${officialPhone}`}>{officialPhone}</a>（宗派公式公開情報{officialPhoneCheckedAt ? `・${officialPhoneCheckedAt}確認` : ""}）</> : phoneStatus}</dd></div>
         <div><dt>法要・参拝情報</dt><dd class={annualEvents.length > 0 ? "" : "pending-text"}>{houyouStatus}</dd></div>
         <div><dt>駐車場情報</dt><dd class={parkingInfo.startsWith("確認中") ? "pending-text" : ""}>{parkingInfo}</dd></div>
         <div><dt>アクセス・交通手段</dt><dd class={accessInfo.startsWith("確認中") ? "pending-text" : ""}>{accessInfo}</dd></div>
