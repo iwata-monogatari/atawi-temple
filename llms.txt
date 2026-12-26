@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（187本）
+## ブログ｜大石浩之のお寺ノート（188本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 龍潭寺は12月27日まで休観｜28日から700円・EX630円（2026-12-26）: https://temple.atawi.link/blog/20261226-ryotanji-kyukan-iwata/
 - 油山寺星祭は1月11日｜2,000円・要事前予約（2026-12-25）: https://temple.atawi.link/blog/20261225-yusanji-hoshimatsuri-iwata/
 - 可睡斎ひなまつり外階段は5日だけ｜元日は館内のみ（2026-12-24）: https://temple.atawi.link/blog/20261224-kasuisai-hina-sotokaidan-iwata/
 - 法多山の護摩祈祷は15時30分まで｜札守りは18時（2026-12-23）: https://temple.atawi.link/blog/20261223-hattasan-goma-uketsuke-iwata/
@@ -48,7 +49,6 @@
 - 山門とは｜三門・楼門の違いとくぐるときの作法（2026-12-10）: https://temple.atawi.link/blog/20261210-sanmon-iwata/
 - 梵鐘とは｜お寺の鐘の意味と撞き方、名鐘の見方（2026-12-09）: https://temple.atawi.link/blog/20261209-bonsho-iwata/
 - 百箇日とは｜100日目の法要、泣き悲しむ区切り（2026-12-08）: https://temple.atawi.link/blog/20261208-hyakkakunichi-iwata/
-- 節分会とは｜立春の前日、寺で豆をまく追儺の行事（2026-12-07）: https://temple.atawi.link/blog/20261207-setsubune-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-25 時点・全920ページ）
+（2026-12-26 時点・全921ページ）

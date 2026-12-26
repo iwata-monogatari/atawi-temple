@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#f7f2e7"/>
+<text x="60" y="70" font-size="40" font-weight="bold" fill="#2b2b2b">龍潭寺の年末：休観日と料金（公式案内）</text>
+<g font-size="30" fill="#2b2b2b">
+<text x="60" y="150">12月22日〜27日（土日を含む）</text><rect x="620" y="122" width="300" height="34" fill="#999"/><text x="940" y="150">休観</text>
+<text x="60" y="230">12月28日〜31日 9時〜16時</text><rect x="620" y="202" width="200" height="34" fill="#4f6a7a"/><text x="840" y="230">年内4日間</text>
+<text x="60" y="310">拝観料 大人／小中学生</text><text x="620" y="310">700円／300円</text>
+<text x="60" y="390">JR東海EX（大人のみ・カード付）</text><text x="620" y="390">630円（差70円）</text>
+<text x="60" y="480">家族4人：現地2,000円／EX併用1,860円。古い500円案内では600円不足</text>
+</g></svg>
