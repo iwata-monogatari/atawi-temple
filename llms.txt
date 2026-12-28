@@ -20,7 +20,7 @@
 - 特集・読みもの（4本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（189本）
+## ブログ｜大石浩之のお寺ノート（190本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 舘山寺の除夜の鐘は23時40分｜駐車は30分無料（2026-12-28）: https://temple.atawi.link/blog/20261228-kanzanji-joya-chushajo-iwata/
 - 方広寺は12月27日から5日拝観休止｜元日入山無料（2026-12-27）: https://temple.atawi.link/blog/20261227-houkouji-haikan-kyushi-iwata/
 - 龍潭寺は12月27日まで休観｜28日から700円・EX630円（2026-12-26）: https://temple.atawi.link/blog/20261226-ryotanji-kyukan-iwata/
 - 油山寺星祭は1月11日｜2,000円・要事前予約（2026-12-25）: https://temple.atawi.link/blog/20261225-yusanji-hoshimatsuri-iwata/
@@ -48,7 +49,6 @@
 - 鐘楼とは｜梵鐘を吊す建物の見方と名鐘楼（2026-12-12）: https://temple.atawi.link/blog/20261212-shoro-iwata/
 - 御朱印とは｜納経の証と参拝の記録、いただき方（2026-12-11）: https://temple.atawi.link/blog/20261211-goshuin-iwata/
 - 山門とは｜三門・楼門の違いとくぐるときの作法（2026-12-10）: https://temple.atawi.link/blog/20261210-sanmon-iwata/
-- 梵鐘とは｜お寺の鐘の意味と撞き方、名鐘の見方（2026-12-09）: https://temple.atawi.link/blog/20261209-bonsho-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-27 時点・全922ページ）
+（2026-12-28 時点・全923ページ）
