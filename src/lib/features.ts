@@ -1,5 +1,15 @@
 import { tokushuArticles } from "./editorial";
 
+export const hanamatsuri = {
+  slug: "hanamatsuri-2027",
+  category: "令和九年　花まつり特集",
+  title: "2027年 磐田の花まつり（灌仏会）",
+  subtitle: "4月8日（木）はお釈迦さまの誕生を祝う日。花御堂と甘茶の由来、磐田・浜松・袋井・掛川の7寺を紹介します。",
+  description: "2027年の花まつり（灌仏会）は4月8日（木）。磐田市の西光寺・連城寺・醫王寺・宝珠寺を写真で紹介。浜松の頭陀寺の令和9年の日程、袋井の可睡斎と掛川の今瀧寺の例年の行事、甘茶のかけ方、地図と問い合わせ先をまとめました。",
+  updated: "2026-12-29",
+  priority: "",
+};
+
 export const haruHigan = {
   slug: "haru-higan-2027",
   category: "令和九年　春彼岸特集",
@@ -41,4 +51,4 @@ export const hatsumode = {
 };
 
 // 独自レイアウトの年次特集も、通常の読みものと同じ一覧・件数・サイトマップに含める。
-export const features = [haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];
+export const features = [hanamatsuri, haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];

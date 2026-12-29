@@ -1,0 +1,329 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { hanamatsuri } from "../../lib/features";
+import { getTempleBySlug, getVisibleTempleMediaPhotos } from "../../lib/temples";
+import { visitInfo } from "../../lib/visits";
+
+const path = "/tokushu/" + hanamatsuri.slug + "/";
+const url = "https://temple.atawi.link" + path;
+const cover = "/assets/blog/20261124-kanbutsue-hanamatsuri-iwata-cover.webp";
+const map = (address: string, name: string) =>
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("静岡県" + address + " " + name);
+function local(slug: string, file: string) {
+  const temple = getTempleBySlug(slug);
+  const photo = getVisibleTempleMediaPhotos(slug).find(p => p.src.endsWith("/" + file + ".webp"));
+  if (!temple || !photo) throw new Error("寺院・写真を確認してください " + slug);
+  const { phone } = visitInfo(temple);
+  if (!phone) throw new Error("電話番号を確認してください " + slug);
+  return { photo, phone, address:temple.address.replace(/^静岡県/, ""), href:"/temples/" + slug + "/#visit" };
+}
+const iwata = [
+  {
+    ...local("saikoji-mitsuke", "bell-gate"),
+    name:"西光寺", area:"見付", event:"江戸時代の花御堂", when:"4月8日",
+    note:"本堂に飾る小さなお堂は、江戸時代から伝わるもの。生花で彩り、甘茶を供えます。鐘楼門が目印の、見付の東福山西光寺です。",
+    info:"https://www.saikouji.pw/event/#01"
+  },
+  {
+    ...local("renjoji-shingai", "sanmon-view-to-hondo"),
+    name:"連城寺", area:"新貝", event:"誕生仏への甘茶かけ", when:"4月8日",
+    note:"年間行事の名前は「お釈迦様降誕会」。お参りの方も誕生仏に甘茶をかけられます。地図で探すときは新住所の「新貝1丁目29-2」をお使いください。",
+    info:"https://iwata-renjyoji.com/event/"
+  },
+  {
+    ...local("ioji-kamada", "sanmon-front"),
+    name:"醫王寺（医王寺）", area:"鎌田", event:"御厨駅から歩いてお参り", when:"4月8日",
+    note:"JR御厨駅の南口から歩いて約5分です。お寺は、花まつりを含む年間行事に檀家以外の方も参加できると案内しています。",
+    info:"https://www.iouji.net/event/"
+  },
+  {
+    ...local("hojuji-toyoshima", "hojuji-toyoshima-01"),
+    name:"宝珠寺", area:"豊島", event:"日曜日に訪ねたい方へ", when:"4月第2日曜ごろ",
+    note:"花を飾り、甘茶をかけてお祝いします。JR磐田駅から車で約7分です。2027年の開催日と、花祭りの後に催しがあるかはお寺にお尋ねください。",
+    info:"https://housyuuji.com/temple.html"
+  }
+];
+const nearby = [
+  {
+    name:"頭陀寺", area:"浜松市", event:"仏生会（花まつり）", when:"2027年4月8日（木）",
+    note:"令和9年の行事予定で日付が発表されています。例年の案内では午前10時からで、甘茶の接待があり、法会の後に誕生仏に甘茶をかけます。2027年の開始時刻は参拝前にお電話でご確認ください。",
+    address:"浜松市中央区頭陀寺町214", phone:"053-463-8170",
+    info:"https://zudaji.or.jp/about/#m04",
+    news:"https://zudaji.or.jp/category/news/令和九丁未年　頭陀寺　年中行事/"
+  },
+  {
+    name:"可睡斎", area:"袋井市", event:"釈尊降誕会", when:"例年4月8日",
+    note:"年間行事では「釈尊降誕会（出班焼香）」と案内されています。一般の方の参列や甘茶かけの可否は、事前にお確かめください。",
+    address:"袋井市久能2915-1", phone:"0538-42-2121", info:"https://www.kasuisai.or.jp/wp/p53"
+  },
+  {
+    name:"今瀧寺", area:"掛川市", event:"降誕会（花まつり）", when:"例年4月8日",
+    note:"お釈迦さまに甘茶を注いでお祝いします。例年は参拝者への甘茶の接待もあります。当年の時間や参加方法はお寺へ。",
+    address:"掛川市今滝213", phone:"0537-74-5339", info:"https://konryuji.com/event/"
+  }
+];
+const quiz = [
+  ["花で飾った小さなお堂の名前は？", "花御堂（はなみどう）です。お釈迦さまが生まれたと伝わるルンビニーの花園を思い浮かべてみましょう。"],
+  ["誕生仏が空を指しているのは、右手と左手のどっち？", "誕生仏の右手です。左手は地面を指しています。向かい合って、同じポーズをとってみるとわかりやすいですよ。"],
+  ["お釈迦さまのお母さんの夢に出てきた白い動物は？", "白い象です。お母さんの摩耶夫人（まやぶにん）が、お釈迦さまを身ごもるときに夢で見たと伝えられています。"]
+];
+const structuredData = [
+  {
+    "@context":"https://schema.org", "@type":"Article", headline:hanamatsuri.title, description:hanamatsuri.description,
+    mainEntityOfPage:url, datePublished:hanamatsuri.updated, dateModified:hanamatsuri.updated,
+    image:new URL(cover, url).href, inLanguage:"ja", publisher:{"@id":"https://www.fujigaoka-service.co.jp/#organization"}
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement:[["ホーム","/"],["特集・読みもの","/tokushu/"],[hanamatsuri.title,url]].map(([name,href],i)=>({
+      "@type":"ListItem", position:i+1, name, item:new URL(href,url).href
+    }))
+  }
+];
+---
+<BaseLayout title="2027年 花まつり（灌仏会）特集｜磐田と近隣の7寺・甘茶のかけ方｜ATAWI TEMPLE"
+  description={hanamatsuri.description} ogImage={cover} ogType="article"
+  publishedTime={hanamatsuri.updated} modifiedTime={hanamatsuri.updated} structuredData={structuredData}>
+  <article class="hana">
+    <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a>　›　<a href="/tokushu/">特集・読みもの</a>　›　花まつり</nav>
+    <div class="cover">
+      <div class="headline">
+        <p class="edition">令和九年　磐田と遠州</p>
+        <h1>花まつり<span>灌仏会（かんぶつえ）</span></h1>
+        <time datetime="2027-04-08">2027年 <b>4</b>月<b>8</b>日（木）</time>
+        <a class="save" href={path+"20270408.ics"} download="20270408.ics">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3V7M17 3V7M3 10H21M9 15.5H15M12 12.5V18.5" />
+          </svg>
+          4月8日をカレンダーに保存
+        </a>
+      </div>
+      <img src={cover} alt="花で飾った小さなお堂の前で、参拝者がひしゃくを傾けて甘茶を注ぐ様子を描いた挿絵" width="1200" height="675" fetchpriority="high" />
+    </div>
+    <nav class="jump" aria-label="花まつり特集の目次">
+      <a href="#iwata">磐田市内の4寺</a>
+      <a href="#nearby">浜松・袋井・掛川</a>
+      <a href="#amacha">甘茶のかけ方</a>
+      <a href="#quiz">親子でクイズ</a>
+    </nav>
+    <div class="intro">
+      <p>4月8日は、お釈迦さまの誕生をお祝いする日。色とりどりの花で飾った花御堂（はなみどう）に小さなお釈迦さまの像を迎え、甘茶（あまちゃ）を注ぎます。</p>
+      <p>2027年は木曜日です。<a href="#zudaji">浜松の頭陀寺</a>は4月8日の開催を発表しています。日曜日に家族でお参りしたい方は、例年4月の第2日曜ごろに開く<a href="#hojuji">磐田の宝珠寺</a>に日程をお尋ねください。</p>
+      <p class="note">カレンダーには花まつりの日を終日予定（.ics）として保存できます。各寺の開催日や受付時間は個別にご確認ください。</p>
+    </div>
+
+    <section id="iwata">
+      <p class="eyebrow">磐田市　年間行事から</p>
+      <h2>磐田で花まつりを訪ねる</h2>
+      <p>花御堂をじっくり見たい方、甘茶をかけたい方、電車でお参りしたい方へ。市内4寺の例年の様子を紹介します。<strong>2027年の開催日時、一般参加の可否、予約や費用</strong>はお出かけ前に各寺へご確認ください。</p>
+      <div class="temples">
+        {iwata.map(t=>(
+          <div class="temple" id={t.area==="豊島" ? "hojuji" : undefined}>
+            <img src={t.photo.src} alt={t.photo.alt} width="800" height="600" loading="lazy" />
+            <div class="body">
+              <div class="label"><span>{t.area}</span>例年{t.when}</div>
+              <h3>{t.name}</h3>
+              <p class="highlight">{t.event}</p>
+              <p>{t.note}</p>
+              <p class="contact">{t.address}　<a href={"tel:"+t.phone}>{t.phone}</a></p>
+              <div class="links">
+                <a href={t.info} aria-label={t.name+"の公式行事案内"}>公式行事案内</a>
+                <a href={t.href} aria-label={t.name+"の交通・駐車場"}>交通・駐車場</a>
+                <a href={map(t.address,t.name)} aria-label={t.name+"の地図（Googleマップ）"}>地図 ↗</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="nearby">
+      <p class="eyebrow">磐田からひと足のばして</p>
+      <h2>浜松・袋井・掛川の花まつり</h2>
+      <p>お寺によって、仏生会（ぶっしょうえ）や降誕会（ごうたんえ）という名前で案内されることもあります。参拝の際は、当日の受付や費用、申し込みの要否をお確かめください。</p>
+      <div class="near">
+        {nearby.map(t=>(
+          <div class="row" id={t.news ? "zudaji" : undefined}>
+            <div>
+              <span class="area">{t.area}</span>
+              <h3>{t.name}</h3>
+              <p>{t.event}</p>
+            </div>
+            <div>
+              <p class="when">{t.when}{t.news && <span>日程発表済み</span>}</p>
+              <p>{t.note}</p>
+              <p class="contact">{t.address}　<a href={"tel:"+t.phone}>{t.phone}</a></p>
+              <div class="links">
+                {t.news && <a href={t.news}>頭陀寺の令和9年行事</a>}
+                <a href={t.info}>{t.name}の年間行事</a>
+                <a href={map(t.address,t.name)} aria-label={t.name+"の地図（Googleマップ）"}>地図 ↗</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="amacha">
+      <p class="eyebrow">初めてのお参り</p>
+      <h2>花御堂で甘茶をかけるには</h2>
+      <p>お釈迦さまが生まれたとき、空から甘い雨が降り注いだというお話があります。甘茶をかけるのは、その雨になぞらえて誕生を祝うためです。</p>
+      <ol class="steps">
+        <li><h3>花御堂を探す</h3>本堂や境内で、花で飾った小さなお堂を探します。中に立つ小さな像を「誕生仏（たんじょうぶつ）」と呼びます。</li>
+        <li><h3>甘茶をそっと注ぐ</h3>参拝者も甘茶をかけられるお寺では、順番を待ちます。備え付けのひしゃくで甘茶をすくい、誕生仏の頭の上から静かに注ぎます。</li>
+        <li><h3>手を合わせる</h3>ひしゃくを元の場所へ戻し、手を合わせてお祝いします。注ぎ方やお参りの順番に案内があれば、そのお寺の作法に従いましょう。</li>
+      </ol>
+      <p class="note">飲むための甘茶を振る舞うお寺もあります。いただくときは、接待用に用意されたものをどうぞ。</p>
+      <a class="read" href="/blog/20261124-kanbutsue-hanamatsuri-iwata/">甘茶と花御堂の由来をもっと読む　→</a>
+    </section>
+
+    <section id="quiz">
+      <p class="eyebrow">花まつりを知る</p>
+      <h2>親子でクイズ</h2>
+      <p>上の挿絵にヒントがある問題もあります。答えを考えたら、質問を開いてみましょう。</p>
+      {quiz.map(([question,answer],i)=>(
+        <details>
+          <summary><span>問{["一","二","三"][i]}</span>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </section>
+    <aside class="references" aria-label="参考資料と関連ページ">
+      <h2>花まつりの由来と参考資料</h2>
+      <p>確認日　<time datetime={hanamatsuri.updated}>2026年12月29日</time></p>
+      <div class="links">
+        <a href="https://jodo.or.jp/event/kanbutue/">浄土宗「灌仏会」</a>
+        <a href="https://www.chion-in.or.jp/event/event/362/">知恩院「花まつり」</a>
+        <a href="https://www.senso-ji.jp/annual_event/09.html">浅草寺「仏生会・花まつり」</a>
+      </div>
+      <nav class="links" aria-label="関連ページ">
+        <a href="/calendar/?month=4">4月の行事カレンダー</a>
+        <a href="/tokushu/haru-higan-2027/">2027年 春のお彼岸・お墓参り</a>
+        <a href="/tokushu/">特集・読みもの一覧</a>
+      </nav>
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .hana{
+    --teal:#174d48;--rose:#953c50;--paper:#fffcf6;--line:#dbd0bc;
+    --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif;
+    max-width:1164px;margin:auto;padding:0 28px 46px;line-height:1.85;color:#302c26;
+  }
+  .hana :is(h1,h2,h3,p,ol){margin:0}
+  .hana :is(h1,h2,h3){font-family:var(--serif);color:#183f36;line-height:1.45;text-wrap:balance}
+  .hana h2{font-size:clamp(1.45rem,2.55vw,2rem);margin:5px 0 14px;letter-spacing:.04em}
+  .hana h3{font-size:clamp(1.48rem,2.35vw,1.8rem);margin:6px 0}
+  .hana a{color:var(--teal);text-underline-offset:4px}
+  .hana a[href^="tel:"]{white-space:nowrap}
+  .hana :focus-visible{outline:3px solid #2775ad;outline-offset:3px}
+  .hana :target{scroll-margin-top:16px}
+  .crumbs{display:block;padding:14px 0;font-size:.87rem;color:#62533d}
+  .cover{display:grid;grid-template-columns:39% 61%;background:#164b47}
+  .headline{
+    color:#fffdf2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:32px 16px;background:linear-gradient(145deg,#143f40,#205b50);text-align:center;
+  }
+  .edition,.hana .eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.12em;font:700 1rem/1.7 var(--serif)}
+  .edition{color:#f6d3a1}
+  .edition::before,.edition::after,.hana .eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+  .headline h1{font-size:clamp(2.85rem,5.65vw,4.25rem);letter-spacing:.1em;color:inherit;line-height:1.3;margin:14px 0 17px;text-indent:.1em}
+  .headline h1 span{display:block;font-size:clamp(1.07rem,1.75vw,1.38rem);letter-spacing:.13em;margin-top:9px}
+  .headline time{font:700 1.15rem/1.35 var(--serif);letter-spacing:.045em;padding:11px 0;border-top:1px solid #edcc9f99}
+  .headline time b{font-size:1.72em;color:#ffdfaf}
+  .headline .save{display:flex;align-items:center;gap:10px;border:1px solid #e6c495;border-radius:4px;background:#fff2da;padding:10px 18px;font-size:.94rem;line-height:1.6;font-weight:700;text-decoration:none;margin-top:6px}
+  .save:is(:hover,:focus-visible){text-decoration:underline;background:#fffaf0}
+  .cover img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+  .jump{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--paper);border-bottom:1px solid var(--line)}
+  .jump a{font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:11px;padding:14px 4px}
+  .jump a+a{border-left:1px solid var(--line)}
+  .jump a::after{content:"";transform:translateY(-2px) rotate(45deg);border:solid var(--rose);border-width:0 2px 2px 0;width:7px;height:7px}
+  .jump a:is(:hover,:focus-visible){background:#f9ebdf;text-decoration:underline}
+  .intro{max-width:850px;padding:32px 0 6px;margin:auto}
+  .intro p:first-child{font:700 clamp(1.12rem,2vw,1.38rem)/1.85 var(--serif);color:var(--teal);letter-spacing:.02em}
+  .intro p+p,.row p+p,.body p+p{margin-top:10px}
+  .hana .note,.hana .contact{font-size:.92rem;color:#5e554a}
+  .hana section,.references{padding:38px 0}
+  .hana .eyebrow{color:var(--rose);letter-spacing:.09em;font-size:.95rem}
+  .hana section+section,.references{border-top:1px solid var(--line)}
+  .temples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+  .temple{background:var(--paper);display:flex;flex-direction:column}
+  .temple img{display:block;width:100%;height:auto;aspect-ratio:2.06;object-fit:cover}
+  .temple .body{display:flex;flex-direction:column;padding:20px 24px;flex:1}
+  .label,.area,.when{font-weight:700;color:var(--rose)}
+  .label,.area{font-size:.95rem}
+  .label span{display:inline-block;padding-right:14px;margin-right:14px;border-right:1px solid #bdaba1;color:var(--teal);line-height:1.2}
+  .highlight{color:var(--teal);font-weight:700}
+  .body .contact{margin-top:auto;padding-top:16px}
+  .links{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;font-size:.93rem}
+  .body .links,.row .links{font-weight:650}
+  .near{margin-top:24px}
+  .row{display:grid;grid-template-columns:26% 1fr;gap:20px;border-top:1px solid var(--line);padding:22px 26px}
+  .row:last-child{padding-bottom:0}
+  #zudaji{background:#e9f2ec;border-top:2px solid var(--teal)}
+  .row h3{margin:2px 0}
+  .when{font-family:var(--serif);font-size:1.2rem}
+  .when span{display:inline-block;font:.84rem/1.6 system-ui;margin-left:10px;color:white;background:var(--teal);padding:2px 9px;border-radius:3px;vertical-align:2px}
+  .hana .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:step;padding:0;margin:24px 0 16px}
+  .steps li{counter-increment:step;border-top:1px solid #c9a386;padding-top:14px}
+  .steps h3{display:flex;align-items:center;gap:12px;font-size:1.2rem}
+  .steps h3::before{content:"0" counter(step);font-size:1.35rem;color:var(--rose)}
+  .read{display:inline-block;font-weight:bold;margin-top:14px}
+  .hana details{border-bottom:1px solid var(--line);background:var(--paper)}
+  .hana details:first-of-type{margin-top:21px;border-top:1px solid var(--line)}
+  .hana summary{display:grid;grid-template-columns:auto 1fr auto;gap:18px;cursor:pointer;font-weight:bold;color:var(--teal);align-items:center;padding:18px 22px}
+  .hana summary::-webkit-details-marker{display:none}
+  .hana summary span{font-family:var(--serif);letter-spacing:.1em;color:var(--rose)}
+  .hana summary::after{content:"＋";font-size:1.3rem;line-height:1}
+  .hana details[open] summary::after{content:"−"}
+  .hana details p{padding:0 24px 20px 76px}
+  .references{padding-bottom:0;font-size:.92rem}
+  .references h2{font-size:1.4rem}
+  .references nav{margin-top:24px;font-weight:bold}
+  @media(max-width:960px){
+    .headline{padding:22px 10px}
+    .headline .save{font-size:.88rem;padding-inline:13px}
+    .headline h1{margin:7px 0 13px}
+    .temples{gap:18px}
+    .temple .body{padding:17px}
+    .steps h3{font-size:1.08rem;gap:8px}
+    .jump a{font-size:.94rem}
+  }
+  @media(max-width:760px){
+    .hana{padding:0 16px 32px;font-size:.96rem;line-height:1.8}
+    .crumbs{padding:10px 0;font-size:.79rem}
+    .cover{grid-template-columns:1fr}
+    .cover img{height:auto;aspect-ratio:16/9}
+    .edition{font-size:.86rem}
+    .headline{padding:19px 8px}
+    .headline h1{font-size:clamp(2.35rem,10.8vw,3rem);margin:6px 0 10px}
+    .headline h1 span{margin-top:4px;font-size:1.02rem}
+    .headline time{font-size:1rem;padding:6px 0}
+    .headline time b{font-size:1.5em}
+    .headline .save{padding:10px 14px;gap:7px}
+    .jump{grid-template-columns:1fr 1fr}
+    .jump a{font-size:clamp(.78rem,3.65vw,.92rem);gap:6px;padding:11px 1px}
+    .jump a:nth-child(3){border-left:0}
+    .jump a:nth-child(n+3){border-top:1px solid var(--line)}
+    .intro{padding-top:22px}
+    .intro p:first-child{font-size:1.06rem}
+    .hana section,.references{padding:28px 0}
+    .hana h2{font-size:clamp(1.23rem,5.65vw,1.58rem);letter-spacing:0}
+    .hana .eyebrow{font-size:.86rem}
+    .temples,.row,.hana .steps{grid-template-columns:1fr}
+    .temple img{aspect-ratio:16/9}
+    .row{gap:9px;padding:18px 8px}
+    #zudaji{padding-inline:16px}
+    .row h3{display:inline-block;margin:0 0 0 12px}
+    .when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:1.08rem}
+    .when span{margin:0}
+    .hana .links{gap:10px 14px;font-size:.88rem}
+    .hana .contact,.hana .note{font-size:.87rem}
+    .hana .steps{gap:16px}
+    .steps li{padding-top:8px}
+    .hana summary{gap:9px;padding:14px 12px}
+    .hana details p{padding:0 14px 16px}
+    .references{padding-bottom:0}
+  }
+</style>

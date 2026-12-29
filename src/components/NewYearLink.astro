@@ -1,5 +1,5 @@
 ---
-import { hatsumode, joya, setsubun, haruHigan } from "../lib/features";
+import { hatsumode, joya, setsubun, haruHigan, hanamatsuri } from "../lib/features";
 ---
 <nav class="season" aria-label="季節の特集" data-season>
   <a class="joya-link" data-joya-special href={`/tokushu/${joya.slug}/`}>
@@ -33,13 +33,22 @@ import { hatsumode, joya, setsubun, haruHigan } from "../lib/features";
     <span>福豆まきの時刻と磐田の厄よけ</span>
     <b aria-hidden="true">→</b>
   </a>
-  <a class="higan-link" href={`/tokushu/${haruHigan.slug}/`}>
+  <a class="higan-link" data-higan-special href={`/tokushu/${haruHigan.slug}/`}>
     <svg width="38" height="38" viewBox="-22 -22 44 44" aria-hidden="true" fill="currentColor">
       {[0,72,144,216,288].map(angle=><path transform={`rotate(${angle})`} d="M0 -2Q-12 -12 -4 -21L0 -17L4 -21Q12 -12 0 -2" />)}
       <circle r="3" fill="#bc8439" />
     </svg>
     <strong>2027年　春のお彼岸・お墓参り</strong>
     <span>持ち物と市営霊園8か所への行き方</span>
+    <b aria-hidden="true">→</b>
+  </a>
+  <a class="hana-link" href={`/tokushu/${hanamatsuri.slug}/`}>
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M20 32Q7 19 20 4Q33 19 20 32ZM15 18Q11 13 5 12Q5 26 20 32Q35 26 35 12Q29 13 25 18" />
+      <path d="M8 24 2 23Q6 36 20 32Q34 36 38 23L32 24M9 36H31" />
+    </svg>
+    <strong>2027年　花まつり（灌仏会）</strong>
+    <span>4月8日、甘茶と花御堂を訪ねて</span>
     <b aria-hidden="true">→</b>
   </a>
 </nav>
@@ -55,6 +64,9 @@ import { hatsumode, joya, setsubun, haruHigan } from "../lib/features";
     document.querySelectorAll("[data-setsubun-special]").forEach(link => link.remove());
   }
   if (Date.now() >= Date.parse("2027-03-25T00:00:00+09:00")) {
+    document.querySelectorAll("[data-higan-special]").forEach(link => link.remove());
+  }
+  if (Date.now() >= Date.parse("2027-04-09T00:00:00+09:00")) {
     document.querySelectorAll("[data-season]").forEach(nav => nav.remove());
   }
 </script>
@@ -65,7 +77,9 @@ import { hatsumode, joya, setsubun, haruHigan } from "../lib/features";
     display:grid;grid-template-columns:auto minmax(0,auto) auto;align-items:center;justify-content:center;gap:0 18px;
     padding:12px 14px;text-decoration:none;border-radius:5px;line-height:1.55;
   }
-  .season a:only-child {grid-column:1/-1}
+  .season a:last-child:nth-child(odd) {grid-column:1/-1}
+  .season .hana-link {color:#165558;background:#ecf7f3;border:1px solid #9ebeb8;border-left:4px solid #22736d}
+  .hana-link svg {color:#22736d}
   .season .higan-link {color:#753044;background:#fff4f4;border:1px solid #dbb5be;border-left:4px solid #a14b61}
   .higan-link svg {color:#a14b61}
   .season .setsubun-link {color:#194839;background:#eff5e9;border:1px solid #97ab88;border-left:4px solid #316044}
@@ -82,13 +96,14 @@ import { hatsumode, joya, setsubun, haruHigan } from "../lib/features";
   .season a:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:5px}
   @media(min-width:1020px){
     .season:has(a:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
-    .season:has(a:nth-child(3):last-child) a {gap:0 9px;padding-inline:8px}
-    .season:has(a:nth-child(3):last-child) strong {font-size:clamp(.95rem,1.42vw,1.06rem);letter-spacing:0}
-    .season:has(a:nth-child(3):last-child) span {font-size:.84rem}
-    .season:has(a:nth-child(3):last-child) svg {width:28px}
-  }
-  @media(min-width:761px) and (max-width:1019px){
-    .season a:nth-child(3):last-child {grid-column:1/-1}
+    .season:has(a:nth-child(3):last-child) a:last-child {grid-column:auto}
+    .season:has(a:nth-child(5)) {grid-template-columns:repeat(6,minmax(0,1fr))}
+    .season:has(a:nth-child(5)) a {grid-column:span 2}
+    .season:has(a:nth-child(5)) a:nth-child(n+4) {grid-column:span 3}
+    .season:has(a:nth-child(3)) a {gap:0 9px;padding-inline:8px}
+    .season:has(a:nth-child(3)) strong {font-size:clamp(.95rem,1.42vw,1.06rem);letter-spacing:0}
+    .season:has(a:nth-child(3)) span {font-size:.84rem}
+    .season:has(a:nth-child(3)) svg {width:28px}
   }
   @media(max-width:940px){
     .season a {gap:0 9px;padding:10px 12px}
