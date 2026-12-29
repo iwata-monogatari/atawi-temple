@@ -1,0 +1,449 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { obon } from "../../lib/features";
+import { months } from "../../lib/obon2027";
+import { getTempleBySlug } from "../../lib/temples";
+import { visitInfo } from "../../lib/visits";
+
+const path = "/tokushu/" + obon.slug + "/";
+const url = "https://temple.atawi.link" + path;
+const cover = "/assets/blog/20261114-hatsubon-junbi-iwata-cover.webp";
+const map = (address: string, name: string) =>
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("静岡県" + address + " " + name);
+function contact(slug: string) {
+  const temple = getTempleBySlug(slug);
+  if (!temple) throw new Error("寺院を確認してください " + slug);
+  const { phone } = visitInfo(temple);
+  // 大見寺の連絡先と所在地は静岡教区浄土宗青年会の寺院案内による。
+  const info = slug === "daikenji-mitsuke"
+    ? { phone:"0538-32-5908", address:"磐田市見付2510-1-1" }
+    : { phone, address:temple.address.replace(/^静岡県/, "") };
+  if (!info.phone) throw new Error("電話番号を確認してください " + slug);
+  return { phone:info.phone, address:info.address, href:"/temples/" + slug + "/#visit" };
+}
+const temples = [
+  {
+    ...contact("ioji-kamada"), name:"醫王寺（医王寺）", area:"鎌田", source:"https://www.iouji.net/event/",
+    events:[{month:7, date:"7月13日", text:"7月盆寺施餓鬼供養"},{month:8, date:"8月13日", text:"8月盆寺施餓鬼供養"}]
+  },
+  {
+    ...contact("saikoji-kaketsuka"), name:"西光寺", area:"掛塚", source:"https://jodo-ss.com/temple_list/147　西光寺　磐田市掛塚/",
+    events:[{month:7, date:"7月", text:"寺施餓鬼会。檀家への戸別訪問も案内しています。"}]
+  },
+  {
+    ...contact("kokuseiji-kaketsuka"), name:"國清寺（国清寺）", area:"掛塚", source:"https://jodo-ss.com/temple_list/148　国清寺　磐田市掛塚/",
+    events:[{month:7, date:"7月15日", text:"施餓鬼会"}]
+  },
+  {
+    ...contact("daikenji-mitsuke"), name:"大見寺", area:"見付", source:"https://jodo-ss.com/temple_list/145　大見寺　磐田市見付/",
+    events:[{month:8, date:"8月9日", text:"施餓鬼会"}]
+  },
+  {
+    ...contact("keiganji-mitsuke"), name:"慶岩寺", area:"見付", source:"https://jodo-ss.com/temple_list/144　慶岩寺　磐田市見付/",
+    events:[{month:8, date:"8月10日", text:"山門大施餓鬼会"}]
+  },
+  {
+    ...contact("hojuji-toyoshima"), name:"宝珠寺", area:"豊島", source:"https://housyuuji.com/temple.html",
+    events:[{month:8, date:"8月12日", text:"山門施餓鬼"}]
+  },
+  {
+    ...contact("saikoji-mitsuke"), name:"西光寺", area:"見付", source:"https://www.saikouji.pw/event/#02",
+    events:[{month:8, date:"8月13日", text:"午後5時から墓前と本堂で精霊迎え法要"},
+            {month:8, date:"8月15日", text:"大施餓鬼法要と精霊送り法要。夜の読経は午後8時から。"}]
+  },
+  {
+    ...contact("renjoji-shingai"), name:"連城寺", area:"新貝", source:"https://iwata-renjyoji.com/event/",
+    events:[{month:8, date:"8月14日", text:"午前8時から山門大施食会"}]
+  }
+];
+const tasks = [
+  ["菩提寺に初盆の時期を聞く", "命日と四十九日の日を伝え、何年の何月に迎えるかを確認します。"],
+  ["法要と棚経の希望を伝える", "お寺に行く日と自宅に来ていただく日を分けて、申込期限・持ち物・お布施を尋ねます。"],
+  ["地域の行事を確認する", "大念仏をお願いする場合は、地元の相談先と申込時期を聞きます。"],
+  ["親族に日時と場所を知らせる", "集まる時間、会食の有無、駐車場所や送迎を伝え、人数を確かめます。"],
+  ["お迎えの準備をする", "仏壇やお墓を整えます。盆棚、提灯、お花やお供えは家の習わしに合わせて用意します。"],
+  ["送りの日と片付け方を決める", "15日か16日か、精霊送りの会場に持参できるものや受付時間も確認します。"]
+];
+const structuredData = [
+  {
+    "@context":"https://schema.org", "@type":"Article", headline:obon.title, description:obon.description,
+    mainEntityOfPage:url, datePublished:obon.updated, dateModified:obon.updated,
+    image:new URL(cover, url).href, inLanguage:"ja", publisher:{"@id":"https://www.fujigaoka-service.co.jp/#organization"}
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement:[["ホーム","/"],["特集・読みもの","/tokushu/"],[obon.title,url]].map(([name,href],i)=>({
+      "@type":"ListItem", position:i+1, name, item:new URL(href,url).href
+    }))
+  }
+];
+---
+<BaseLayout title="2027年 お盆・初盆特集｜磐田の7月盆・8月盆と初盆の準備｜ATAWI TEMPLE"
+  description={obon.description} ogImage={cover} ogType="article"
+  publishedTime={obon.updated} modifiedTime={obon.updated} structuredData={structuredData}>
+  <article class="obon">
+    <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a>　›　<a href="/tokushu/">特集・読みもの</a>　›　お盆・初盆</nav>
+    <div class="cover">
+      <div class="headline">
+        <p class="edition">2027年　磐田の夏</p>
+        <h1>お盆・初盆<span>家族で迎えるために</span></h1>
+        <p class="date">7月13日（火）・8月13日（金）</p>
+        <p>お盆の入りは、地域やご家庭で異なります。<br />まずは、わが家の時期を確かめましょう。</p>
+      </div>
+      <img src={cover} width="1200" height="675" fetchpriority="high" alt="盆提灯を灯し、仏壇に向かって家族で手を合わせる夏の夕べの挿絵" />
+    </div>
+    <nav class="jump" aria-label="お盆・初盆特集の目次">
+      <a href="#dates">7月盆と8月盆</a>
+      <a href="#first">初盆の準備</a>
+      <a href="#iwata">磐田の8寺</a>
+      <a href="#local">遠州大念仏</a>
+    </nav>
+
+    <section id="dates">
+      <h2>2027年のお盆はいつ？</h2>
+      <p>お盆は一般に<strong>7月または8月の13日から15日、地域によっては16日まで</strong>です。磐田市内でも、鎌田の醫王寺では7月と8月の両方にお盆の法要があります。帰省の日を決める前に、実家や菩提寺に何月の何日に集まるかを聞いてみましょう。</p>
+      <div class="calendars">
+        {months.map(({month, days, plans})=>(
+          <div class="calendar">
+            <div class="cal-head">
+              <h3>{month}月盆</h3>
+              <a href={"/calendar/?month="+month}>{month}月の行事を見る</a>
+            </div>
+            <div class="days">
+              {days.map(({day,weekday})=>(
+                <time datetime={"2027-0"+month+"-"+day} class:list={{sat:weekday==="土",sun:weekday==="日"}}>
+                  <b>{day}</b>日<span>（{weekday}）</span>
+                </time>
+              ))}
+            </div>
+            <div class="key"><span>迎え盆</span><span>送り盆は15日か16日</span></div>
+            <div class="downloads">
+              {plans.map(p=>(
+                <a href={path+p.name+".ics"} download={p.name+".ics"} aria-label={month+"月13日から"+p.last+"日までのお盆の予定を保存（.ics）"}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3V7M17 3V7M3 10H21M9 15.5H15M12 12.5V18.5" />
+                  </svg>
+                  13〜{p.last}日を保存
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="note">ご家庭の期間に合うボタンを1つ選び、ダウンロードしたファイル（.ics）をカレンダーで開くと、終日予定として登録できます。お寺の法要は別の日に行われることもあります。</p>
+    </section>
+
+    <section id="first">
+      <h2>初盆を迎えるご家族へ</h2>
+      <p>初盆（はつぼん）は、新盆（にいぼん）とも呼ばれます。一般には、亡くなった方の<strong>四十九日を過ぎて初めて迎えるお盆</strong>のことです。四十九日がお盆に近いときは、どの年に初盆を営むかを菩提寺にご相談ください。</p>
+      <blockquote>
+        <strong>お寺に電話するときの例</strong>
+        「父が○月○日に亡くなり、四十九日は○月○日です。初盆はいつになりますか。お寺での法要と、自宅でお経をあげていただく場合の申し込みについて教えていただけますか」
+      </blockquote>
+      <form class="checklist" data-obon-list>
+        <div class="check-head">
+          <h3>初盆の準備リスト</h3>
+          <output aria-live="polite" hidden></output>
+          <button type="reset">チェックを外す</button>
+        </div>
+        <div class="tasks">
+          {tasks.map(([task,detail])=>(
+            <label><input type="checkbox" autocomplete="off" /><span><strong>{task}</strong><small>{detail}</small></span></label>
+          ))}
+        </div>
+        <p class="note" data-storage hidden></p>
+      </form>
+      <p class="note">飾りやお勤めは宗派でも異なります。たとえば浄土真宗本願寺派では精霊棚は不要と案内しています。準備する品は購入前に確かめましょう。</p>
+      <p class="read"><a href="/blog/20261114-hatsubon-junbi-iwata/">初盆の時期と準備について詳しく読む</a></p>
+
+      <div class="explain">
+        <img src="/assets/blog/20261116-segaki-tanagyo-obon-iwata-cover.webp" width="1200" height="675" loading="lazy" alt="本堂のお供えの前で僧侶と参列者が手を合わせる法要の挿絵" />
+        <div>
+          <h3>棚経と施餓鬼の違い</h3>
+          <p><strong>棚経（たなぎょう）</strong>は、お盆に僧侶が家を訪れてお経をあげるお勤めです。訪問予定の時間帯と用意するものを聞いておきます。</p>
+          <p><strong>施餓鬼（せがき）</strong>は、飢えに苦しむものに食べ物などを施す法要です。お盆に合わせて先祖の供養をするお寺もあり、施食会（せじきえ）と呼ぶこともあります。</p>
+          <a href="/blog/20261116-segaki-tanagyo-obon-iwata/">施餓鬼会と棚経の案内の読み方</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="iwata">
+      <h2>磐田市内のお盆の行事</h2>
+      <p>寺院や宗派が公表している<strong>例年の日程</strong>です。2027年の開催日時、参列できる方、初盆の個別供養や塔婆の受付は、お寺に直接お尋ねください。</p>
+      <p>西光寺は掛塚と見付にあります。行き先は地区名と住所でご確認ください。</p>
+      <div class="filters" data-obon-filters hidden>
+        <div role="group" aria-label="行事の月で絞り込む">
+          {[[0,"すべて"],[7,"7月の行事"],[8,"8月の行事"]].map(([m,label])=>(
+            <button type="button" data-filter={m} aria-pressed={m===0?"true":"false"} aria-controls="temple-list">{label}</button>
+          ))}
+        </div>
+        <output aria-live="polite">{temples.length}寺を表示</output>
+      </div>
+      <div id="temple-list">
+        {temples.map(t=>(
+          <div class="temple">
+            <div><span class="area">{t.area}</span><h3>{t.name}</h3></div>
+            <div class="events">
+              {t.events.map(e=><p data-month={e.month}><b>{e.date}</b>{e.text}</p>)}
+              <p class="contact">{t.address}　<a href={"tel:"+t.phone}>{t.phone}</a></p>
+            </div>
+            <div class="links">
+              <a href={t.source} aria-label={t.area+"の"+t.name+"の年間行事"}>年間行事</a>
+              <a href={t.href} aria-label={t.area+"の"+t.name+"の寺院情報"}>寺院情報</a>
+              <a href={map(t.address,t.name)} aria-label={t.area+"の"+t.name+"の地図（Googleマップ）"}>地図 ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="near">
+        <p class="edition">浜松市　令和9年の発表</p>
+        <h3>頭陀寺のお盆</h3>
+        <p><strong>7月15日（木）午前10時30分から寺施餓鬼会、午後4時30分から精霊送り</strong>の予定です。精霊送りは令和9年の発表と通年の案内で時刻が異なるため、出発前に最新の受付時間をご確認ください。</p>
+        <p>7月1日（木）〜13日（火）と8月12日（木）の「盆参り」は、お寺の方が各家庭を訪ねて供養する日です。訪問の依頼や日程の相談は頭陀寺へ。</p>
+        <p class="contact">浜松市中央区頭陀寺町214　<a href="tel:0534638170">053-463-8170</a></p>
+        <div class="links">
+          <a href="https://zudaji.or.jp/category/news/令和九丁未年　頭陀寺　年中行事/">令和9年の行事</a>
+          <a href="https://zudaji.or.jp/about/#m07">例年の盆参り</a>
+          <a href={map("浜松市中央区頭陀寺町214","頭陀寺")}>頭陀寺の地図</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="local">
+      <h2>磐田に伝わる遠州大念仏</h2>
+      <p>加茂東に伝わる<a href="https://www.city.iwata.shizuoka.jp/sports_midokoro/bunkazai/bunkazainitsuite/1002041.html#kamodainenbutsu">加茂大念仏</a>は、例年8月のお盆に初盆の家々を回ります。8月9日の夜には、加茂の大円寺で営まれる施餓鬼会で保存会が大念仏を奉納します。</p>
+      <p><a href="https://www.city.iwata.shizuoka.jp/sports_midokoro/bunkazai/bunkazainitsuite/1002041.html#toyookanoennsyuudainennbutsu">豊岡地区の遠州大念仏</a>は地区内の7か所に伝わります。初盆を迎えた家で太鼓を打ち、念仏や歌枕を唱えて故人をしのぶ風習です。</p>
+      <p>地域によって習わしはさまざまです。大念仏をお願いしたい場合は、ご家族や地域の方に、どの保存会にいつまでに相談するかを聞いてみましょう。</p>
+      <h3>初盆のお宅を訪ねるとき</h3>
+      <p>「お参りにうかがいたいのですが、ご都合のよい日はありますか」と、まずはご遺族に尋ねます。法要の時間や訪問先を確認し、お供えを辞退されている場合はご意向を大切にしましょう。</p>
+      <h3>お供え物を片付けるとき</h3>
+      <p>精霊送りで受け取ってもらえる品は会場によって異なります。供物や飾りを川に流さず、自宅で処分する場合は<a href="https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/gomi_recycle/1014449/1001445.html">磐田市の家庭ごみ分別ガイドブック</a>を確認してください。</p>
+    </section>
+    <aside class="references" aria-label="参考資料と関連ページ">
+      <h2>お盆の参考資料</h2>
+      <p>確認日　<time datetime={obon.updated}>2026年12月29日</time></p>
+      <div class="links">
+        <a href="https://jodo.or.jp/event/urabone/">浄土宗「盂蘭盆会」</a>
+        <a href="https://www.sotozen-net.or.jp/ceremony/annual">曹洞宗の年中行事</a>
+        <a href="https://www.hongwanji.or.jp/faq/knowledge/000979.html">浄土真宗本願寺派のお盆</a>
+      </div>
+      <nav class="links" aria-label="関連ページ">
+        <a href="/tokushu/haru-higan-2027/#checklist">お墓参りの持ち物</a>
+        <a href="/tokushu/hanamatsuri-2027/">2027年 花まつり（灌仏会）</a>
+        <a href="/tokushu/">特集・読みもの一覧</a>
+      </nav>
+    </aside>
+  </article>
+</BaseLayout>
+
+<script>
+  const controls = document.querySelector<HTMLElement>("[data-obon-filters]");
+  if (controls) {
+    const buttons = controls.querySelectorAll<HTMLButtonElement>("button");
+    const temples = document.querySelectorAll<HTMLElement>("#temple-list .temple");
+    const count = controls.querySelector("output")!;
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const month = button.dataset.filter;
+        buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        let shown = 0;
+        for (const temple of temples) {
+          const events = [...temple.querySelectorAll<HTMLElement>("[data-month]")];
+          events.forEach(e => { e.hidden = month !== "0" && e.dataset.month !== month; });
+          temple.hidden = events.every(e => e.hidden);
+          if (!temple.hidden) shown++;
+        }
+        count.textContent = shown + "寺を表示";
+      });
+    }
+    controls.hidden = false;
+  }
+
+  const list = document.querySelector<HTMLFormElement>("[data-obon-list]");
+  if (list) {
+    const items = [...list.querySelectorAll("input")];
+    const count = list.querySelector("output")!;
+    const message = list.querySelector<HTMLElement>("[data-storage]")!;
+    const key = "atawi-temple:obon-2027:tasks-v1";
+    const update = () => {
+      count.textContent = items.filter(item => item.checked).length + " / " + items.length + " 項目";
+      count.hidden = false;
+    };
+    function unavailable() {
+      message.textContent = "このブラウザではチェック状態を保存できません。ページを開いている間は使えます。";
+    }
+    function restore() {
+      try {
+        const saved = localStorage.getItem(key) ?? "";
+        items.forEach((item,i) => { item.checked = saved[i] === "1"; });
+        message.textContent = "チェック状態だけをこのブラウザに保存します。全項目を外すと保存内容を消去します。";
+      } catch { unavailable(); }
+      message.hidden = false;
+      update();
+    }
+    function save() {
+      update();
+      try {
+        const states = items.map(item => item.checked ? "1" : "0").join("");
+        if (states.includes("1")) localStorage.setItem(key, states);
+        else localStorage.removeItem(key);
+      } catch { unavailable(); }
+    }
+    list.addEventListener("change", save);
+    list.addEventListener("reset", () => requestAnimationFrame(save));
+    window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+    restore();
+  }
+</script>
+
+<style>
+  .obon{
+    --indigo:#24395d;--plum:#873e47;--ochre:#935128;--paper:#fffcf6;--line:#d8cebf;
+    --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif;
+    max-width:1164px;margin:auto;padding:0 28px 46px;color:#2e2b29;line-height:1.85;
+  }
+  .obon :is(h1,h2,h3,p,blockquote){margin:0}
+  .obon :is(h1,h2,h3){font-family:var(--serif);color:var(--indigo);line-height:1.45;text-wrap:balance}
+  .obon h2{font-size:clamp(1.45rem,2.55vw,2rem);margin-bottom:15px;letter-spacing:.035em}
+  .obon section h2::before{display:inline-block;content:"";background:#c28a50;width:4px;height:1em;margin-right:14px;vertical-align:-.08em}
+  .obon h3{font-size:clamp(1.26rem,2.15vw,1.5rem)}
+  .obon a{color:#234f63;text-underline-offset:4px}
+  .obon a[href^="tel:"]{white-space:nowrap}
+  .obon :focus-visible{outline:3px solid #2272af;outline-offset:4px}
+  .obon [hidden]{display:none}
+  .obon :target{scroll-margin-top:16px}
+  .obon button{cursor:pointer}
+  .crumbs{display:block;padding:14px 0;font-size:.86rem;color:#62543d}
+  .cover{display:grid;grid-template-columns:40% 60%;background:#233553}
+  .headline{
+    background:linear-gradient(142deg,#152b4a,#39496a);color:#fffaf1;display:flex;align-items:center;
+    flex-direction:column;text-align:center;justify-content:center;padding:30px 14px;
+  }
+  .edition{color:#ffdc9f;display:flex;align-items:center;gap:12px;font:700 1rem/1.65 var(--serif);letter-spacing:.15em}
+  .edition::before,.headline .edition::after{content:"";height:1px;width:30px;background:currentColor}
+  .headline h1{color:#fffaf1;font-size:clamp(2.35rem,4.75vw,3.75rem);line-height:1.3;letter-spacing:.075em;margin:16px 0 22px}
+  .headline h1 span{display:block;font-size:clamp(1.03rem,1.8vw,1.36rem);letter-spacing:.17em;margin-top:11px}
+  .headline .date{color:#ffdda0;border-block:1px solid #f6daa166;padding:12px 4px;font:700 clamp(1.05rem,1.75vw,1.35rem)/1.5 var(--serif)}
+  .headline p:last-child{font-size:.94rem;line-height:1.8;margin-top:14px}
+  .cover img{height:100%;width:100%;object-fit:cover;object-position:50% 50%}
+  .jump{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--paper);border-bottom:1px solid var(--line)}
+  .jump a{color:var(--indigo);display:flex;align-items:center;justify-content:center;gap:13px;padding:15px 2px;text-decoration:none;font-weight:bold}
+  .jump a+a{border-left:1px solid var(--line)}
+  .jump a::after{content:"";width:7px;height:7px;transform:translateY(-2px) rotate(45deg);border:solid var(--ochre);border-width:0 2px 2px 0}
+  .jump a:is(:hover,:focus-visible){text-decoration:underline;background:#fff1dd}
+  .obon section{padding-block:38px}
+  .obon section+section,.references{border-top:1px solid var(--line)}
+  .obon section>p+p,.near p+p,.explain p+p{margin-top:10px}
+  .obon .note,.obon .contact{font-size:.92rem;color:#5c5141}
+  .calendars,.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .calendars{margin:22px 0 14px}
+  .calendar{border-top:3px solid var(--indigo);background:var(--paper);padding:18px 22px 22px}
+  .calendar+.calendar{border-color:var(--ochre)}
+  .cal-head,.check-head,.filters,.links,.filters div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+  .cal-head,.filters{justify-content:space-between}
+  .cal-head a{font-size:.91rem}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:16px 0 10px}
+  .days time{color:var(--indigo);line-height:1.45}
+  .days time+time{border-left:1px solid var(--line)}
+  .days b{font:700 clamp(1.65rem,2.55vw,2.06rem)/1.3 var(--serif)}
+  .days span{display:block}
+  .days .sat{color:#1b5590}
+  .days .sun{color:#a32f3b}
+  .key{display:grid;grid-template-columns:1fr 1fr 2fr;font-size:.9rem;text-align:center;line-height:1.5}
+  .key span{background:#f9ebd6;color:#76411d;padding:5px 1px}
+  .key span+span{grid-column:3;background:#e9eef6;color:var(--indigo)}
+  .downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .downloads a{color:#fff;background:var(--indigo);border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 3px;font-weight:bold;text-decoration:none;font-size:.94rem}
+  .downloads a:is(:hover,:focus-visible){background:#3c557f;text-decoration:underline}
+  .obon blockquote{margin:20px 0;padding:16px 24px;background:#f7ebd9;border-left:3px solid #bb8450}
+  .obon blockquote strong{display:block;color:#78441d;margin-bottom:4px}
+  .checklist{background:var(--paper);padding:20px 24px;border-block:1px solid var(--line);margin:18px 0 14px}
+  .check-head h3{margin-right:auto}
+  .obon output{font-variant-numeric:tabular-nums;font-weight:bold;color:var(--indigo)}
+  .obon button{background:transparent;color:var(--indigo);border:1px solid #8795aa;border-radius:4px;font-size:.92rem;padding:8px 15px}
+  .obon button:hover{background:#ecf1f6}
+  .tasks{margin:16px 0 5px}
+  .tasks label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;border-top:1px dashed var(--line);padding:15px 0}
+  .tasks input{flex:none;margin:3px 0 0;width:24px;height:24px;accent-color:var(--indigo);cursor:pointer}
+  .tasks input:checked+span strong{text-decoration:line-through;color:#47644f}
+  .tasks small{display:block;font-size:.92rem;color:#584d42}
+  .read,.explain a{font-weight:bold}
+  .explain{margin-top:28px;display:grid;grid-template-columns:42% 1fr;gap:28px;align-items:center}
+  .explain img{width:100%;height:auto;display:block}
+  .explain h3{margin-bottom:10px}
+  .explain a{display:inline-block;margin-top:12px}
+  .filters{margin-top:22px}
+  .filters div{gap:7px}
+  .filters button[aria-pressed="true"]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .filters output{font-size:.9rem}
+  #temple-list{margin:14px 0 26px;border-bottom:1px solid var(--line)}
+  .temple{display:grid;grid-template-columns:22% 1fr auto;align-items:center;gap:20px;padding:20px 4px;border-top:1px solid var(--line)}
+  .area{color:var(--ochre);font-size:.9rem;font-weight:bold}
+  .temple h3{font-size:clamp(1.18rem,2vw,1.4rem)}
+  .events b{margin-right:12px;color:var(--plum);white-space:nowrap}
+  .events .contact{margin-top:5px}
+  .links{font-size:.92rem}
+  .temple .links,.near .links{font-weight:650}
+  .near{background:#eceef4;padding:24px 28px;border-top:2px solid var(--indigo)}
+  .near .edition{color:#6d421e;letter-spacing:.1em}
+  .near h3{margin:6px 0 10px}
+  .near .links,.references .links{margin-top:14px}
+  #local h3{font-size:1.25rem;margin:24px 0 8px}
+  .references{padding-top:28px;font-size:.92rem}
+  .references h2{font-size:1.32rem}
+  .references nav{font-weight:bold}
+  @media(max-width:960px){
+    .headline{padding:22px 8px}
+    .headline h1{margin:10px 0 16px}
+    .headline p:last-child{font-size:.84rem}
+    .calendar{padding:15px}
+    .temple{grid-template-columns:30% 1fr;gap:8px 16px}
+    .temple .links{grid-column:2}
+    .explain{grid-template-columns:38% 1fr;gap:18px}
+    .downloads a{font-size:.86rem;gap:5px}
+  }
+  @media(max-width:760px){
+    .obon{padding:0 16px 32px;font-size:.96rem;line-height:1.8}
+    .crumbs{font-size:.79rem;padding:10px 0}
+    .cover,.calendars,.tasks,.explain,.temple{grid-template-columns:1fr}
+    .cover img{height:auto;aspect-ratio:16/9}
+    .headline{padding:20px 7px}
+    .edition{font-size:.9rem}
+    .headline h1{font-size:clamp(2rem,9vw,2.6rem);margin:10px 0 14px}
+    .headline h1 span{font-size:1.01rem;margin-top:6px}
+    .headline .date{font-size:1rem;padding:8px 0}
+    .headline p:last-child{margin-top:10px;font-size:clamp(.77rem,3.65vw,.92rem)}
+    .jump{grid-template-columns:1fr 1fr}
+    .jump a{gap:8px;font-size:.88rem;padding:11px 2px}
+    .jump a:nth-child(3){border-left:none}
+    .jump a:nth-child(n+3){border-top:1px solid var(--line)}
+    .obon section{padding-block:27px}
+    .obon h2{font-size:clamp(1.2rem,5.65vw,1.5rem);letter-spacing:0}
+    .obon section h2::before{margin-right:8px}
+    .obon .note,.obon .contact,.tasks small{font-size:.87rem}
+    .calendars{gap:16px;margin-top:18px}
+    .calendar{padding:14px 10px}
+    .cal-head a{font-size:.86rem}
+    .days{margin-top:10px}
+    .days time{font-size:.88rem}
+    .days b{font-size:1.48rem}
+    .key{font-size:clamp(.74rem,3.4vw,.89rem)}
+    .downloads{gap:6px;margin-top:14px}
+    .downloads a{font-size:clamp(.77rem,3.6vw,.92rem);padding:10px 0;gap:4px}
+    .downloads svg{width:15px}
+    .obon blockquote,.near,.checklist{padding:16px}
+    .check-head h3{width:100%}
+    .obon button{padding:8px 11px;font-size:.85rem}
+    .check-head button{margin-left:auto}
+    .tasks label{gap:11px}
+    .tasks input{width:22px;height:22px}
+    .temple{padding:16px 0;gap:8px}
+    .temple h3{display:inline-block;margin-left:12px;font-size:1.18rem}
+    .temple .links{grid-column:auto}
+    .links{font-size:.89rem;gap:9px 16px}
+    .filters div{width:100%;gap:5px}
+    .filters button{flex:1;padding:9px 1px}
+    .near .edition{letter-spacing:.04em}
+    #local h3{font-size:1.14rem}
+  }
+</style>

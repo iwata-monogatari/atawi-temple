@@ -1,5 +1,15 @@
 import { tokushuArticles } from "./editorial";
 
+export const obon = {
+  slug: "obon-2027",
+  category: "令和九年　お盆特集",
+  title: "2027年 磐田のお盆・初盆",
+  subtitle: "7月盆と8月盆の日程、初盆の準備、磐田市内8寺の施餓鬼会と遠州大念仏。ご家族で予定を決めるときにお役立てください。",
+  description: "磐田の2027年のお盆・初盆ガイド。7月盆・8月盆の迎え盆と送り盆を曜日付きで比較。初盆の準備リスト、棚経と施餓鬼の違い、磐田市内8寺の例年の行事と浜松の頭陀寺の発表、遠州大念仏を紹介します。",
+  updated: "2026-12-29",
+  priority: "",
+};
+
 export const hanamatsuri = {
   slug: "hanamatsuri-2027",
   category: "令和九年　花まつり特集",
@@ -51,4 +61,4 @@ export const hatsumode = {
 };
 
 // 独自レイアウトの年次特集も、通常の読みものと同じ一覧・件数・サイトマップに含める。
-export const features = [hanamatsuri, haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];
+export const features = [obon, hanamatsuri, haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];

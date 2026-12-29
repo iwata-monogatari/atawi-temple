@@ -1,5 +1,5 @@
 ---
-import { hatsumode, joya, setsubun, haruHigan, hanamatsuri } from "../lib/features";
+import { hatsumode, joya, setsubun, haruHigan, hanamatsuri, obon } from "../lib/features";
 ---
 <nav class="season" aria-label="季節の特集" data-season>
   <a class="joya-link" data-joya-special href={`/tokushu/${joya.slug}/`}>
@@ -42,13 +42,23 @@ import { hatsumode, joya, setsubun, haruHigan, hanamatsuri } from "../lib/featur
     <span>持ち物と市営霊園8か所への行き方</span>
     <b aria-hidden="true">→</b>
   </a>
-  <a class="hana-link" href={`/tokushu/${hanamatsuri.slug}/`}>
+  <a class="hana-link" data-hana-special href={`/tokushu/${hanamatsuri.slug}/`}>
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
       <path d="M20 32Q7 19 20 4Q33 19 20 32ZM15 18Q11 13 5 12Q5 26 20 32Q35 26 35 12Q29 13 25 18" />
       <path d="M8 24 2 23Q6 36 20 32Q34 36 38 23L32 24M9 36H31" />
     </svg>
     <strong>2027年　花まつり（灌仏会）</strong>
     <span>4月8日、甘茶と花御堂を訪ねて</span>
+    <b aria-hidden="true">→</b>
+  </a>
+  <a class="obon-link" href={`/tokushu/${obon.slug}/`}>
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M13 6Q20 -3 27 6M12 6H28V10H12ZM12 30H28V34H12ZM17 34V38M20 34V39M23 34V38" />
+      <path d="M12 10C3 14 3 26 12 30H28C37 26 37 14 28 10Z" fill="#ffdc98" />
+      <path d="M15 10Q8 20 15 30M25 10Q32 20 25 30M20 10V30" stroke-width="1.2"/>
+    </svg>
+    <strong>2027年　お盆・初盆</strong>
+    <span>7月盆・8月盆の日程と初盆の準備</span>
     <b aria-hidden="true">→</b>
   </a>
 </nav>
@@ -67,6 +77,9 @@ import { hatsumode, joya, setsubun, haruHigan, hanamatsuri } from "../lib/featur
     document.querySelectorAll("[data-higan-special]").forEach(link => link.remove());
   }
   if (Date.now() >= Date.parse("2027-04-09T00:00:00+09:00")) {
+    document.querySelectorAll("[data-hana-special]").forEach(link => link.remove());
+  }
+  if (Date.now() >= Date.parse("2027-08-17T00:00:00+09:00")) {
     document.querySelectorAll("[data-season]").forEach(nav => nav.remove());
   }
 </script>
@@ -78,6 +91,8 @@ import { hatsumode, joya, setsubun, haruHigan, hanamatsuri } from "../lib/featur
     padding:12px 14px;text-decoration:none;border-radius:5px;line-height:1.55;
   }
   .season a:last-child:nth-child(odd) {grid-column:1/-1}
+  .season .obon-link {color:#263c65;background:#f1f3fb;border:1px solid #aab4ce;border-left:4px solid #374e78}
+  .obon-link svg {color:#37466b}
   .season .hana-link {color:#165558;background:#ecf7f3;border:1px solid #9ebeb8;border-left:4px solid #22736d}
   .hana-link svg {color:#22736d}
   .season .higan-link {color:#753044;background:#fff4f4;border:1px solid #dbb5be;border-left:4px solid #a14b61}
@@ -99,7 +114,7 @@ import { hatsumode, joya, setsubun, haruHigan, hanamatsuri } from "../lib/featur
     .season:has(a:nth-child(3):last-child) a:last-child {grid-column:auto}
     .season:has(a:nth-child(5)) {grid-template-columns:repeat(6,minmax(0,1fr))}
     .season:has(a:nth-child(5)) a {grid-column:span 2}
-    .season:has(a:nth-child(5)) a:nth-child(n+4) {grid-column:span 3}
+    .season:has(a:nth-child(5):last-child) a:nth-child(n+4) {grid-column:span 3}
     .season:has(a:nth-child(3)) a {gap:0 9px;padding-inline:8px}
     .season:has(a:nth-child(3)) strong {font-size:clamp(.95rem,1.42vw,1.06rem);letter-spacing:0}
     .season:has(a:nth-child(3)) span {font-size:.84rem}
