@@ -1,0 +1,320 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { setsubun } from "../../lib/features";
+import { gatherings, planName } from "../../lib/setsubun2027";
+import { getTempleBySlug, getVisibleTempleMediaPhotos } from "../../lib/temples";
+import { visitInfo } from "../../lib/visits";
+
+const path = "/tokushu/" + setsubun.slug + "/";
+const url = "https://temple.atawi.link" + path;
+const cover = "/assets/tokushu/setsubun-2027.webp";
+const map = (address: string, name: string) =>
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("静岡県" + address + " " + name);
+function local(slug: string, file: string) {
+  const temple = getTempleBySlug(slug);
+  const photo = getVisibleTempleMediaPhotos(slug).find(p => p.src.endsWith("/" + file + ".webp"));
+  if (!temple || !photo) throw new Error("寺院・写真を確認してください " + slug);
+  const { phone } = visitInfo(temple);
+  if (!phone) throw new Error("電話番号を確認してください " + slug);
+  return { photo, phone, address:temple.address.replace(/^静岡県/, ""), href:"/temples/" + slug + "/#visit" };
+}
+const iwata = [
+  {
+    ...local("daijoin-nakaizumi", "mihirobo-front"), name:"大乗院 三仭坊", district:"中泉",
+    kind:"令和9年・要予約", event:"厄除け星祭り祈祷祭",
+    dates:["1月31日（日）13:30","2月7日（日）10:30・13:30","2月11日（木・祝）10:30・13:30・15:00"],
+    note:"希望の日時を事前にお寺へお伝えください。会場はJR磐田駅から徒歩約5分の三仭坊です。",
+    info:"https://mihirobo.or.jp/令和九年厄年黒星の御祓い星祭り/"
+  },
+  {
+    ...local("ioji-kamada", "sanmon-front"), name:"醫王寺（医王寺）", district:"鎌田",
+    kind:"年間行事", event:"節分大般若厄除御祈祷", dates:["例年 2月3日"],
+    note:"お檀家以外の方も参列できる厄よけの祈祷です。JR御厨駅南口から徒歩約5分。2027年の開始時刻や申込方法はお寺にお尋ねください。",
+    info:"https://www.iouji.net/event/"
+  },
+  {
+    ...local("renjoji-shingai", "sanmon-view-to-hondo"), name:"連城寺", district:"新貝",
+    kind:"年間行事", event:"節分会（せつぶんえ）", dates:["例年 2月の日曜日"],
+    note:"病気や災難を遠ざけ、福を迎える行事です。2027年の開催日と開始時刻、一般の方も参加できるかはお寺にお確かめください。",
+    info:"https://iwata-renjyoji.com/event/"
+  }
+];
+const structuredData = [
+  {
+    "@context":"https://schema.org", "@type":"Article", headline:setsubun.title, description:setsubun.description,
+    mainEntityOfPage:url, datePublished:setsubun.updated, dateModified:setsubun.updated,
+    image:new URL(cover, url).href, inLanguage:"ja", publisher:{"@id":"https://www.fujigaoka-service.co.jp/#organization"}
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement:[["ホーム","/"],["特集・読みもの","/tokushu/"],[setsubun.title,url]].map(([name,href],i)=>({
+      "@type":"ListItem", position:i+1, name, item:new URL(href,url).href
+    }))
+  }
+];
+---
+<BaseLayout title="2027年 節分・豆まき特集｜磐田・袋井・森町・浜松・湖西の日時と参加方法｜ATAWI TEMPLE"
+  description={setsubun.description} ogImage={cover} ogType="article"
+  publishedTime={setsubun.updated} modifiedTime={setsubun.updated} structuredData={structuredData}>
+  <article class="setsubun">
+    <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/tokushu/">特集・読みもの</a> ／ 2027年の節分</nav>
+    <header class="front">
+      <div>
+        <p class="edition">令和九年　早春特集</p>
+        <h1><span>磐田から行く</span>節分・豆まき</h1>
+        <p class="date">節分は <time datetime="2027-02-03">2027年2月3日（水）</time></p>
+        <p class="intro">法多山の福豆まきは正午と午後2時。<br />週末の豆まきや、磐田のお寺で受けられる厄よけの祈祷もご紹介します。</p>
+      </div>
+      <img src={cover} alt="赤鬼のお面と福豆を盛った升に、紅白の梅とヒイラギを添えた節分のイラスト" width="1536" height="1024" fetchpriority="high"/>
+    </header>
+    <nav class="jump" aria-label="目的から選ぶ">
+      <a href="#mame">福豆を受け取る<span aria-hidden="true">↓</span></a>
+      <a href="#stage">壇上で豆をまく<span aria-hidden="true">↓</span></a>
+      <a href="#iwata">磐田で厄よけ<span aria-hidden="true">↓</span></a>
+    </nav>
+
+    <section id="mame" aria-labelledby="mame-title">
+      <h2 id="mame-title">豆まきは、いつ、どこで？</h2>
+      <p>寺社名を選ぶと、会場の地図や参加方法、カレンダーに追加できる予定が開きます。</p>
+      <div class="schedule">
+        {gatherings.map(t => (
+          <a href={"#" + t.id}>
+            <time datetime={t.date}>{t.day}</time>
+            <strong><small>{t.area}</small>{t.name}</strong>
+            <span>{t.id === "hattasan" ? "12:00・14:00" : t.id === "okuni" ? "15時前後の記念撮影後" : t.id === "ougaji" ? "15:30ごろ" : "14時開始の星まつりの後"}</span>
+            <b aria-hidden="true">↓</b>
+          </a>
+        ))}
+      </div>
+      <aside class="family">
+        <strong>小さなお子さんと一緒なら</strong>
+        <p>硬い炒り豆はのどに詰まるおそれがあります。5歳以下のお子さんには食べさせず、拾った豆も大人が預かりましょう。<a href="https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260130/">消費者庁の注意喚起</a></p>
+      </aside>
+      <p class="planning">カレンダーには、各ボタンに記した行事の開始予定だけを追加できます。申込や予約は各会場へお願いします。</p>
+      <div class="venues">
+        {gatherings.map(t => (
+          <section class="venue" id={t.id} aria-labelledby={t.id + "-title"}>
+            <div class="meta"><span>{t.area}</span><time datetime={t.date}>{t.day}</time></div>
+            <h3 id={t.id + "-title"}>{t.name}</h3>
+            <p class="highlight">{t.title}</p>
+            <p>{t.detail}</p>
+            <p>{t.note}</p>
+            {t.id === "hattasan" && <p><a href="https://www.hamamatsu-pippi.net/event/eventinfo/142057.html">一般参加の案内</a>　<a href="#stage">福男・福女の募集条件</a></p>}
+            <p class="address">{t.address}　<a href={"tel:" + t.phone.replaceAll("-","")}>{t.phone}</a></p>
+            <div class="links">
+              <a href={map(t.address,t.name)} aria-label={t.name + "の地図を開く"}>地図</a>
+              <a href={t.url}>{t.source}</a>
+              <a href={t.access}>{t.route}</a>
+            </div>
+            <div class="plans">
+              <strong>カレンダーに追加（.ics）</strong>
+              {t.times.map(time=>(
+                <a href={path+planName(t.id,time)+".ics"} download={planName(t.id,time)+".ics"}
+                  aria-label={t.name + " " + time + " " + t.event + "をカレンダーに追加（ics）"}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-9 2v7m-3.5-3.5h7"/>
+                  </svg>
+                  <span>{time} {t.event}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <a class="back" href="#mame">豆まきの日程に戻る ↑</a>
+    </section>
+
+    <section id="stage" aria-labelledby="stage-title">
+      <div class="label">袋井市　法多山 尊永寺</div>
+      <h2 id="stage-title">福男・福女の申込方法</h2>
+      <p>対象は<strong>未年（ひつじどし）生まれの方</strong>です。2月3日はどちらかの回に参加し、法被を着て祈祷を受けてから舞台に上がります。</p>
+      <div class="signup">
+        <div>
+          <h3>元日から、本人が窓口へ</h3>
+          <p>1月1日から法多山の本堂祈祷受付窓口で申し込みます。電話・メールや、代表者が複数人分をまとめて申し込む方法は使えません。</p>
+          <p>参加奉納料は<strong>5,000円</strong>。申込時に納め、定員に達すると受付終了です。申込後のキャンセルはできません。</p>
+        </div>
+        <div>
+          <h3>2月3日の登壇者の集合時刻</h3>
+          <table aria-label="福男・福女の当日の受付・祈祷・豆まき時刻">
+            <thead><tr><th scope="col">当日受付</th><th scope="col">祈祷</th><th scope="col">豆まき</th></tr></thead>
+            <tbody>
+              <tr><td>11:00</td><td>11:30</td><td>12:00</td></tr>
+              <tr><td>13:00</td><td>13:30</td><td>14:00</td></tr>
+            </tbody>
+          </table>
+          <p>一般の参拝者は無料・事前申込不要です。</p>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://www.hattasan.or.jp/newwp/archives/4686">福男・福女の募集案内</a>
+        <a href="https://www.hattasan.or.jp/newwp/wp-content/uploads/2026/11/正月営業時間-リンク用.pdf">1月の窓口時間（PDF）</a>
+        <a href="tel:0538433601">問合せ 0538-43-3601</a>
+      </div>
+    </section>
+
+    <section id="iwata" aria-labelledby="iwata-title">
+      <h2 id="iwata-title">磐田市内の節分会と厄よけ</h2>
+      <p>この3寺について、2027年に一般の方が参加できる豆まきの告知は確認できていません。三仭坊は令和9年の案内を、醫王寺と連城寺は例年の年間行事をもとに紹介します。</p>
+      <div class="temples">
+        {iwata.map(t=>(
+          <section class="local">
+            <img src={t.photo.src} alt={t.photo.alt} width="800" height="600" loading="lazy" />
+            <div class="meta"><span>{t.district}</span>{t.kind}</div>
+            <h3>{t.name}</h3>
+            <p class="highlight">{t.event}</p>
+            <ul>{t.dates.map(d=><li>{d}</li>)}</ul>
+            <p>{t.note}</p>
+            <p class="address">{t.address}<br /><a href={"tel:"+t.phone}>{t.phone}</a></p>
+            <div class="links"><a href={t.info} aria-label={t.name+"の公式行事案内"}>公式行事案内</a><a href={t.href} aria-label={t.name+"の参拝・交通案内"}>参拝・交通案内</a></div>
+          </section>
+        ))}
+      </div>
+      <a class="back" href="#mame">豆まきの日程に戻る ↑</a>
+    </section>
+    <aside class="references" aria-label="確認日と関連ページ">
+      <p>資料確認日　<time datetime={setsubun.updated}>2026年12月29日</time>　写真は平時の境内です。</p>
+      <p><a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html">国立天文台の暦要項</a>では、2027年は2月3日が節分、翌4日が立春です。各行事の時刻や参加条件は変更になる場合があります。出発前に各寺社の案内をご確認ください。</p>
+      <nav class="links" aria-label="関連ページ">
+        <a href="/calendar/?month=2">2月の行事カレンダー</a>
+        <a href="/tokushu/hatsumode-2027/">2027年の初もうで</a>
+        <a href="/tokushu/">特集・読みもの</a>
+      </nav>
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .setsubun {
+    --red:#983421;--cedar:#203e33;--rule:#d9cbb6;--cream:#fffcf4;
+    --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif;
+    max-width:1164px;margin:auto;padding:0 28px 44px;color:#322e25;line-height:1.8;
+  }
+  .setsubun :is(h1,h2,h3,p,ul){margin:0}
+  .setsubun :is(h1,h2,h3){color:var(--cedar);font-family:var(--serif);line-height:1.45;text-wrap:balance}
+  .setsubun h2{font-size:clamp(1.47rem,2.4vw,2rem);letter-spacing:.03em}
+  .setsubun h3{font-size:1.55rem;letter-spacing:.025em}
+  .setsubun :is(p,h2)+p{margin-top:10px}
+  .setsubun a{color:#28563d;text-underline-offset:4px}
+  .setsubun a:focus-visible{outline:3px solid #27639a;outline-offset:3px}
+  .setsubun :target{scroll-margin-top:18px}
+  .crumbs{display:block;font-size:.87rem;color:#63523c;padding:14px 0}
+  .front{display:grid;grid-template-columns:46% 54%;background:#8a291d;color:white}
+  .front div{position:relative;display:flex;flex-direction:column;justify-content:center;padding:34px clamp(28px,4vw,56px);
+    background:linear-gradient(115deg,#722316,#9f3022);isolation:isolate}
+  .front div::after{content:"";height:32px;position:absolute;bottom:0;left:0;right:0;opacity:.3;z-index:-1;
+    background:radial-gradient(circle at bottom,transparent 18%,#edc084 19% 22%,transparent 23% 32%,#edc084 33% 36%,transparent 37% 46%,#edc084 47% 50%,transparent 51%) 0 0/48px 32px repeat-x}
+  .front img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+  .front .edition{font:700 .95rem/1.6 var(--serif);letter-spacing:.17em;color:#ffe09b;display:flex;align-items:center;gap:14px}
+  .edition::before{content:"";background:currentColor;width:32px;height:1px}
+  .front h1{font-size:clamp(2rem,4.55vw,3.8rem);line-height:1.22;letter-spacing:.04em;margin:22px 0 17px;color:white}
+  .front h1 span{display:block;font-size:.5em;letter-spacing:.1em;margin-bottom:6px}
+  .date{font:700 clamp(1.05rem,1.7vw,1.34rem)/1.5 var(--serif);color:#ffe29d}
+  .front .intro{max-width:25em;margin-top:16px;font-size:1.02rem;letter-spacing:.02em}
+  .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--cream);border:1px solid var(--rule)}
+  .jump a{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 4px;line-height:1.5;text-decoration:none;font-weight:bold}
+  .jump a+a{border-left:1px solid var(--rule)}
+  .jump span,.schedule b{color:var(--red);font-size:1.14rem}
+  .setsubun>section{margin-top:38px}
+  .schedule{margin-top:17px;border-top:2px solid var(--cedar)}
+  .schedule a{display:grid;grid-template-columns:22% 36% 1fr 19px;align-items:center;color:var(--cedar);background:white;
+    padding:14px 3%;border-bottom:1px solid var(--rule);text-decoration:none}
+  .schedule time{font-weight:600;font-size:.96rem}
+  .schedule strong{font-family:var(--serif);font-size:1.25rem}
+  .schedule small{display:inline-block;color:#685945;font:500 .87rem/1.5 sans-serif;min-width:4.5em}
+  .schedule span{font-size:1.1rem;color:var(--red);font-weight:bold}
+  :is(.schedule,.jump) a:is(:hover,:focus-visible){text-decoration:underline;background:#fff2cf}
+  .family{margin:20px 0;padding:14px 20px;border-left:4px solid #b46b21;background:#fcf0da;font-size:.95rem}
+  .family strong,.setsubun .highlight,.label{color:var(--red)}
+  .family a,.address a{white-space:nowrap}
+  .planning{font-size:.93rem;color:#5e5044}
+  .venues,.temples,.signup{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+  .venue,.local{background:white;border:1px solid var(--rule);display:flex;flex-direction:column;padding:24px 26px}
+  .venue:target{outline:2px solid var(--red);background:#fffaf0}
+  .meta{display:flex;align-items:center;gap:12px;font-size:.92rem;font-weight:600;margin-bottom:8px;color:#5d4e3f}
+  .meta span{padding:1px 10px;color:white;background:var(--cedar);font-size:.85rem}
+  .setsubun .highlight{font-weight:bold;margin-top:5px;font-size:1.06rem}
+  .setsubun :is(.venue,.local) .address{font-size:.94rem;margin-top:auto;padding-top:20px}
+  .address a{font-weight:bold}
+  .links,.plans{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+  .links a,.back,.plans a{min-height:44px;display:inline-flex;align-items:center;font-size:.94rem;line-height:1.55}
+  .links a{font-weight:600}
+  .plans{border-top:1px solid var(--rule);padding-top:14px;gap:8px}
+  .plans strong{flex:1 0 100%;font-size:.87rem;color:var(--cedar)}
+  .plans a{justify-content:center;gap:8px;padding:9px 16px;color:white;background:var(--cedar);border-radius:3px;text-decoration:none}
+  .plans a:hover{background:#31634e;text-decoration:underline}
+  .plans svg{flex:none}
+  .back{margin-top:9px}
+  .setsubun #stage{margin-top:20px;background:var(--cream);border-block:2px solid #b67e3a;padding:28px 32px}
+  .label{font-size:.93rem;font-weight:bold;margin-bottom:8px}
+  .signup{gap:4%}
+  .signup h3{font-size:1.2rem;margin-bottom:10px}
+  .signup table{width:100%;min-width:0;table-layout:fixed;background:white;margin-bottom:12px}
+  .signup :is(th,td){text-align:center;border-color:var(--rule);padding:6px 3px;font-variant-numeric:tabular-nums}
+  .signup th{background:var(--cedar);color:white}
+  .signup td:last-child{font-weight:bold;color:var(--red)}
+  .signup strong{color:var(--red)}
+  .temples{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .local{padding:0 0 12px}
+  .local img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:18px}
+  .local>:not(img){margin-inline:18px}
+  .local ul{padding:0;margin-block:10px;list-style:none;font-size:.94rem;font-weight:bold}
+  .local .links{gap:3px 13px}
+  .references{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);font-size:.91rem;color:#564b3e}
+  @media(max-width:960px){
+    .front h1{font-size:4.55vw}
+    .front div{padding:28px 24px 35px}
+    .front .intro{font-size:.95rem}
+    .front img{object-fit:contain;background:#9f3022}
+    .schedule a{grid-template-columns:20% 34% 1fr 16px;padding:12px 2%}
+    .schedule span{font-size:1rem}
+    .schedule strong{font-size:1.1rem}
+    .schedule small{min-width:4em}
+    .temples{grid-template-columns:1fr}
+    .local{display:grid;grid-template-columns:36% 1fr;grid-auto-flow:row;padding-bottom:0}
+    .local img{grid-column:1;grid-row:1/10;object-fit:cover;height:100%;margin:0}
+    .local>:not(img){grid-column:2}
+    .local .meta{margin-top:17px}
+    .venue{padding:18px}
+  }
+  @media(max-width:760px){
+    .setsubun{padding-inline:15px;line-height:1.72}
+    .crumbs{font-size:.78rem;padding:10px 0}
+    .front{display:flex;flex-direction:column-reverse}
+    .front img{height:auto;aspect-ratio:3/2}
+    .front div{padding:20px 6% 24px}
+    .front div::after{height:21px}
+    .front h1{font-size:clamp(2.1rem,9.8vw,3.25rem);margin:9px 0}
+    .front .edition{font-size:.81rem}
+    .front .intro{margin-top:8px;max-width:none;font-size:.92rem;letter-spacing:0}
+    .jump a{flex-direction:column;gap:1px;padding:10px 1px 5px;font-size:clamp(.74rem,3.45vw,.95rem)}
+    .jump span{font-size:.94rem}
+    .setsubun>section{margin-top:26px}
+    .setsubun h2{font-size:clamp(1.35rem,5.8vw,1.6rem)}
+    .schedule a{grid-template-columns:1fr 1.22fr 14px;gap:2px 3px;padding:12px}
+    .schedule time{font-size:.85rem}
+    .schedule strong{display:flex;align-items:center;gap:6px;font-size:1.05rem}
+    .schedule small{min-width:0;font-size:.76rem}
+    .schedule span{grid-column:1/3}
+    .schedule b{grid-row:1/3;grid-column:3}
+    .venues,.signup{grid-template-columns:1fr;gap:16px}
+    .family{padding:13px 14px}
+    .setsubun #stage{padding:20px 15px}
+    .signup th{font-size:.88rem}
+    .links{gap:0 14px}
+    .links a{font-size:.91rem}
+    .plans a{padding:8px 11px;font-size:.88rem}
+    .local{display:flex;padding-bottom:10px}
+    .local img{height:auto;aspect-ratio:1.6}
+    .local .meta{margin-top:14px}
+  }
+  @media(max-width:380px){
+    .jump a{font-size:.74rem}
+    #stage h2{font-size:1.24rem}
+    .schedule a{padding:10px 8px;grid-template-columns:38% 1fr 12px}
+    .schedule strong{font-size:.96rem;gap:4px}
+    .schedule time{font-size:.8rem}
+    .venue{padding:16px 14px}
+    .plans a{flex:1 0 100%}
+  }
+</style>

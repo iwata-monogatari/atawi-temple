@@ -1,5 +1,15 @@
 import { tokushuArticles } from "./editorial";
 
+export const setsubun = {
+  slug: "setsubun-2027",
+  category: "令和九年　節分特集",
+  title: "2027年 磐田から行く節分・豆まき",
+  subtitle: "法多山の福豆まきは2月3日の正午と午後2時。森町・湖西・浜松の豆まき、磐田市内の節分会と厄よけ祈祷もご案内します。",
+  description: "2027年の節分は2月3日（水）。法多山の豆まき時刻と福男・福女の申込方法、小國神社・応賀寺・頭陀寺の行事、磐田の三仭坊・醫王寺・連城寺の節分と厄よけを紹介します。",
+  updated: "2026-12-29",
+  priority: "",
+};
+
 export const joya = {
   slug: "joya-2026",
   category: "令和八年　大晦日特集",
@@ -21,4 +31,4 @@ export const hatsumode = {
 };
 
 // 独自レイアウトの年次特集も、通常の読みものと同じ一覧・件数・サイトマップに含める。
-export const features = [joya, hatsumode, ...tokushuArticles];
+export const features = [setsubun, joya, hatsumode, ...tokushuArticles];
