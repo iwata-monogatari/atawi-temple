@@ -1,254 +1,234 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import atlas from "../data/temple-map.json";
+import { getTemplePurposeIds, templePurposes } from "../lib/purposes";
 import {
-  allDistricts,
-  allTemples,
-  countTemplesBySect,
-  countTemplesByStatus,
-  getDistrictName,
-  getSectGroupName,
-  getStatusLabel,
-  getTempleMediaBySlug,
-  getTempleStatusLabel,
-  googleMapsUrl,
-  hasDetailPage,
+  allDistricts, allTemples, countTemplesBySect, countTemplesByStatus, getDistrictName,
+  getSectGroupName, getStatusLabel, getTempleMediaBySlug, getTempleStatusLabel,
+  getVisibleTempleMediaPhotos, googleMapsUrl, hasDetailPage,
 } from "../lib/temples";
 
-const sects = countTemplesBySect();
 const statusCounts = countTemplesByStatus();
-const statuses = Object.keys(statusCounts).map((status) => ({
-  status,
-  label: getStatusLabel(status),
-  count: statusCounts[status],
-}));
-const quickMapDistrictIds = ["koyo", "mikuriya", "toyoda", "mitsuke", "nanbu"];
-const quickMapDistricts = quickMapDistrictIds
-  .map((districtId) => allDistricts.find((district) => district.district_id === districtId))
-  .filter((district): district is (typeof allDistricts)[number] => Boolean(district));
-const mapItems = allTemples.map((temple) => {
+const districts = allDistricts.map(({ district_id, name }) => ({ id: district_id, name }));
+const purposes = templePurposes.map(({ id, label, keywords }) => ({ id, label, keywords }));
+const positions: Record<string, { address: string; x: number; y: number; group: boolean }> = atlas.locations;
+const rows = allTemples.map((temple) => {
   const media = getTempleMediaBySlug(temple.slug);
+  const photos = getVisibleTempleMediaPhotos(temple.slug);
+  const point = positions[temple.slug];
   return {
-    slug: temple.slug,
-    name: temple.name,
-    kana: temple.name_kana,
-    address: temple.address,
-    districtId: temple.district_id || "__unassigned",
+    ...temple,
+    photo: photos.find((photo) => photo.src === media?.hero_image) || photos[0],
+    district: temple.district_id || "__unassigned",
     districtName: getDistrictName(temple.district_id),
-    sect: temple.sect,
     sectGroup: getSectGroupName(temple.sect),
-    status: temple.status,
     statusLabel: getTempleStatusLabel(temple),
-    detailUrl: hasDetailPage(temple) ? `/temples/${temple.slug}/` : null,
+    detailUrl: `/temples/${temple.slug}/`,
     mapUrl: googleMapsUrl(temple),
-    image: media?.hero_image ?? media?.photos?.[0]?.src ?? null,
-    imageAlt: media?.photos?.[0]?.alt ?? `${temple.name}の写真`,
+    // A changed registry address or status must not silently inherit an old marker.
+    point: temple.status === "existing" && point?.address === temple.address ? point : null,
   };
 });
-const addressCount = allTemples.filter((temple) => temple.address).length;
-const googleMapsLinkCount = mapItems.filter((item) => item.mapUrl).length;
-const mapItemsJson = JSON.stringify(mapItems).replace(/</g, "\\u003c");
+const mapped = rows.filter((row) => row.point);
+const addressed = rows.filter((row) => row.address && row.address !== "所在地不明");
 ---
 
 <BaseLayout
-  title="住所一覧・Googleマップで開く｜ATAWI TEMPLE"
-  description="磐田市内の寺院を地区、宗派、状態で絞り込み、住所一覧とGoogleマップリンクから確認できるATAWI TEMPLEの一覧ページです。"
+  title="磐田市のお寺を地図から探す｜住所一覧・Googleマップ｜ATAWI TEMPLE"
+  description="磐田市のお寺を地区別の地図と住所一覧で調べられます。寺院名・宗派・現況で絞り込み、詳細やGoogleマップへ進めます。"
 >
-  <section class="page-title">
-    <p class="eyebrow">Address List</p>
-    <h1>住所一覧・Googleマップで開く</h1>
-    <p>地区・宗派・状態で絞り込み、各寺院の住所とGoogleマップリンクを一覧で確認できます。</p>
-  </section>
+  <div class="section temple-map-shell">
+    <header class="atlas-heading">
+      <h1>地図からお寺を探す</h1>
+      <a href="#map-list">住所一覧へ ↓</a>
+    </header>
 
-  <section class="section">
-    <div class="stats-grid">
-      <article class="stat-card">
-        <span>登録件数</span>
-        <strong>{allTemples.length}</strong>
-        <small>寺院・関連宗教法人の総数</small>
-      </article>
-      <article class="stat-card">
-        <span>住所掲載</span>
-        <strong>{addressCount}</strong>
-        <small>所在地を確認できる件数</small>
-      </article>
-      <article class="stat-card">
-        <span>地区分類</span>
-        <strong>{allDistricts.length}</strong>
-        <small>9地区の分類で絞り込み</small>
-      </article>
-      <article class="stat-card">
-        <span>Googleマップリンク</span>
-        <strong>{googleMapsLinkCount}</strong>
-        <small>各寺院を外部地図で開く</small>
-      </article>
-    </div>
-  </section>
-
-  <section
-    class="section temple-map-shell"
-  >
-    <div class="map-quick-filter" aria-label="主要地区フィルタ">
-      <span>地区フィルタ</span>
-      {quickMapDistricts.map((district) => (
-        <button type="button" data-map-district={district.district_id} data-track-click="temple_map_click">{district.name}</button>
-      ))}
-      <button type="button" data-map-district="" data-track-click="temple_map_click">すべて</button>
-    </div>
-
-    <form id="map-filter-form" class="search-form map-filter-form">
-      <div class="search-field">
-        <label for="map-q">キーワード</label>
-        <input id="map-q" name="q" type="search" placeholder="寺院名・住所・宗派" />
+    <div class="atlas-layout">
+      <div class="atlas-panel" id="temple-atlas" hidden>
+        <div class="atlas-bar">
+          <h2 id="atlas-title" tabindex="-1">磐田市の地区を選ぶ</h2>
+          <button id="atlas-back" type="button" hidden>全市に戻る</button>
+        </div>
+        <div class="atlas-canvas" role="group" aria-labelledby="atlas-title" aria-describedby="atlas-note">
+          <svg aria-hidden="true" width="100%" height="100%">
+            <g id="atlas-land">
+              <path d={atlas.outline} fill="#dce8d2" />
+              <path d={atlas.towns} class="town-lines" />
+              <path d={atlas.outline} class="city-line" />
+            </g>
+            <g id="atlas-leaders" />
+            <g id="atlas-dots" />
+          </svg>
+          <span class="atlas-north" aria-hidden="true">北</span>
+          {districts.map(({ id, name }) => (
+            <button type="button" class="atlas-label area-label" data-map-district={id}
+              data-track-click="temple_map_click" hidden>{name} <span></span></button>
+          ))}
+          {mapped.map(({ slug, name, address }) => (
+            <a class="atlas-label place-label" href={`#place-${slug}`} data-map-slug={slug}
+              aria-label={`${name}（${address}）の住所と地図リンク`} hidden>{name}</a>
+          ))}
+        </div>
+        <p id="atlas-note">地区名を選ぶと拡大します。点は現存するお寺などの登録住所付近で、入口や駐車場の位置は示していません。</p>
+        <details class="atlas-credit">
+          <summary>地図の見方と出典</summary>
+          <p>地図上の地区名は当サイトの分類です。細い線は大字界の概略です。登録{rows.length}件のうち住所掲載は{addressed.length}件、位置の目安を表示できるものは{mapped.length}件です。地区名の件数には地図に点がない記録も含みます。</p>
+          <p>地番の配置から求めた代表点を丸めて表示しています。枝番がない住所で分筆後の地番が近接する場合は、その範囲の目安です。現況不明の記録などは住所一覧でご確認ください。測量・土地境界の確認には使えません。</p>
+          <p>この地図は次のデータを改変して利用しています。<a href={atlas.source}>大字界・地番図（2026年1月1日時点）</a> 磐田市、
+            <a href="https://creativecommons.org/licenses/by/2.1/jp/">クリエイティブ・コモンズ・ライセンス 表示 2.1 日本</a>。資料確認日 {atlas.checked}</p>
+        </details>
       </div>
-      <div class="search-field">
-        <label for="map-district">地区</label>
-        <select id="map-district" name="district">
-          <option value="">すべて</option>
-          {allDistricts.map((district) => <option value={district.district_id}>{district.name}</option>)}
-          <option value="__unassigned">地区未確定</option>
-        </select>
-      </div>
-      <div class="search-field">
-        <label for="map-sect">宗派・関連法人</label>
-        <select id="map-sect" name="sect">
-          <option value="">すべて</option>
-          {sects.map((sect) => <option value={sect.name}>{sect.name}（{sect.count}）</option>)}
-        </select>
-      </div>
-      <div class="search-field">
-        <label for="map-status">状態</label>
-        <select id="map-status" name="status">
-          <option value="">すべて</option>
-          {statuses.map((item) => <option value={item.status}>{item.label}（{item.count}）</option>)}
-        </select>
-      </div>
-      <button type="submit" data-track-click="temple_search_refine">絞り込み</button>
-    </form>
 
-    <div class="map-list-heading">
-      <h2>住所一覧</h2>
-      <span id="map-result-count" class="small" aria-live="polite"></span>
-    </div>
-    <div id="map-results" class="map-result-grid"></div>
-    <script is:inline type="application/json" id="map-temple-data" set:html={mapItemsJson} />
-  </section>
-
-  <script is:inline>
-    // @ts-nocheck
-    const mapForm = document.querySelector("#map-filter-form");
-    const mapResults = document.querySelector("#map-results");
-    const mapResultCount = document.querySelector("#map-result-count");
-    const mapQuickButtons = document.querySelectorAll("[data-map-district]");
-    const mapDataEl = document.querySelector("#map-temple-data");
-    const mapItems = JSON.parse(mapDataEl?.textContent || "[]");
-
-    function escapeHtml(value) {
-      return String(value || "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function normalize(value) {
-      return String(value || "").toLowerCase().normalize("NFKC").replace(/\s+/g, "");
-    }
-
-    function valuesFromForm() {
-      return Object.fromEntries(new FormData(mapForm).entries());
-    }
-
-    function readMapParams() {
-      const params = new URLSearchParams(window.location.search);
-      for (const element of mapForm.elements) {
-        if (element instanceof HTMLInputElement || element instanceof HTMLSelectElement) {
-          if (element.name) element.value = params.get(element.name) || "";
-        }
-      }
-    }
-
-    function writeMapParams(values) {
-      const params = new URLSearchParams();
-      for (const [key, value] of Object.entries(values)) {
-        if (typeof value === "string" && value) params.set(key, value);
-      }
-      const query = params.toString();
-      history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
-    }
-
-    function updateQuickDistrictState(districtId) {
-      mapQuickButtons.forEach((button) => {
-        button.classList.toggle("is-active", (button.dataset.mapDistrict || "") === (districtId || ""));
-      });
-    }
-
-    function filteredItems() {
-      const values = valuesFromForm();
-      const keyword = normalize(values.q || "");
-      return mapItems.filter((item) => {
-        if (keyword && !normalize([item.name, item.kana, item.address, item.districtName, item.sect, item.sectGroup, item.statusLabel].join(" ")).includes(keyword)) return false;
-        if (values.district && item.districtId !== values.district) return false;
-        if (values.sect && item.sectGroup !== values.sect) return false;
-        if (values.status && item.status !== values.status) return false;
-        return true;
-      });
-    }
-
-    function renderList(items) {
-      mapResultCount.textContent = `${items.length}件表示`;
-      mapResults.innerHTML = items.map((item) => {
-        const title = item.detailUrl
-          ? `<a href="${escapeHtml(item.detailUrl)}" data-track-click="temple_detail_click">${escapeHtml(item.name)}</a>`
-          : escapeHtml(item.name);
-        const image = item.image
-          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt)}" loading="lazy" />`
-          : `<span class="map-result-noimage">写真準備中</span>`;
-        return `
-          <article class="map-result-card">
-            <a class="map-result-image" href="${escapeHtml(item.detailUrl || item.mapUrl)}" ${item.detailUrl ? `data-track-click="temple_detail_click"` : ""}>${image}</a>
-            <div>
-              <div class="card-topline">
-                <span class="status status-${escapeHtml(item.status)}">${escapeHtml(item.statusLabel)}</span>
-                <span>${escapeHtml(item.districtName)}</span>
+      <div class="atlas-list" id="map-list">
+        <h2>住所一覧 <span id="map-result-count" aria-live="polite">{rows.length}件</span></h2>
+        <form id="map-filter-form" class="search-form map-filter-form" data-purposes={JSON.stringify(purposes)} hidden>
+          <div class="search-field atlas-query">
+            <label for="map-q">寺院名・読み方・住所・宗派・目的</label>
+            <input id="map-q" name="q" type="search" placeholder="例　見付 曹洞宗" />
+          </div>
+          <div class="search-field">
+            <label for="map-district">地区</label>
+            <select id="map-district" name="district">
+              <option value="">すべて</option>
+              {districts.map(({ id, name }) => <option value={id}>{name}</option>)}
+              <option value="__unassigned">地区未確定</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="map-sect">宗派・関連法人</label>
+            <select id="map-sect" name="sect">
+              <option value="">すべて</option>
+              {countTemplesBySect().map((sect) => <option value={sect.name}>{sect.name}（{sect.count}）</option>)}
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="map-status">状態</label>
+            <select id="map-status" name="status">
+              <option value="">すべて</option>
+              {Object.entries(statusCounts).map(([status, count]) => (
+                <option value={status}>{getStatusLabel(status)}（{count}）</option>
+              ))}
+            </select>
+          </div>
+          <button type="reset">条件をクリア</button>
+          <button type="submit" data-track-click="temple_search_refine">絞り込み</button>
+        </form>
+        <noscript>地区・宗派で探す場合は<a href="/areas/">地区一覧</a>をご利用ください。</noscript>
+        <p id="map-purposes" class="small" hidden></p>
+        <p id="map-feedback" hidden>該当する記録がありません。検索語を短くするか、条件をクリアしてください。</p>
+        <div id="map-results" class="map-result-grid">
+          {rows.map((row) => (
+            <article class="map-result-card" id={`place-${row.slug}`} tabindex="-1"
+              data-slug={row.slug} data-district={row.district} data-status={row.status} data-sect={row.sectGroup}
+              data-topics={getTemplePurposeIds(row).join(" ")}
+              data-words={[row.name, row.name_kana, ...(row.aliases || []), row.address, row.districtName, row.sect, row.sectGroup, row.statusLabel].join(" ")}
+              data-x={row.point?.x} data-y={row.point?.y}>
+              <a class="map-result-image" href={row.detailUrl} data-track-click="temple_detail_click"
+                aria-label={`${row.name}の記録を読む`}>
+                {row.photo ? (
+                  <img src={row.photo.src} alt={row.photo.alt} loading="lazy" decoding="async" width="120" height="120" />
+                ) : <span class="map-result-noimage">写真準備中</span>}
+              </a>
+              <div class="map-place">
+                <div class="card-topline">
+                  <span class={`status status-${row.status}`}>{row.statusLabel}</span>
+                  <span>{row.districtName}</span>
+                </div>
+                <h3><a href={row.detailUrl} data-track-click="temple_detail_click">{row.name}</a></h3>
+                <p>{row.address}</p>
+                <p class="small">{row.sectGroup}{row.point?.group && " ・ 地図は枝番をまとめた目安"}</p>
+                <div class="map-card-actions">
+                  <a href={row.detailUrl} data-track-click="temple_detail_click">{hasDetailPage(row) ? "詳細ページ" : "基本情報"}</a>
+                  <a href={row.mapUrl} target="_blank" rel="noreferrer" data-track-click="temple_map_click"
+                    aria-label={`${row.name}をGoogleマップで検索（新しいタブ）`}>Googleマップ ↗</a>
+                  {row.point && <button type="button" class="locate" hidden>地図で見る</button>}
+                </div>
               </div>
-              <h3>${title}</h3>
-              <dl class="compact-list">
-                <div><dt>住所</dt><dd>${escapeHtml(item.address)}</dd></div>
-                <div><dt>宗派</dt><dd>${escapeHtml(item.sectGroup)}</dd></div>
-              </dl>
-              <div class="map-card-actions">
-                ${item.detailUrl ? `<a href="${escapeHtml(item.detailUrl)}" data-track-click="temple_detail_click">詳細ページ</a>` : ""}
-                <a href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noreferrer">Googleマップ</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function applyFilters() {
-      const items = filteredItems();
-      const values = valuesFromForm();
-      writeMapParams(values);
-      updateQuickDistrictState(values.district);
-      renderList(items);
-    }
-
-    if (mapForm) {
-      mapForm.addEventListener("input", applyFilters);
-      mapForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        applyFilters();
-      });
-    }
-    mapQuickButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const districtSelect = mapForm.elements.namedItem("district");
-        if (districtSelect) districtSelect.value = button.dataset.mapDistrict || "";
-        applyFilters();
-      });
-    });
-    readMapParams();
-    applyFilters();
+            </article>
+          ))}
+        </div>
+        <a class="map-return" href="#map-list">絞り込みに戻る ↑</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    import "../lib/temple-map";
   </script>
 </BaseLayout>
+
+<style>
+  .temple-map-shell { padding-block: clamp(16px,3vw,36px) 54px; }
+  .temple-map-shell [hidden] { display: none; }
+  .temple-map-shell button, .atlas-credit summary { cursor: pointer; }
+  .atlas-heading, .atlas-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .atlas-heading { margin-bottom: 1.2rem; }
+  .atlas-heading h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.45rem); line-height: 1.3; }
+  .atlas-heading a, .map-return { font-weight: 700; }
+  .atlas-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: start; gap: clamp(16px, 3vw, 34px); }
+  .atlas-panel, .atlas-list { min-width: 0; scroll-margin-top: 14px; }
+  .atlas-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .atlas-layout h2 { font-size: clamp(1.08rem, 2vw, 1.32rem); margin: 0; line-height: 1.6; }
+  .atlas-bar { min-height: 54px; padding: 6px 14px; }
+  #atlas-back { font-size: .9rem; min-height: 42px; padding: 5px 12px; }
+  .atlas-canvas { position: relative; isolation: isolate; height: clamp(454px, 55vh, 550px); background: #f1f1e8; }
+  .atlas-canvas svg { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .town-lines, .city-line { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .town-lines { stroke: #aec5a6; stroke-width: .65; }
+  .city-line { stroke: #64875b; stroke-width: 1.5; }
+  .atlas-north { position: absolute; top: 10px; left: 22px; font-size: .8rem; font-weight: 700; color: var(--accent-strong); }
+  .atlas-panel:has(#atlas-back:not([hidden])) .atlas-north { display: none; }
+  .atlas-north::before { content: ""; display: block; margin: auto; width: 14px; height: 20px; background: currentColor; clip-path: polygon(50% 0,100% 100%,50% 76%,0 100%); }
+  .atlas-label { position: absolute; padding: 3px 1px; min-height: 42px; transform: translateY(-50%); font-size: clamp(.82rem, 1.5vw, .94rem); font-weight: 700; border-radius: 7px; display: flex; gap: 3px; align-items: center; justify-content: center; line-height: 1.2; text-decoration: none; }
+  .area-label { background: #345732; color: white; }
+  .area-label span { color: #f6e3a9; font-size: .84em; }
+  .area-label:disabled { opacity: .6; cursor: default; }
+  .place-label { background: var(--paper); color: var(--accent-strong); border: 1px solid #728a64; }
+  .atlas-label:focus-visible, .atlas-label:hover:not(:disabled), .atlas-label.is-current { background: #704815; color: white; outline: 3px solid #d9a451; outline-offset: 0; z-index: 1; }
+  #atlas-note, .atlas-credit { margin: 0; padding: 10px 14px; font-size: .87rem; line-height: 1.6; }
+  .atlas-credit { border-top: 1px solid var(--line); color: var(--muted); }
+  .atlas-credit summary { color: var(--accent-strong); font-weight: 700; }
+  .atlas-credit p { margin: .6rem 0 0; }
+  .atlas-list h2 { margin-bottom: .65rem; }
+  #map-result-count { font-size: .92rem; font-weight: 600; color: var(--accent-strong); }
+  .map-filter-form { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; padding: 14px; }
+  .map-filter-form .search-field { min-width: 0; grid-template-columns: minmax(0,1fr); font-size: .88rem; gap: 3px; }
+  .atlas-query { grid-column: 1 / -1; }
+  .map-filter-form :is(select,input,button) { min-height: 44px; padding: 6px 8px; min-width: 0; font-size: 1rem; }
+  .map-filter-form button[type="reset"] { color: var(--accent-strong); background: transparent; text-decoration: underline; font-size: .88rem; }
+  .map-filter-form button[type="submit"] { grid-column: span 2; }
+  .map-result-grid { grid-template-columns: minmax(0,1fr); }
+  .map-result-card { grid-template-columns: minmax(76px, 28%) minmax(0,1fr); scroll-margin: 12px; gap: 12px; }
+  .map-result-card:target, .map-result-card:focus { outline: 3px solid #916628; outline-offset: 1px; }
+  .map-result-image { align-self: start; aspect-ratio: 1 / 1; min-height: 0; }
+  .map-result-image img { min-width: 0; min-height: 0; }
+  .map-place, .map-result-noimage { overflow-wrap: anywhere; }
+  .map-place h3 { margin-block: 4px; font-size: 1.25rem; }
+  .map-place p { margin: 0; line-height: 1.55; }
+  .map-place .card-topline { margin: 0; flex-wrap: wrap; }
+  .map-card-actions { gap: 0 14px; margin-top: 5px; align-items: center; }
+  .map-card-actions a, .locate { display: inline-flex; align-items: center; min-height: 42px; }
+  .locate { padding: 6px 10px; background: #e4ebdd; color: var(--accent-strong); }
+  .map-return { display: block; text-align: center; padding: 1.25rem; }
+  @media (min-width: 861px) and (min-height: 720px) {
+    .atlas-panel:not(:has(details[open])) { position: sticky; top: 10px; }
+  }
+  @media (max-width: 860px) {
+    .atlas-layout { grid-template-columns: minmax(0, 1fr); max-width: 580px; margin-inline: auto; }
+    .atlas-heading { max-width: 580px; margin: 0 auto .9rem; }
+  }
+  @media (max-width: 510px) {
+    .atlas-bar { padding-inline: 10px; }
+    .atlas-canvas { height: 454px; }
+    .map-filter-form { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 10px; }
+    .map-filter-form .search-field:nth-child(4) { grid-column: 1 / -1; }
+    .map-filter-form button[type="submit"] { grid-column: auto; }
+    .map-result-card { padding: 10px; gap: 8px; }
+    .map-place .card-topline { font-size: .8rem; gap: 5px; }
+    .map-card-actions { gap: 0 10px; font-size: .84rem; }
+  }
+  @media (max-width: 360px) {
+    .atlas-heading a { font-size: .86rem; }
+    .atlas-label { font-size: .76rem; }
+    .map-result-image { aspect-ratio: 4 / 5; }
+  }
+</style>

@@ -12,6 +12,10 @@ import {
 
 import { allRefurbFacts, getGradeLabel } from "../../lib/refurb";
 
+import { visitInfo } from "../../lib/visits";
+import { eventsFor } from "../../lib/annual-events";
+const existing = allTemples.filter(t => t.status === "existing");
+const visits = existing.map(visitInfo);
 const statusCounts = countTemplesByStatus();
 const refurbFacts = allRefurbFacts();
 const gradeCounts = { T1: 0, T2: 0, T3: 0 } as Record<string, number>;
@@ -64,6 +68,18 @@ const sectTotal = sectCounts.reduce((total, sect) => total + sect.count, 0);
     </div>
   </section>
 
+  <section class="section" id="visit-status">
+    <h2>訪問前に確認できること</h2>
+    <p>現存と分類している{existing.length}件のうち、基本情報欄に公開資料をもとに案内を掲載した件数です。</p>
+    <div class="visit-stats">
+      <p>電話番号<strong>{visits.filter(v=>v.phone).length}件</strong></p>
+      <p>交通・所在地の注意<strong>{visits.filter(v=>v.transport).length}件</strong></p>
+      <p>駐車場の案内<strong>{visits.filter(v=>v.entry?.parking).length}件</strong></p>
+      <p>行事の記録<strong>{existing.filter(t=>eventsFor(t).length).length}件</strong></p>
+    </div>
+    <p>未確認の欄があっても、設備や行事がないとは限りません。現地の状況や受付の可否は寺院にご確認ください。</p>
+    <nav><a href="/map/">地図で探す</a><a href="/calendar/">年間行事を調べる</a></nav>
+  </section>
   {refurbFacts.length > 0 && (
     <section class="section">
       <h2>ページ充実度（品質等級）</h2>

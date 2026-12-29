@@ -108,6 +108,9 @@ const structuredData = [
               <p class="section-number">{String(index + 1).padStart(2, "0")}</p>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {article.slug === "bodaiji-02" && index === 1 && (
+                <p><a href="/search/">寺院名や宗派から候補を探す</a>　<a href="/map/">地図と住所を照合する</a></p>
+              )}
             </section>
             {index < 3 && (() => {
               const illustration = article.longform!.illustrations[index];

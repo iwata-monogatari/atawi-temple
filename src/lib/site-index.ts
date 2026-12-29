@@ -38,6 +38,8 @@ export const siteIndexGroups: IndexGroup[] = [
       { path: "/sects/", title: "宗派・関連法人から探す" },
       { path: "/search/", title: "寺院名・宗派で検索" },
       { path: "/map/", title: "住所一覧・地図" },
+      { path: "/calendar/", title: "磐田のお寺の年間行事" },
+      { path: "/heritage/", title: "現地写真でたどる磐田のお寺と歴史" },
       { path: "/status/", title: "調査状況" },
       { path: "/updates/", title: "更新情報" },
       { path: "/knowledge/", title: "寺院の基礎資料（一覧）" },

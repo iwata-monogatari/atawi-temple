@@ -1,4 +1,4 @@
-/* Keep every home section, link and description; compact spacing only here. */
+/* Home page layout */
 .home-page .site-header { gap: 16px; padding-block: 14px; }
 .home-page .site-header nav { min-width: 0; }
 .home-page main > .section { padding-block: 30px; }
@@ -82,3 +82,76 @@
   .home-page .district-card span, .home-page .district-card small { grid-column: 1 / -1; }
   .home-page .update-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+
+
+/* Garden photograph, search and six ways to begin. */
+.home-page main .hero-content {padding-block:32px 28px}
+.home-page .hero h1 {font-size:clamp(2rem,4.3vw,3.75rem);line-height:1.24;letter-spacing:.01em}
+.home-page .hero .eyebrow {color:#f1d495}
+.home-page .hero .hero-support-copy {font-size:1rem;line-height:1.65;max-width:42em}
+.home-page .photo-controls {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
+.home-page .photo-controls .hero-photo-meta {padding:3px 12px;margin:0;display:flex;align-items:center;gap:12px;background:none;backdrop-filter:none}
+.home-page .photo-controls .hero-photo-meta a {text-decoration:underline;text-underline-offset:4px}
+.home-page .hero-photo-meta span {color:#fff;font-size:.88rem}
+.home-page .photo-controls .hero-slide-pause {border:1px solid #ffffff70;font-weight:500;font-size:.84rem;background:#121d14a6;color:white;padding:6px 10px;min-height:40px}
+.home-page .photo-controls .hero-slide-dots {margin:0;gap:2px}
+.home-page .photo-controls .hero-slide-dot {height:32px;width:26px;background:transparent;cursor:pointer}
+.home-page .photo-controls .hero-slide-dot::after {content:"";display:block;background:#ffffff80;height:4px;border-radius:3px;width:19px}
+.home-page .photo-controls .hero-slide-dot.is-active::after {background:#ffcf75}
+.home-page .hero-search {margin-top:14px;max-width:650px}
+.home-page .hero-search label {font-size:.94rem;margin-bottom:6px}
+.home-page .hero-search button {background:#43663d;min-width:84px}
+.home-page .hero-search input {min-width:0}
+.temple-ways,.secondary-ways {width:min(1100px,calc(100% - 32px));margin-inline:auto}
+.temple-ways {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:22px;border:1px solid #d6d0be;border-radius:10px;background:var(--paper);box-shadow:0 4px 12px #59492508}
+.temple-ways a {color:#254530;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 5px;justify-content:center;font-weight:650;text-decoration:none;line-height:1.5;text-align:center;border-left:1px solid #e1ddcc}
+.temple-ways a:first-child {border-left:none}
+.temple-ways svg {flex-shrink:0;color:#886124}
+.temple-ways a:hover,.temple-ways a:focus-visible {background:#e8eee1}
+.secondary-ways {display:flex;gap:0 25px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:6px}
+.secondary-ways a {display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:600}
+.home-page main .memorial {display:none;border-block:1px solid #d8d3c4}
+.home-page main .memorial:target {display:block}
+.memorial div {display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.memorial h2 {margin-bottom:8px}
+.home-page .pickup-card-summary {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+@media(max-width:945px) {
+ .temple-ways {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .temple-ways a {flex-direction:row;min-height:66px}
+ .temple-ways a:nth-child(4) {border-left:0}
+ .temple-ways a:nth-child(n+4) {border-top:1px solid #e1ddcc}
+}
+@media(max-width:720px) {
+ .home-page main .hero-content {padding-block:22px 18px}
+ .home-page .hero h1 {font-size:clamp(1.25rem,6.85vw,2.35rem);line-height:1.38}
+ .home-page .hero .eyebrow {font-size:.85rem}
+ .home-page .hero .hero-rule {margin:8px 0 12px;width:48px;height:2px}
+ .home-page .hero .hero-support-copy {font-size:.93rem;margin-bottom:10px}
+ .home-page .photo-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;margin-top:10px}
+ .home-page .photo-controls .hero-photo-meta {padding:0 0 0 9px;display:grid;gap:0}
+ .home-page .hero-photo-meta span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
+ .home-page .photo-controls .hero-slide-pause {min-height:44px}
+ .home-page .photo-controls .hero-slide-dots {grid-column:1/-1;gap:7px}
+ .home-page .photo-controls .hero-slide-dot {width:30px}
+ .home-page .hero-search {margin-top:3px}
+ .home-page .hero-search label {font-size:.86rem}
+ .home-page .hero-search div {gap:6px}
+ .home-page .hero-search input {padding:10px;font-size:1rem}
+ .home-page .hero-search button {padding:10px;min-width:62px}
+ .temple-ways {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:15px}
+ .temple-ways a {font-size:clamp(.8rem,3.8vw,1rem);gap:7px;padding:11px 3px;min-height:57px}
+ .temple-ways a:nth-child(odd) {border-left:0}
+ .temple-ways a:nth-child(even) {border-left:1px solid #e1ddcc}
+ .temple-ways a:nth-child(3) {border-top:1px solid #e1ddcc}
+ .temple-ways svg {width:21px;height:21px}
+ .secondary-ways {gap:0 12px}
+ .secondary-ways a {font-size:clamp(.79rem,3.65vw,.96rem)}
+ .home-page .pickup-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-page .pickup-card-summary {font-size:.87rem;-webkit-line-clamp:3}
+ .home-page .pickup-card-body {padding:10px}
+ .home-page .pickup-card-body h3 {font-size:1.12rem}
+}
+
+.home-page .photo-controls .hero-slide-pause[hidden] {display:none}
+.home-page .hero-search button {cursor:pointer}
+.home-page .hero-search button:is(:focus-visible,:hover) {background:#294921}

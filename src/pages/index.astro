@@ -150,13 +150,13 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
       ))}
     </div>
     <div class="hero-content">
-      <p class="eyebrow">公開資料と現地確認をもとに整理しています</p>
+      <p class="eyebrow">静岡県磐田市　／　{allTemples.length}件の寺院記録</p>
       <span class="hero-rule" aria-hidden="true"></span>
       <h1>いつものまちに、<br />まだ知らないお寺がある。</h1>
-      <p class="brand-name">ATAWI TEMPLE</p>
       <p class="hero-support-copy">磐田市のお寺・菩提寺を、寺院名・地区・宗派・住所から探せます。写真と地域の物語もご覧ください。</p>
+      <div class="photo-controls">
       {firstHeroSlide && (
-        <div class="hero-photo-meta" aria-live="polite">
+        <div class="hero-photo-meta">
           <a id="hero-slide-link" href={firstHeroSlide.href} data-track-click="temple_detail_click">
             {firstHeroSlide.templeName}
           </a>
@@ -164,7 +164,7 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
         </div>
       )}
       {heroSlides.length > 1 && (
-        <button type="button" class="hero-slide-pause" data-hero-pause aria-pressed="false">写真の自動切替を止める</button>
+        <button type="button" class="hero-slide-pause" data-hero-pause aria-pressed="false">写真を停止</button>
         <div class="hero-slide-dots" aria-label="ヒーロー写真">
           {heroSlides.map((slide, index) => (
             <button
@@ -177,14 +177,15 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
           ))}
         </div>
       )}
+      </div>
       <form class="hero-search" action="/search/" method="get">
-        <label for="q">寺院名・読み方・住所・宗派・ご本尊・札所名から検索</label>
+        <label for="q">寺院名・読み方・地区・宗派・目的で検索</label>
         <div>
           <input
             id="q"
             name="q"
             type="search"
-            placeholder="せんこうじ / 宣光寺 / 見付 / 曹洞宗 / 廃寺"
+            placeholder="例　見付 曹洞宗"
           />
           <button type="submit" data-track-click="temple_search_refine">検索</button>
         </div>
@@ -212,10 +213,14 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
 
         let paused = false;
         const pauseButton = root.querySelector<HTMLButtonElement>("[data-hero-pause]");
-        pauseButton?.addEventListener("click", () => {paused = !paused; pauseButton.setAttribute("aria-pressed",String(paused)); pauseButton.textContent = paused ? "写真の自動切替を再開する" : "写真の自動切替を止める"; if (paused) stop(); else start();});
+        pauseButton?.addEventListener("click", () => {paused = !paused; pauseButton.setAttribute("aria-pressed",String(paused)); pauseButton.textContent = paused ? "写真を再生" : "写真を停止"; if (paused) stop(); else start();});
         let activeIndex = 0;
         let timer: number | null = null;
         const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        function respectMotion() {
+          if (pauseButton) pauseButton.hidden = motionQuery.matches;
+          start();
+        }
 
         function setActiveSlide(nextIndex: number) {
           activeIndex = (nextIndex + slides.length) % slides.length;
@@ -261,16 +266,40 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
         root.addEventListener("mouseenter", stop);
         root.addEventListener("mouseleave", start);
         document.addEventListener("visibilitychange", start);
-        motionQuery.addEventListener?.("change", start);
-        start();
+        motionQuery.addEventListener?.("change", respectMotion);
+        respectMotion();
       })();
     </script>
   </section>
 
+  <nav class="temple-ways" aria-label="目的に合わせて探す">
+    {[
+      ["/search/","お寺を探す","M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"],
+      ["/map/","地図から探す","M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"],
+      ["/topics/bodaiji/bodaiji-02/","菩提寺の調べ方","M3 11l9-8 9 8M5 10v11h14V10M10 13a2 2 0 1 1 3 1.7c-1 .5-1 1-1 1.3M12 18h.1"],
+      ["/search/?purpose=houyou","法要を調べる","M3 20h18M5 16h14l-2-4V9a5 5 0 0 0-10 0v3l-2 4ZM12 2v2M7 12h10M10 17a2 2 0 0 0 4 0"],
+      ["#memorial","永代供養・納骨","M12 20C5 20 2 16 2 10c6 0 10 4 10 10Zm0 0c7 0 10-4 10-10-6 0-10 4-10 10ZM7 11c0-3 3-7 5-9 2 2 5 6 5 9"],
+      ["/heritage/","写真と歴史","M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9h4M15 9h4"],
+    ].map(([href, label, d]) => (
+      <a href={href}><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={d}/></svg>{label}</a>
+    ))}
+  </nav>
+  <div class="secondary-ways">
+    <a href="#districts">地区から探す</a>
+    <a href="/calendar/">年間行事カレンダー</a>
+    <a href="/topics/#priority-guides">家族のガイド</a>
+  </div>
+  <section class="section memorial" id="memorial" aria-label="永代供養と納骨">
+    <h2>永代供養・納骨について調べる</h2>
+    <p>資料に記載のある寺院を探せます。現在の受け入れや費用は、各寺院にお確かめください。</p>
+    <div><a class="button-link" href="/search/?purpose=eitaikuyo">永代供養の記載がある寺院</a>
+    <a class="button-link" href="/search/?purpose=nokotsu">納骨の記載がある寺院</a>
+    <a href="/topics/ohaka/ohaka-01/">家族でお墓のことを話す</a></div>
+  </section>
   <section class="section">
     <div class="section-heading">
       <h2>写真とことばで知る、磐田のお寺</h2>
-      <a href="/temples/">ATAWI TEMPLEに登録されている寺院をすべて見る</a>
+      <a href="/temples/">全寺院を見る →</a>
     </div>
     <div id="pickup-temples" class="pickup-grid" data-pickup-count="6">
       <p class="small">読み込み中...</p>
@@ -381,22 +410,7 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
   <DiscoveryReading />
 
 
-  <section class="section home-purpose-entries" aria-labelledby="home-purpose-title">
-    <p class="eyebrow">What do you need?</p>
-    <h2 id="home-purpose-title">知りたいことから選ぶ</h2>
-    <div class="home-purpose-grid">
-      <article><span>01</span><h3>菩提寺・お寺を探したい</h3><p>寺院名、地区、宗派、住所、本尊などから磐田市のお寺を探せます。</p><a class="button-link" href="/search/" data-track-click="temple_search">菩提寺・お寺を探す</a></article>
-      <article><span>02</span><h3>法要・墓・仏壇について調べたい</h3><p>法要の準備、お墓、仏壇、お寺との付き合いなど、家族が確認しておきたいことをまとめています。</p><a class="button-link" href="/topics/#priority-guides">家族のためのガイドを見る</a></article>
-      <article><span>03</span><h3>実家の菩提寺がわからない</h3><p>親から詳しく聞いていない、寺の名前を忘れた、墓は分かるがお寺が分からない場合の確認方法を案内します。</p><a class="button-link" href="/topics/bodaiji/bodaiji-02/">菩提寺の調べ方を見る</a></article>
-    </div>
-  </section>
-
-  <section class="section home-search-panel" aria-labelledby="home-search-title">
-    <div><p class="eyebrow">Temple Search</p><h2 id="home-search-title">寺院を検索する</h2><p>寺院名・地区・宗派・住所・本尊から検索できます。</p></div>
-    <form action="/search/" method="get"><label for="journey-q">寺院名・読み方・住所・宗派・本尊</label><div><input id="journey-q" name="q" type="search" placeholder="例：見付、曹洞宗、観音菩薩" /><button type="submit" data-track-click="temple_search">検索する</button></div></form>
-  </section>
-
-  <section class="section">
+  <section class="section" id="districts">
     <div class="section-heading">
       <h2>9地区から探す</h2>
       <a href="/search/">検索へ</a>
@@ -488,16 +502,11 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
       <em>Amazon販売ページと概要版41ページをご案内しています</em>
     </a>
     <div class="discovery-card discovery-search">
-      <form action="/search/" method="get">
-        <label for="home-q">寺院名で探す</label>
-        <div>
-          <input id="home-q" name="q" type="search" placeholder="寺院名・読み方・住所" />
-          <button type="submit" data-track-click="temple_search_refine">検索</button>
-        </div>
-      </form>
+      <a href="/calendar/"><strong>お寺の年間行事を月別に見る →</strong></a>
+      <a href="/heritage/"><strong>境内の写真から磐田の歴史を読む →</strong></a>
       <a class="discovery-map-link" href="/map/" data-track-click="temple_map_click">
         <span>住所一覧・Googleマップ</span>
-        <strong>住所と外部地図で確認</strong>
+        <strong>地図からお寺を探す</strong>
         <em>地区フィルタとGoogleマップリンクを一覧で確認</em>
       </a>
     </div>
@@ -516,7 +525,6 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
     <a href="/search/?status=existing">現存寺院</a>
     {statusCounts.ruin ? <a href="/search/?status=ruin">廃寺・寺院跡</a> : <span class="filter-chip-disabled">廃寺・寺院跡 準備中</span>}
     <a href="/search/?sect=曹洞宗">曹洞宗</a>
-    <a href="/map/" data-track-click="temple_map_click">住所一覧を見る</a>
     <a href="/sects/">宗派から探す</a>
   </section>
 

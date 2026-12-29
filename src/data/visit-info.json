@@ -1,0 +1,637 @@
+{
+  "anzenji-iwai": {
+    "phone": "0538-36-3824",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「安全寺」",
+        "url": "https://sotozen-navi.com/detail/index_221217.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "chionsai-hitokoto": {
+    "phone": "0538-32-1024",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「智恩齋」",
+        "url": "https://sotozen-navi.com/detail/index_220959.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "chosenji-fukudenakajima": {
+    "phone": "0538-55-2909",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「長泉寺」",
+        "url": "https://sotozen-navi.com/detail/index_220997.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "daienji-kamo": {
+    "phone": "0538-32-6751",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「大圓寺」",
+        "url": "https://sotozen-navi.com/detail/index_220957.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "daijoin-nakaizumi": {
+    "phone": "0538-32-3454",
+    "access": "JR磐田駅から徒歩約5分。東名磐田ICから車で約15分。",
+    "landmark": "天平のまちの交差点から東へ進み、アカデミー美容室のところを北へ。三仭坊別院とのお取り違えにご注意ください。",
+    "sources": [
+      {
+        "title": "大乗院 三仭坊「交通案内 お問合せ」",
+        "url": "https://mihirobo.or.jp/%e4%ba%a4%e9%80%9a%e6%a1%88%e5%86%85/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "eifukuji-nishikaizuka": {
+    "phone": "0538-32-6066",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「永福寺」",
+        "url": "https://sotozen-navi.com/detail/index_220994.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "fukuoji-jonosaki": {
+    "phone": "0538-35-7272",
+    "access": "JR磐田駅北口から遠鉄バスで「城之崎西」下車、徒歩約5分。東名磐田ICから車で、曹洞禅ナビでは約10分、市観光協会では約15分です。",
+    "sources": [
+      {
+        "title": "磐田市観光協会「福王寺」（バス・車・電話）",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-776"
+      },
+      {
+        "title": "曹洞禅ナビ「福王寺」（車・電話）",
+        "url": "https://sotozen-navi.com/detail/index_220988.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "fukuoji-morimoto": {
+    "phone": "0538-32-0443",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「福王寺」",
+        "url": "https://sotozen-navi.com/detail/index_220964.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "fukushoji-nishihiramatsu": {
+    "phone": "0538-66-2497",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「福生寺」",
+        "url": "https://sotozen-navi.com/detail/index_220940.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "ganjoji-hirama": {
+    "phone": "0538-66-1020",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「願成寺」",
+        "url": "https://sotozen-navi.com/detail/index_220928.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "genmyoji-mitsuke": {
+    "phone": "0538-32-4226",
+    "parking": "10台まで。大型バスは1台までです。",
+    "access": "JR磐田駅からタクシーで約7〜8分。東名磐田ICから車で約8分。",
+    "landmark": "お寺の東約150mに旧見付学校があります。",
+    "sources": [
+      {
+        "title": "玄妙寺公式サイト「交通のご案内」",
+        "url": "https://honryuzan.genmyouji.nichiren-shu.jp/link03/03_0001.htm"
+      },
+      {
+        "title": "日蓮宗「本立山 玄妙寺」（駐車場・交通・電話）",
+        "url": "https://temple.nichiren.or.jp/2071026-genmyouji/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "gyokoji-ikeda": {
+    "phone": "0538-34-0344",
+    "landmark": "境内の「熊野の長藤」で知られるお寺です。",
+    "sources": [
+      {
+        "title": "磐田市観光協会「行興寺／熊野の長藤」",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-769/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "hofukuji-okubo": {
+    "phone": "0538-38-0376",
+    "access": "JR磐田駅北口から遠鉄バスで「井戸ヶ谷」下車、西へ徒歩約5分。",
+    "sources": [
+      {
+        "title": "磐田市観光協会「保福寺」",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-788/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "hojuji-toyoshima": {
+    "phone": "0538-32-3606",
+    "parking": "約30台。大型観光バスでの来訪についても案内があります。",
+    "access": "JR磐田駅から車で約7分。バスの場合は「豊島南」で下車し、徒歩約5分です。",
+    "sources": [
+      {
+        "title": "瑞龍山宝珠寺公式サイト「交通案内」",
+        "url": "https://housyuuji.com/accese.html"
+      }
+    ],
+    "checked": "2026-12-29",
+    "officialUrl": "https://housyuuji.com/accese.html"
+  },
+  "hoonan-kaminobe": {
+    "phone": "0539-62-2645",
+    "access": "最寄り駅は天竜浜名湖鉄道の豊岡駅です。",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「法音庵」",
+        "url": "https://sotozen-navi.com/detail/index_221244.html"
+      },
+      {
+        "title": "曹洞禅ナビ「法音庵」墓地・駐車場の案内（検索サービス収録版）",
+        "url": "https://www.sotozen-navi.com/detail/article.cfm?cl_id=221244&id=4&viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29",
+    "parking": "曹洞禅ナビの墓地案内に駐車場の記載があります。利用できる場所と台数はお寺へご確認ください。"
+  },
+  "hounji-mukasa": {
+    "phone": "0538-38-0432",
+    "access": "JR磐田駅からタクシーで約15分。東名磐田ICから車で約7分。",
+    "landmark": "「磐田あじさい寺」とも呼ばれます。",
+    "sources": [
+      {
+        "title": "磐田市観光協会「法雲寺」",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-782/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "ichiunsai-shimonobe": {
+    "phone": "0539-62-2101",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「一雲斎」",
+        "url": "https://sotozen-navi.com/detail/index_221226.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "ioji-kamada": {
+    "phone": "0538-32-8710",
+    "parking": "医王寺公式サイトは乗用車10台、墓地・参拝案内は20台としています。利用できる台数は事前にお寺へご確認ください。",
+    "access": "JR御厨駅南口から徒歩約3〜5分。医王寺公式サイトでは5分、静岡県観光ガイドでは3分と案内しています。",
+    "sources": [
+      {
+        "title": "医王寺公式サイト「アクセス」",
+        "url": "https://www.iouji.net/access"
+      },
+      {
+        "title": "医王寺の墓地・参拝案内（電話・交通・駐車場）",
+        "url": "https://www.iouji-iwata.info/"
+      },
+      {
+        "title": "磐田市観光協会「医王寺」（電話・交通）",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-751/"
+      },
+      {
+        "title": "静岡県観光ガイド「医王寺」（交通・駐車場）",
+        "url": "https://hellonavi.jp/spot/1151"
+      }
+    ],
+    "checked": "2026-12-29",
+    "landmark": "袋井IC方面からは、JR御厨駅の西側を通る高架を進むと右手に見えます。"
+  },
+  "jikeian-komaba": {
+    "phone": "0538-66-2257",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「慈慶庵」",
+        "url": "https://sotozen-navi.com/detail/index_220935.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "jissaiji-samejima": {
+    "phone": "0538-32-1900",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「実際寺」",
+        "url": "https://sotozen-navi.com/detail/index_220922.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "jokoji-maeno": {
+    "phone": "0538-32-1325",
+    "access": "JR豊田町駅から約1.6km、徒歩約20〜25分。東名磐田ICから約5km、車で約10分。",
+    "sources": [
+      {
+        "title": "定光寺公式サイト「交通案内」",
+        "url": "https://jokouji.com/access/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "jorakuji-horinochi": {
+    "phone": "0538-66-2077",
+    "sources": [
+      {
+        "title": "大本山方広寺「末寺のご案内」磐田市・袋井市",
+        "url": "https://houkouji.or.jp/matsuji/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "jurinji-kamiohnogo": {
+    "phone": "0538-32-4219",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「十輪寺」（2026年9月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220925.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "jushouji-hiruike": {
+    "phone": "0538-55-2417",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「壽正寺」（検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221000.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "jushouji-kusasaki": {
+    "phone": "0538-34-4408",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「壽正寺」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220933.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "kannonji-fukude": {
+    "phone": "0538-55-2309",
+    "access": "JR磐田駅から遠鉄バスで約20分。降車する停留所は事前にお寺へご確認ください。",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「観音寺」（検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220989.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "keiganji-mitsuke": {
+    "phone": "0538-32-4877",
+    "sources": [
+      {
+        "title": "静岡教区浄土宗青年会「慶岩寺」",
+        "url": "https://jodo-ss.com/temple_list/144%E3%80%80%E6%85%B6%E5%B2%A9%E5%AF%BA%E3%80%80%E7%A3%90%E7%94%B0%E5%B8%82%E8%A6%8B%E4%BB%98/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "keishoji-fukude": {
+    "phone": "0538-55-2439",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「慶昌寺」（2026年7月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220996.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "kinzoji-toyooka": {
+    "phone": "0538-66-2268",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「金藏寺」（2026年7月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220932.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "kokuseiji-kaketsuka": {
+    "phone": "0538-66-1872",
+    "sources": [
+      {
+        "title": "静岡教区浄土宗青年会「国清寺」（寺院の電話）",
+        "url": "https://jodo-ss.com/temple_list/148%E3%80%80%E5%9B%BD%E6%B8%85%E5%AF%BA%E3%80%80%E7%A3%90%E7%94%B0%E5%B8%82%E6%8E%9B%E5%A1%9A/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "kongoji-mitsuke": {
+    "phone": "0538-32-3740",
+    "access": "最寄り駅はJR磐田駅です。",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「金剛寺」（検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220992.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "koshuji-kaketsuka": {
+    "phone": "0538-66-2428",
+    "sources": [
+      {
+        "title": "大本山方広寺「末寺のご案内」磐田市・袋井市",
+        "url": "https://houkouji.or.jp/matsuji/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "kotokuji-morishita": {
+    "phone": "0538-32-4028",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「興徳寺」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220958.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "rengakuji-ryuyonakajima": {
+    "phone": "0538-66-1457",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「蓮覚寺」（2026年10月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220920.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "renjoji-shingai": {
+    "phone": "0538-32-5548",
+    "parking": "連城寺のアクセスページに駐車場までの道順と写真があります。",
+    "access": "地図で探す際は「磐田市新貝1丁目29-2」をお使いください。寺院の案内にある旧住所は新貝1556です。",
+    "sources": [
+      {
+        "title": "連城寺公式サイト「アクセス」",
+        "url": "https://iwata-renjyoji.com/access/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "ryuhoin-ohara": {
+    "phone": "0538-55-2787",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「龍法院」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221009.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "saiganji-nakaizumi": {
+    "access": "JR磐田駅北口から徒歩約6分。東名磐田ICから車で約15分。",
+    "landmark": "中泉御殿の裏門を移築した山門が目印です。",
+    "sources": [
+      {
+        "title": "磐田市観光協会「西願寺」",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-10036/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "saikoji-kaketsuka": {
+    "phone": "0538-66-2741",
+    "sources": [
+      {
+        "title": "静岡教区浄土宗青年会「西光寺」",
+        "url": "https://jodo-ss.com/temple_list/147%E3%80%80%E8%A5%BF%E5%85%89%E5%AF%BA%E3%80%80%E7%A3%90%E7%94%B0%E5%B8%82%E6%8E%9B%E5%A1%9A/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "saikoji-matsunokijima": {
+    "phone": "0539-62-2075",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「最廣寺」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221230.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "saikoji-mitsuke": {
+    "phone": "0538-32-4216",
+    "parking": "駐車場の位置は西光寺公式サイトの「駐車場略図」で確認できます。",
+    "access": "JR磐田駅北口から遠鉄バスで「加茂川」へ。下車後、寺院の案内では徒歩約3分、市観光協会では徒歩約5分です。",
+    "landmark": "「日限地蔵尊」の看板が目印です。",
+    "sources": [
+      {
+        "title": "東福山 西光寺「交通のご案内」",
+        "url": "https://www.saikouji.pw/access/"
+      },
+      {
+        "title": "東福山 西光寺「駐車場略図」",
+        "url": "https://www.saikouji.pw/"
+      },
+      {
+        "title": "磐田市観光協会「東福山 西光寺」（バス・車）",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-6936/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "seidoin-ikeda": {
+    "phone": "0538-32-0315",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「誓渡院」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220966.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "senkoji-mitsuke": {
+    "phone": "0538-32-2489",
+    "landmark": "見付の「地蔵小路」を奥へ進むと宣光寺があります。",
+    "access": "JR磐田駅北口から遠鉄バスで「旧見付学校」または「新通町」下車、各停留所から約5分。東名磐田ICから車で約5分。",
+    "sources": [
+      {
+        "title": "磐田市観光協会「宣光寺」",
+        "url": "https://kanko-iwata.jp/spot/tanoshimu-771/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "senryuji-kawabukuro": {
+    "phone": "0538-66-2641",
+    "sources": [
+      {
+        "title": "大本山方広寺「末寺のご案内」磐田市・袋井市",
+        "url": "https://houkouji.or.jp/matsuji/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "senshoji-iwai": {
+    "phone": "0538-35-0045",
+    "sources": [
+      {
+        "title": "日蓮正宗「宣正寺」",
+        "url": "https://www.nichirenshoshu.or.jp/jpn/jptemples/0273.htm"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shingetsuji-ebijima": {
+    "phone": "0538-66-3720",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「心月寺」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220947.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shinpoin-mukasa": {
+    "phone": "0538-38-0318",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「新豊院」（2026年7月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221203.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shogenin-kojima": {
+    "phone": "0538-34-8118",
+    "access": "最寄り駅はJR磐田駅です。",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「正眼院」（検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220927.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shoi-ji-shimoban-no": {
+    "phone": "0538-34-5243",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「正医寺」（2026年10月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220962.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shojuji-oka": {
+    "phone": "0538-66-2107",
+    "parking": "境内南側から入ると、右手が駐車場の入口です。",
+    "sources": [
+      {
+        "title": "聖寿寺公式サイト「アクセス」",
+        "url": "https://www.shoujyuji.com/access/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shokyuin-mitsue": {
+    "phone": "0539-62-2431",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「松久院」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221234.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "shuzoji-toyooka": {
+    "phone": "0538-66-2117",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「守増寺」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220924.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "tenryuin-kaminobe": {
+    "phone": "0539-62-2515",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「天龍院」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221229.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "yofukuji-shimohongo": {
+    "phone": "0538-32-4386",
+    "access": "JR豊田町駅から徒歩約10分。",
+    "parking": "境内に入ってすぐに駐車場があります。",
+    "sources": [
+      {
+        "title": "養福寺公式サイト「養福寺への行き方」",
+        "url": "https://youfukuji.web.fc2.com/access.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "zendoji-mitsuke": {
+    "phone": "0538-32-3841",
+    "sources": [
+      {
+        "title": "静岡教区浄土宗青年会「善導寺」",
+        "url": "https://jodo-ss.com/temple_list/143%E3%80%80%E5%96%84%E5%B0%8E%E5%AF%BA%E3%80%80%E7%A3%90%E7%94%B0%E5%B8%82%E8%A6%8B%E4%BB%98/"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "zenkaiji-nishijima": {
+    "phone": "0538-32-9651",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「全海寺」（2026年11月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_221212.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "zenkyuin-kamada": {
+    "phone": "0538-32-5460",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「全久院」（2026年4月頃の検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220990.html?viewmode=pc"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  "zosanji-sagisaka": {
+    "phone": "0538-38-1500",
+    "sources": [
+      {
+        "title": "曹洞宗公式・曹洞禅ナビ「増参寺」（検索サービス収録版）",
+        "url": "https://sotozen-navi.com/detail/index_220956.html"
+      }
+    ],
+    "checked": "2026-12-29"
+  }
+}

@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { observances } from "../lib/annual-events";
+const temples = [...new Map(observances.map(e => [e.temple.slug,e])).values()]
+  .sort((a,b)=>a.temple.name_kana.localeCompare(b.temple.name_kana,"ja"));
+const months = Array.from({length:12},(_,i)=>String(i+1));
+const groups = [...months,"regular","other"].map(key => ({
+  key, title: key === "regular" ? "月例・定例の催し" : key === "other" ? "不定期・開帳など" : key+"月",
+  items: observances.filter(e=>e.months.includes(key)).sort((a,b) => {
+    const day = (t:string) => Number(t.match(/月(\d{1,2})日/)?.[1] || 32);
+    return day(a.timing)-day(b.timing);
+  })
+}));
+---
+<BaseLayout title="磐田のお寺の年間行事カレンダー｜ATAWI TEMPLE" description="磐田市内のお寺に伝わる年中行事を月と寺院から調べるカレンダー。例年の時期、行事名、寺院別の詳しい記録と確認先を案内します。">
+  <div class="section yearbook">
+    <a href="/">ホーム</a>　／　年間行事
+    <header>
+      <p>磐田市　{temples.length}寺院の記録</p>
+      <h1>お寺の年間行事</h1>
+      <p>年の始めの護摩から、暮れの除夜の鐘まで。気になる月を選ぶと、月例・定例の催しも一緒に探せます。</p>
+    </header>
+    <p class="notice"><strong>例年の時期をまとめています。</strong> 年ごとに日程が変わることや、檀家向けの行事もあります。お出かけ前に、訪問する年の開催日と参加方法を寺院にご確認ください。</p>
+    <div class="choices" hidden>
+      <div class="month-picker" role="group" aria-label="月を選ぶ">
+        <button data-month="" aria-pressed="true">通年</button>
+        {months.map(m=><button data-month={m} aria-pressed="false">{m}月</button>)}
+      </div>
+      <label>寺院を選ぶ
+        <select id="calendar-temple">
+          <option value="">すべての寺院</option>
+          {temples.map(({temple,area})=><option value={temple.slug}>{temple.name}（{area}）</option>)}
+        </select>
+      </label>
+      <p role="status"></p>
+    </div>
+    {groups.map(group=>(
+      <section data-period={group.key}>
+        <h2>{group.title}</h2>
+        <div class="event-list">
+          {group.items.map(({name,timing,temple,area,official})=>(
+            <article data-host={temple.slug}>
+              <p>{timing}</p>
+              <h3>{name}</h3>
+              <div><a href={`/temples/${temple.slug}/#worship`}>{temple.name}（{area}）の行事記録</a>
+                <a href={`/temples/${temple.slug}/#visit`}>交通・連絡先</a>
+                {official && <a href={official.url}>公式の行事案内 ↗</a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="nothing" hidden>この月の記録はありません。別の月か「通年」を選んでください。行事の有無は各寺院にご確認ください。</p>
+    <p class="small">出典は各寺院ページの「年中行事・参拝の手引き」と参考資料です。複数の月にまたがる行事は、それぞれの月に掲載しています。</p>
+    <nav><a href="/map/">地図から探す</a><a href="/topics/houyou/">家族の法要を準備する</a><a href="/heritage/">写真と歴史を見る</a></nav>
+  </div>
+</BaseLayout>
+<script>
+  const root = document.querySelector<HTMLElement>(".yearbook")!;
+  const picker = root.querySelector<HTMLSelectElement>("#calendar-temple")!;
+  const months = Array.from(root.querySelectorAll<HTMLButtonElement>("button[data-month]"));
+  const panel = root.querySelector<HTMLElement>(".choices")!;
+  function show(month:string) {
+    months.forEach(button=>button.setAttribute("aria-pressed",String(month===button.dataset.month)));
+    let count=0;
+    root.querySelectorAll<HTMLElement>("[data-period]").forEach(section=>{
+      const active = !month || [month,"regular"].includes(section.dataset.period!);
+      let found=false;
+      section.querySelectorAll<HTMLElement>("article").forEach(item=>{
+        item.hidden = !active || !!picker.value && item.dataset.host !== picker.value;
+        if (!item.hidden) { count++; found=true; }
+      });
+      section.hidden=!found;
+    });
+    panel.querySelector('[role="status"]')!.textContent =
+      (month ? month+"月と月例・定例の催し" : "通年") + "　延べ"+count+"件";
+    root.querySelector<HTMLElement>(".nothing")!.hidden=!!count;
+    const url=new URL(location.href);
+    for(const [key,v] of [["month",month],["temple",picker.value]]) {
+      if(v) url.searchParams.set(key,v); else url.searchParams.delete(key);
+    }
+    history.replaceState(null,"",url);
+  }
+  const params = new URLSearchParams(location.search);
+  picker.value=params.get("temple") || "";
+  if(picker.selectedIndex<0) picker.value="";
+  let chosen=months.find(b=>b.dataset.month===params.get("month"))?.dataset.month || "";
+  months.forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.month!;show(chosen)}));
+  picker.addEventListener("change",()=>show(chosen));
+  show(chosen);
+  panel.hidden=false;
+</script>
+<style>
+  .yearbook {padding-block:24px 54px}
+  header {margin-top:20px;background:linear-gradient(90deg,#102e20f5,#183720b8 62%,#13251350),url('/assets/temples/ioji-kamada/garden-stone-paving.webp') center/cover;color:white;padding:clamp(20px,4vw,46px);border-radius:10px}
+  header p:first-child {color:#f7dba3;font-weight:bold;letter-spacing:.1em}
+  header p {max-width:37em;margin-bottom:0}
+  h1 {font-size:clamp(1.65rem,6vw,3.2rem);line-height:1.35;margin:8px 0 16px}
+  .notice {margin-block:18px;padding:8px 15px;border-left:3px solid #b18744}
+  .month-picker {display:grid;grid-template-columns:repeat(13,1fr);gap:6px}
+  button {border:1px solid #ccc9b6;background:var(--paper);color:var(--accent-strong);padding:9px 0;min-height:46px;cursor:pointer}
+  button[aria-pressed=true] {background:var(--accent-strong);color:white}
+  label {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px;font-weight:bold}
+  select {width:min(100%,360px)}
+  [role=status] {margin:14px 0;font-weight:600}
+  section {margin-bottom:28px}
+  h2 {font-size:1.45rem;border-bottom:2px solid var(--accent);padding-bottom:8px;color:var(--accent-strong);margin-bottom:10px}
+  .event-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:12px}
+  article {border:1px solid var(--line);background:var(--paper);padding:16px 20px;border-radius:8px}
+  article p {color:#805821;font-weight:650;margin-bottom:4px}
+  article h3 {margin:0 0 8px;line-height:1.45}
+  article div {display:flex;gap:4px 18px;flex-wrap:wrap}
+  article a {display:inline-flex;align-items:center;min-height:41px;font-size:.95rem}
+  article a:first-child {width:100%;font-weight:bold}
+  @media(max-width:820px){
+    .month-picker {grid-template-columns:repeat(6,1fr);gap:4px}
+    .month-picker button:first-child {grid-column:1/-1}
+    button {font-size:.92rem}
+    .yearbook {padding-block:16px}
+  }
+</style>

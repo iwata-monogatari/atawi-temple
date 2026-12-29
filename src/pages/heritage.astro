@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getTempleBySlug, getVisibleTempleMediaPhotos, getDistrictName } from "../lib/temples";
+const city = "https://www.city.iwata.shizuoka.jp/sports_midokoro/bunkazai/kunishitei/";
+const walks = [
+  {
+    slug: "kokubunji-mitsuke", topic: "七重塔があった場所", photos:["kokubunji-monument-2026","kokubunji-guide-shirube-2026"],
+    captions:["石標に刻まれた「遠江」の二文字が、かつての国の名を教えてくれる。","説明板の図を拡大し、金堂と塔がどこに置かれていたかを見比べたい。"],
+    text:"741年、国ごとに寺と尼寺を建てるよう詔が出されました。遠江では金堂を中心に、北に講堂、南に中門が並びました。1951年の発掘で七重塔などの跡が見つかり、翌年、国の特別史跡に指定されました。",
+    look:"いまの堂宇の大きさから、古代の伽藍の広さを想像できるでしょうか。市が示す範囲は東西約180メートル、南北約250メートル。古代の寺の跡と、現在の国分寺を分けて見る手がかりです。",
+    source:"磐田市「遠江国分寺跡」", url:city+"1002046.html",
+  },
+  {
+    slug:"gyokoji-ikeda",topic:"花のない季節の長フジ",photos:["gyokoji-ikeda-04-wisteria-arbor","gyokoji-ikeda-05-wisteria-monument-sign"],
+    captions:["参道を覆う藤棚の奥行き。枝の伸びる方向に目を向けてみる。","幹のそばに立つ説明板。木と指定の記録を一緒に見られる。"],
+    text:"熊野と書いて「ゆや」。平安時代末期、池田宿に育った熊野御前ゆかりのフジです。磐田市によれば、境内の長フジのうち1本が国、5本が県の天然記念物です。",
+    look:"春には花房が1メートルを超えることもあります。花が見えない時期の写真には、幹から伸びた枝をどんな高さで支え、人がその下を通れるようにしたのかが写ります。",
+    source:"磐田市「熊野の長フジ」",url:city+"1002051.html",
+  },
+  {
+    slug:"ioji-kamada",topic:"参道も、庭とともに残す",photos:["ioji-middle-gate-approach-2026","ioji-garden-stone-paving-2026"],
+    captions:["石積みに挟まれた参道。左右の縁を追うと、道の曲がり方が分かる。","苔の緑に縁取られた石。参道の石との並び方の違いに注目。"],
+    text:"鎌田の醫王寺には、客殿の西側に枯山水の庭があります。市の名勝の名称は「医王寺庭園及び参道」。境内へ入る道も、庭とともに記録されています。",
+    look:"入口から続く石積みと、庭の石畳を比べてみましょう。歩く人を奥へと導く線と、足元で一歩ずつ区切られる線。写真を並べると、同じ石の役割が変わるところが見えてきます。",
+    source:"医王寺「磐田市 重要指定文化財」",url:"https://www.iouji.net/visit/treasure/",
+  },
+  {
+    slug:"renjoji-shingai",topic:"山門の向こう、古墳のある丘",photos:["renjoji-sanmon-view-to-hondo-2026","renjoji-history-guideboard-2026"],
+    captions:["四脚門を額縁にして、本堂とその背後の景色を見る。","連城寺の説明板。境内の由緒を読む手がかり。"],
+    text:"連城寺の裏山に、御厨古墳群の稲荷山古墳と秋葉山古墳があります。磐田市の記録によると、この裏山にはかつて四つの古墳がありました。",
+    look:"最も南にあった経塚古墳では、明治時代に東海道線の工事中に鏡が見つかりました。寺の門を起点に、古墳が築かれた時代から鉄道が通る時代まで、同じ土地の使われ方をたどれます。",
+    source:"磐田市「御厨古墳群」",url:city+"1002049.html",
+  }
+].map(walk=>{
+  const temple=getTempleBySlug(walk.slug)!;
+  const photos=getVisibleTempleMediaPhotos(walk.slug);
+  return {...walk, temple, area:getDistrictName(temple.district_id), images:walk.photos.map(id=>{
+    const photo=photos.find(p=>p.photo_id===id && p.status==="published");
+    if(!photo) throw new Error("Missing published photo: "+id);
+    return photo;
+  })};
+});
+---
+<BaseLayout title="写真でたどる磐田のお寺と歴史｜ATAWI TEMPLE" description="国分寺の石標、行興寺の藤棚、醫王寺の参道、連城寺の四脚門。磐田の4寺院を8枚の現地写真と市や寺院の記録から読み解きます。" ogImage={walks[1].images[0].src}>
+  <div class="section album">
+    <a href="/">ホーム</a>　／　写真と歴史
+    <header>
+      <p>磐田の風景を読む　｜　四つのお寺と八枚の写真</p>
+      <h1>境内から、まちの歴史へ</h1>
+      <p>石標、藤棚、石畳、山門。気になる風景を選んで、写真を拡大してみてください。</p>
+    </header>
+    <nav aria-label="写真で読むお寺を選ぶ">{walks.map(w=><a href={"#"+w.slug}>{w.temple.name}・{w.area}</a>)}</nav>
+    {walks.map((w,i)=><article id={w.slug}>
+      <p class="overline">0{i+1}　{w.area}地区　／　{w.temple.name}</p>
+      <h2>{w.topic}</h2>
+      <div class="pair">
+        {w.images.map((image,j)=><figure>
+          <button type="button" data-photo-open data-photo-src={image.src} data-photo-caption={w.temple.name+"　"+w.captions[j]} aria-label={image.alt+"を拡大"}>
+            <img src={image.src} alt={image.alt} loading={i===0?"eager":"lazy"} decoding="async"/>
+            <span>拡大 ↗</span>
+          </button>
+          <figcaption>{w.captions[j]}</figcaption>
+        </figure>)}
+      </div>
+      <div class="narrative"><p>{w.text}</p><p>{w.look}</p></div>
+      <div class="more">
+        <a href={`/temples/${w.slug}/#history`}>{w.temple.name}の沿革</a>
+        <a href={`/temples/${w.slug}/#photos`}>境内の写真をもっと見る</a>
+        <a href={w.url}>資料　{w.source} ↗</a>
+      </div>
+    </article>)}
+    <p class="small">写真は当サイトに掲載した現地の記録です。撮影時と現在では、立ち入りや公開の範囲が異なる場合があります。</p>
+    <nav aria-label="ほかの資料を調べる"><a href="/database/founding/">創建年代順</a><a href="/database/cultural-assets/">文化財の記録</a><a href="/research/">研究論文</a><a href="/temples/">全寺院一覧</a></nav>
+  </div>
+</BaseLayout>
+<style>
+  .album {max-width:980px;padding-block:24px 56px}
+  header {padding-block:32px 8px}
+  header p:first-child,.overline {color:#815922;font-weight:bold;letter-spacing:.06em;margin-bottom:7px}
+  .album h1,.album h2 {font-family:"Yu Mincho","Hiragino Mincho ProN",serif;line-height:1.42}
+  .album h1 {font-size:clamp(1.6rem,5vw,3.25rem)}
+  .album h2 {font-size:clamp(1.38rem,3vw,2rem);margin-bottom:18px}
+  nav,.more {display:flex;flex-wrap:wrap;gap:6px 18px}
+  nav a,.more a {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+  nav a {background:var(--paper);text-decoration:none;border:1px solid #d3ccba;padding:7px 13px;border-radius:6px}
+  nav a:hover {background:#e2ecdc}
+  article {border-top:1px solid #c9bfa9;margin-top:24px;padding:26px 0}
+  .pair,.narrative {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+  figure {margin:0}
+  button {position:relative;display:block;padding:0;width:100%;overflow:hidden;cursor:zoom-in}
+  img {width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+  button span {position:absolute;right:10px;bottom:10px;background:#102216df;padding:4px 10px;border-radius:4px;font-size:.88rem;color:white}
+  figcaption {font-size:.94rem;color:#574e43;padding:9px 0 15px}
+  .narrative p {line-height:1.95;margin-bottom:8px}
+  .more {font-size:.94rem}
+  @media(max-width:640px){
+    .pair,.narrative {grid-template-columns:1fr;gap:4px}
+    nav {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    nav a {font-size:.85rem;padding:6px;justify-content:center}
+    header p:first-child {font-size:.83rem}
+    article {padding-block:18px 0}
+  }
+</style>

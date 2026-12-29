@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getRefurbFacts } from "../../lib/refurb";
-import { countTemplesByPurpose, getTemplePurposeIds } from "../../lib/purposes";
+import { countTemplesByPurpose, getTemplePurposeReasons } from "../../lib/purposes";
+import { normalizeKeyword } from "../../lib/temple-search.mjs";
 import {
   allDistricts,
   allTemples,
@@ -14,11 +15,11 @@ import {
   getTempleStatusLabel,
   hasDetailPage,
   isCemeteryServiceInfo,
-  normalizeSearchText,
 } from "../../lib/temples";
 
 const sects = countTemplesBySect();
-const purposes = countTemplesByPurpose();
+const purposes = countTemplesByPurpose().map(({ id, label, count, keywords, description }) =>
+  ({ id, label, count, keywords, description }));
 const statusCounts = countTemplesByStatus();
 const statuses = Object.keys(statusCounts).map((status) => ({
   status,
@@ -38,7 +39,8 @@ const data = JSON.stringify(allTemples.map((temple) => {
   const deityDisplay = refurb?.sect_deity?.historical_display || mainDeity;
   const deityStatus = refurb?.sect_deity?.current_status || (mainDeity ? "公開資料で確認済み" : "未確認");
   const aliases = temple.aliases.filter((alias) => !isCemeteryServiceInfo(alias));
-  const searchText = normalizeSearchText([
+  const purposeReasons = getTemplePurposeReasons(temple);
+  const searchText = normalizeKeyword([
     temple.name,
     temple.name_kana,
     aliases.join(" "),
@@ -49,8 +51,10 @@ const data = JSON.stringify(allTemples.map((temple) => {
     sectGroup,
     displayStatusLabel,
     mainDeity,
+    deityDisplay,
     foundedPeriod,
     pageSummary,
+    "pilgrimage_note" in temple && !isCemeteryServiceInfo(temple.pilgrimage_note) ? temple.pilgrimage_note : "",
   ].join(" "));
   return {
     slug: temple.slug,
@@ -69,7 +73,8 @@ const data = JSON.stringify(allTemples.map((temple) => {
     founded_period: foundedPeriod,
     page_summary: pageSummary,
     detail_page: hasDetailPage(temple),
-    purposes: getTemplePurposeIds(temple),
+    purposes: Object.keys(purposeReasons),
+    purpose_reasons: purposeReasons,
     search_text: searchText,
   };
 })).replace(/</g, "\\u003c");
@@ -80,21 +85,21 @@ const districts = JSON.stringify(allDistricts);
   title="磐田市の寺院検索｜寺院名・地区・宗派・住所で探す｜ATAWI TEMPLE"
   description="磐田市のお寺・菩提寺を寺院名、読み方、住所、地区、宗派、状態から検索できます。法要、墓参り、菩提寺確認の前にご活用ください。"
 >
-  <section class="page-title">
-    <p class="eyebrow">Search</p>
+  <section class="page-title search-title">
     <h1>寺院検索</h1>
-    <p>検索条件はURLに残るため、そのまま共有できます。</p>
+    <p id="search-hint">寺院名や読み方、住所、宗派、ご本尊、目的で探せます。「見付 曹洞宗」のように空白で区切ると、両方に合う記録を表示します。</p>
   </section>
 
-  <section class="search-panel" data-temples={data} data-districts={districts}>
-    <form id="search-form" class="search-form">
+  <section class="search-panel" data-temples={data} data-districts={districts} data-purposes={JSON.stringify(purposes)}>
+    <form id="search-form" class="search-form" role="search">
       <div class="search-field">
         <label for="search-q">キーワード</label>
         <input
           id="search-q"
           name="q"
           type="search"
-          placeholder="寺院名・読み方・住所・宗派・ご本尊"
+          aria-describedby="search-hint"
+          placeholder="例　見付 曹洞宗"
           data-track-click="temple_search_refine"
         />
       </div>
@@ -129,30 +134,38 @@ const districts = JSON.stringify(allDistricts);
       </div>
       <button type="submit" data-track-click="temple_search_refine">検索</button>
     </form>
-    <p id="result-count" class="result-count" aria-live="polite"></p>
-    <div class="search-return-links" aria-label="検索から戻るリンク">
-      <span id="active-district-return"></span>
-      <a href="/areas/" data-track-click="temple_area_click">地区一覧へ戻る</a>
-      <a href="/temples/">全寺院一覧へ戻る</a>
-      <a href="/map/" data-track-click="temple_map_click">住所一覧を見る</a>
-      <a href="/search/" data-track-click="temple_search_refine">条件を変更する</a>
+    <div class="search-feedback">
+      <h2 id="result-count" class="result-count" aria-live="polite" tabindex="-1"></h2>
+      <a href="/search/" data-track-click="temple_search_refine">条件をすべて解除</a>
     </div>
-    <div id="results" class="card-grid"></div>
+    <p id="purpose-note" hidden></p>
+    <nav class="search-return-links" aria-label="ほかの探し方">
+      <span id="active-district-return"></span>
+      <a href="/areas/" data-track-click="temple_area_click">地区一覧</a>
+      <a href="/temples/">全寺院一覧</a>
+      <a href="/map/" data-track-click="temple_map_click">地図・住所一覧</a>
+      <span class="share-hint">このページのURLで検索条件を共有できます。</span>
+    </nav>
+    <noscript><p>絞り込みにはJavaScriptが必要です。<a href="/areas/">地区一覧から探す</a></p></noscript>
+    <div id="results" class="card-grid" aria-labelledby="result-count"></div>
   </section>
 
-  <script is:inline>
+  <script>
     // @ts-nocheck
+    import { searchTemples } from "../../lib/temple-search.mjs";
     const panel = document.querySelector("[data-temples]");
     const form = document.querySelector("#search-form");
     const results = document.querySelector("#results");
     const resultCount = document.querySelector("#result-count");
+    const purposeNote = document.querySelector("#purpose-note");
     const activeDistrictReturn = document.querySelector("#active-district-return");
 
-    if (!panel || !form || !results || !resultCount || !panel.dataset.temples || !panel.dataset.districts) {
+    if (!panel || !form || !results || !resultCount || !purposeNote || !panel.dataset.temples || !panel.dataset.districts || !panel.dataset.purposes) {
       throw new Error("Search UI failed to initialize.");
     }
 
     const temples = JSON.parse(panel.dataset.temples);
+    const purposes = JSON.parse(panel.dataset.purposes);
     const districts = JSON.parse(panel.dataset.districts);
     const districtNames = new Map(districts.map((district) => [district.district_id, district.name]));
     const districtById = new Map(districts.map((district) => [district.district_id, district]));
@@ -161,16 +174,12 @@ const districts = JSON.stringify(allDistricts);
       return districtNames.get(temple.district_id) || "地区未確定";
     }
 
-    function normalize(value) {
-      return String(value || "").toLowerCase().normalize("NFKC").replace(/\s+/g, "");
-    }
-
     function isUnknownValue(value) {
       return ["未確認", "調査中", "対象外"].includes(value);
     }
 
     function knownValue(value, fallback = "確認中") {
-      return isUnknownValue(value) ? fallback : value;
+      return !value || isUnknownValue(value) ? fallback : value;
     }
 
     function escapeHtml(value) {
@@ -179,27 +188,6 @@ const districts = JSON.stringify(allDistricts);
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
-    }
-
-    function textOf(temple) {
-      if (temple.search_text) return temple.search_text;
-      return normalize([
-        temple.name,
-        temple.name_kana,
-        temple.aliases.join(" "),
-        temple.address,
-        temple.area,
-        districtNameOf(temple),
-        temple.sect,
-        temple.sect_group,
-        temple.display_status_label,
-        temple.main_deity,
-        temple.history_summary,
-        temple.page_summary,
-        temple.visit_notes,
-        temple.detail_status,
-        temple.sources.map((source) => source.title).join(" "),
-      ].join(" "));
     }
 
     function readParams() {
@@ -220,17 +208,19 @@ const districts = JSON.stringify(allDistricts);
       history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
     }
 
-    function card(temple) {
+    function card(temple, activePurposes) {
       const kana = isUnknownValue(temple.name_kana) ? "" : `<p class="kana">${escapeHtml(temple.name_kana)}</p>`;
       const districtName = districtNameOf(temple);
       const detailPageAvailable = temple.detail_page !== false;
       const title = detailPageAvailable
         ? `<a href="/temples/${escapeHtml(temple.slug)}/" data-track-click="temple_detail_click">${escapeHtml(temple.name)}</a>`
         : escapeHtml(temple.name);
-      const summary = temple.page_summary || `${districtName}地区に所在する${temple.sect}の寺院です。公式名簿の基礎情報をもとに掲載しています。`;
+      const reasons = activePurposes.map(({ id, label }) =>
+        `<p class="match-reason"><strong>${escapeHtml(label)}</strong>${escapeHtml(temple.purpose_reasons[id])}</p>`
+      ).join("");
       const detailNotice = detailPageAvailable
         ? ""
-        : `<p class="pending-text">個別ページは公開していません。検索記録として表示しています。</p>`;
+        : `<p class="pending-text">現地の状況は未確認です。<br><a href="/temples/${escapeHtml(temple.slug)}/#temple-basic" data-track-click="temple_detail_click">${escapeHtml(temple.name)}の基本情報を見る</a></p>`;
 
       return `
         <article class="temple-card">
@@ -240,44 +230,40 @@ const districts = JSON.stringify(allDistricts);
           </div>
           <h3>${title}</h3>
           ${kana}
+          ${reasons}
           <dl class="compact-list">
             <div><dt>住所</dt><dd>${escapeHtml(temple.address)}</dd></div>
-            <div><dt>地区</dt><dd>${escapeHtml(districtName)}</dd></div>
             <div><dt>宗派</dt><dd>${escapeHtml(temple.sect)}</dd></div>
-            <div><dt>ご本尊（資料上）</dt><dd>${escapeHtml(knownValue(temple.main_deity))}</dd></div>
-            <div><dt>現在の確認状況</dt><dd>${escapeHtml(temple.main_deity_status || "未確認")}</dd></div>
-            <div><dt>創建・年代</dt><dd>${escapeHtml(knownValue(temple.founded_period, "調査中"))}</dd></div>
           </dl>
-          <p>${escapeHtml(summary)}</p>
-          ${detailPageAvailable ? `<a class="temple-card-action" href="/temples/${escapeHtml(temple.slug)}/" data-track-click="temple_detail_click">詳細を見る</a>` : ""}
-          ` + detailNotice + `
+          <details>
+            <summary>ご本尊・創建・概要</summary>
+            <dl class="compact-list">
+              <div><dt>資料上の本尊</dt><dd>${escapeHtml(knownValue(temple.main_deity))}</dd></div>
+              <div><dt>現在の確認状況</dt><dd>${escapeHtml(temple.main_deity_status || "未確認")}</dd></div>
+              <div><dt>創建・年代</dt><dd>${escapeHtml(knownValue(temple.founded_period, "調査中"))}</dd></div>
+            </dl>
+            <p>${escapeHtml(temple.page_summary)}</p>
+          </details>
+          ${detailPageAvailable ? `<a class="temple-card-action" href="/temples/${escapeHtml(temple.slug)}/" data-track-click="temple_detail_click">${escapeHtml(temple.name)}の詳細を見る</a>` : detailNotice}
         </article>
       `;
     }
 
     function emptyMessage(values) {
-      if (values.district === "__unassigned") {
-        return `
-          <div class="empty">
-            <strong>地区未分類の寺院は現在この条件では見つかりませんでした。</strong>
-            <p>地区条件を外すか、寺院名・宗派・状態の条件を変更してください。</p>
-            <div class="plain-actions">
-              <a href="/search/" data-track-click="temple_search_refine">条件を変更する</a>
-              <a href="/areas/" data-track-click="temple_area_click">地区一覧へ戻る</a>
-              <a href="/temples/">全寺院一覧へ戻る</a>
-            </div>
-          </div>
-        `;
+      const hints = [];
+      for (const [field, label] of Object.entries({ q: "キーワード", district: "地区", sect: "宗派", purpose: "目的", status: "状態" })) {
+        if (!values[field]) continue;
+        const relaxed = { ...values, [field]: "" };
+        const count = searchTemples(temples, relaxed, purposes).matches.length;
+        if (!count || count === temples.length) continue;
+        const params = new URLSearchParams(Object.entries(relaxed).filter(([, value]) => value));
+        hints.push(`<a href="/search/?${escapeHtml(params.toString())}" data-track-click="temple_search_refine">${label}を外して${count}件を見る</a>`);
       }
       return `
         <div class="empty">
-          <strong>該当する寺院が見つかりませんでした。</strong>
-          <p>地区や宗派の条件を外して再検索してください。</p>
-          <div class="plain-actions">
-            <a href="/search/" data-track-click="temple_search_refine">条件を変更する</a>
-            <a href="/areas/" data-track-click="temple_area_click">地区一覧へ戻る</a>
-            <a href="/map/" data-track-click="temple_map_click">住所一覧を見る</a>
-          </div>
+          <strong>この条件に合う記録がありません。</strong>
+          <p>寺院名の一部か、実家の町名だけで探してみてください。</p>
+          <div class="plain-actions">${hints.join("")}<a href="/topics/bodaiji/bodaiji-02/">菩提寺がわからないときの調べ方</a></div>
         </div>
       `;
     }
@@ -292,24 +278,15 @@ const districts = JSON.stringify(allDistricts);
 
     function render() {
       const values = Object.fromEntries(new FormData(form).entries());
-      const keyword = normalize(values.q || "");
-      const filtered = temples.filter((temple) => {
-        if (keyword && !textOf(temple).includes(keyword)) return false;
-        if (values.district === "__unassigned" && temple.district_id) return false;
-        if (values.district && values.district !== "__unassigned" && temple.district_id !== String(values.district)) return false;
-        if (values.sect && temple.sect_group !== String(values.sect)) return false;
-        if (values.purpose && !(temple.purposes || []).includes(String(values.purpose))) return false;
-        if (values.status && temple.status !== String(values.status)) return false;
-        return true;
-      });
+      const { matches, activePurposes } = searchTemples(temples, values, purposes);
 
       writeParams(values);
       updateReturnLinks(values);
-      resultCount.textContent = values.district === "__unassigned"
-        ? `地区未分類の寺院：${filtered.length}件`
-        : `${filtered.length}件見つかりました`;
-      results.innerHTML = filtered.length
-        ? filtered.map((temple) => card(temple)).join("")
+      resultCount.textContent = `${matches.length}件見つかりました`;
+      purposeNote.hidden = !activePurposes.length;
+      purposeNote.textContent = activePurposes.map(({ description }) => description).join(" ");
+      results.innerHTML = matches.length
+        ? matches.map((temple) => card(temple, activePurposes)).join("")
         : emptyMessage(values);
     }
 
@@ -319,6 +296,52 @@ const districts = JSON.stringify(allDistricts);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       render();
+      resultCount.focus();
     });
   </script>
+
+  <style>
+    .search-title { padding: 26px 0 16px; }
+    .search-title h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); }
+    .search-title p { margin: 0; }
+    .search-panel { padding-top: 0; }
+    .search-form { grid-template-columns: 1.55fr .8fr 1.18fr 1fr 1fr auto; }
+    .search-field, .search-field :is(input, select) { min-width: 0; }
+    .search-field :is(input, select), button { height: 48px; padding: 6px 9px; }
+    button { padding-inline: 20px; cursor: pointer; }
+    .search-feedback { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 18px 0 14px; }
+    .search-feedback a { margin-left: auto; font-size: .92rem; padding-block: 8px; }
+    .result-count { font-size: 1.25rem; color: var(--accent-strong); margin: 0; scroll-margin-top: 12px; }
+    #purpose-note { padding: 10px 14px; background: #e9eee2; border-left: 3px solid var(--accent); }
+    .search-return-links { align-items: center; gap: 7px; font-size: .9rem; }
+    .search-return-links :global(a) { display: inline-flex; align-items: center; padding: 6px 10px; min-height: 42px; }
+    .share-hint { color: var(--muted); margin-left: auto; font-size: .85rem; }
+    #results { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
+    #results :global(.temple-card) { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+    #results :global(.card-topline) { flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    #results :global(.kana) { margin-bottom: 6px; }
+    #results :global(.compact-list) { margin: 8px 0; gap: 4px; }
+    #results :global(.temple-card > dl div) { grid-template-columns: 3em 1fr; }
+    #results :global(.match-reason) { margin: 4px 0; padding: 8px 10px; background: #e9eee2; font-size: .94rem; }
+    #results :global(.match-reason strong) { margin-right: .75em; color: var(--accent-strong); }
+    #results :global(summary) { cursor: pointer; padding: 8px 0; color: var(--accent-strong); }
+    #results :global(.temple-card-action) { margin-top: auto; padding: 12px 0 4px; font-size: 1rem; }
+    #results :global(.pending-text) { color: var(--warn); margin: 10px 0 0; }
+    @media (max-width: 1000px) {
+      .search-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .search-field:first-child { grid-column: 1 / -1; }
+      button { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) {
+      .search-title { padding: 14px 0 12px; }
+      .search-title p { font-size: .92rem; line-height: 1.55; }
+      .search-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+      .search-field { gap: 2px; font-size: .9rem; }
+      .search-field :is(input, select), button { height: 44px; padding-inline: 6px; font-size: 1rem; }
+      .search-feedback { margin: 10px 0; }
+      .search-return-links { margin: 0 0 12px; }
+      .search-return-links :global(a) { padding-inline: 7px; }
+      .share-hint { margin-left: 0; }
+    }
+  </style>
 </BaseLayout>

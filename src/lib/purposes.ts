@@ -5,7 +5,7 @@
 //  - 構造化データ（年中行事、指定文化財）で確実に分かるものは構造で判定する。
 //  - 本文からの判定は「文単位」で行い、「未確認」「調査中」などの留保を含む文は除外する。
 //    facts側のworship_guide.visit_notes / pendingは留保の記述が中心のため本文判定に使わない。
-import { allTemples, hasDetailPage, isUnknownValue, type Temple } from "./temples";
+import { allTemples, isUnknownValue, type Temple } from "./temples";
 import { getRefurbFacts } from "./refurb";
 
 export interface TemplePurpose {
@@ -15,8 +15,10 @@ export interface TemplePurpose {
   description: string;
   /** 本文（肯定文）からの判定パターン。構造判定のみの目的はnull */
   pattern: RegExp | null;
-  /** 構造化データから確実に判定できる場合の条件 */
-  structural?: (temple: Temple) => boolean;
+  /** キーワード検索でも同じ候補を返す言い方 */
+  keywords: string[];
+  /** 構造化データから得た掲載理由 */
+  structural?: (temple: Temple) => string;
   /** 現在利用できるかを問う目的は、現存寺院に限る（廃寺の記述で拾わない） */
   existingOnly?: boolean;
 }
@@ -42,7 +44,7 @@ function affirmativeSentences(temple: Temple): string[] {
   if (cached) return cached;
 
   const record = temple as Record<string, unknown>;
-  const facts = getRefurbFacts(temple.slug) as Record<string, unknown> | null;
+  const facts = getRefurbFacts(temple.slug);
   const parts: unknown[] = [
     record.history_summary,
     record.page_summary,
@@ -56,12 +58,14 @@ function affirmativeSentences(temple: Temple): string[] {
     facts?.history_sections,
     facts?.cultural_assets,
     facts?.community,
-    facts?.faq,
+    // 質問に「墓地」などが含まれても、回答に記録がなければ対象にしない。
+    facts?.faq?.map((entry) => entry.a),
   ];
 
   const result = parts
     .flatMap((part) => sentences(part))
-    .filter((sentence) => !NEGATION_PATTERN.test(sentence));
+    .filter((sentence) => !NEGATION_PATTERN.test(sentence))
+    .filter((sentence) => !/記載なし|含まれず|混同しない|確認事項|状況を確認する|[?？]/.test(sentence));
   corpusCache.set(temple.slug, result);
   return result;
 }
@@ -91,37 +95,53 @@ function designatedAssets(temple: Temple) {
   );
 }
 
+// 一覧と検索で対象・表示内容を共通化。指定の有無と現地の記録を混同しない。
+export function culturalRecord(temple: Temple): string {
+  const status = "heritage_status" in temple ? temple.heritage_status : "";
+  if (status && !isUnknownValue(status)) return status;
+  return designatedAssets(temple)
+    .map(({ name, designation }) => name && designation ? `${name}（${designation}）` : name || designation)
+    .join("、");
+}
+
 export const templePurposes: TemplePurpose[] = [
   {
     id: "houyou",
-    label: "法要をしたい",
-    description: "年中行事・法要の掲載がある寺院です。受付の可否と日程は寺院へご確認ください。",
+    label: "法要・年中行事",
+    keywords: ["法要", "法要をしたい", "ほうよう", "法事", "ほうじ", "年中行事"],
+    description: "法要や年中行事の記録がある寺院です。個別の法要を依頼できるかは、各寺院にご確認ください。",
     // 一般名詞の「法要」は留保付きの文にも頻出するため、行事名か構造化データで判定する
     pattern: /施餓鬼|彼岸会|盂蘭盆|盆会|棚経|報恩講|涅槃会|花まつり|灌仏会|開山忌|年忌法要|回忌法要/,
-    structural: (temple) => annualEvents(temple).length > 0,
+    structural: (temple) => {
+      const event = annualEvents(temple)[0];
+      return event ? `${event.name || "年中行事"}の記録` : "";
+    },
     existingOnly: true,
   },
   {
     id: "nokotsu",
-    label: "納骨したい",
-    description: "納骨に関する記載が確認できた寺院です。受入条件は寺院へご確認ください。",
+    label: "納骨",
+    keywords: ["納骨したい", "のうこつ"],
+    description: "納骨に関する記録がある寺院です。受け入れの可否や条件は各寺院にご確認ください。",
     pattern: /納骨/,
     existingOnly: true,
   },
   {
     id: "eitaikuyo",
     label: "永代供養",
-    description: "永代供養・永代経などの記載が確認できた寺院です。",
+    keywords: ["えいたいくよう"],
+    description: "永代供養や樹木葬などの記録がある寺院です。現在の受付や費用は各寺院にご確認ください。",
     // 「合祀・合葬」は神社合祀（明治期の神社整理）の歴史記述に多く、寺院の供養形態と紛れるため使わない
     pattern: /永代供養|永代納骨|永代経|樹木葬/,
     existingOnly: true,
   },
   {
     id: "bochi",
-    label: "墓地がある寺院",
-    description: "境内墓地・寺院墓地の記載が確認できた寺院です。",
+    label: "墓地",
+    keywords: ["墓地がある寺院", "ぼち", "お墓", "おはか"],
+    description: "墓地・墓苑・霊園の記録には、歴史資料に登場するものも含みます。現在の利用条件は各寺院にご確認ください。",
     // 「墓所・墓域」は「◯◯（人物）の墓所」という history 記述に多く、参拝者が使える墓地の有無とは別物
-    pattern: /墓地|墓苑|霊園/,
+    pattern: /(?<!戦没者|ペット)(?:墓地|墓苑|霊園)(?!(?:情報|紹介)サイト)/,
     existingOnly: true,
   },
   // 「御朱印」は現行データでは江戸期の朱印地（「御朱印弐石」など寺領の石高）を指す用例しかなく、
@@ -130,11 +150,10 @@ export const templePurposes: TemplePurpose[] = [
   {
     id: "bunkazai",
     label: "文化財",
-    description: "国・県・市の指定文化財、史跡などの掲載がある寺院です。",
+    keywords: ["ぶんかざい"],
+    description: "指定文化財のほか、寺宝・石碑などの現地記録や、旧寺院の記録も含みます。",
     pattern: null,
-    structural: (temple) =>
-      designatedAssets(temple).length > 0 ||
-      !isUnknownValue((temple as Record<string, any>).heritage_status),
+    structural: culturalRecord,
   },
 ];
 
@@ -144,23 +163,30 @@ export function getPurposeById(id: string | null | undefined) {
   return id ? purposeById.get(id) || null : null;
 }
 
-export function getTemplePurposeIds(temple: Temple): string[] {
+export function getTemplePurposeReasons(temple: Temple): Record<string, string> {
   const corpus = affirmativeSentences(temple);
-  const isExisting = (temple as Record<string, unknown>).status === "existing";
-  return templePurposes
-    .filter((purpose) => {
-      if (purpose.existingOnly && !isExisting) return false;
-      if (purpose.structural?.(temple)) return true;
-      if (!purpose.pattern) return false;
-      return corpus.some((sentence) => purpose.pattern!.test(sentence));
-    })
-    .map((purpose) => purpose.id);
+  const reasons: Record<string, string> = {};
+  for (const { id, existingOnly, structural, pattern } of templePurposes) {
+    if (existingOnly && temple.status !== "existing") continue;
+    const reason = structural?.(temple);
+    if (reason) {
+      reasons[id] = reason;
+    } else if (pattern) {
+      const match = corpus.find((sentence) => pattern.test(sentence))?.match(pattern);
+      if (match) reasons[id] = `資料に「${match[0]}」の記載`;
+    }
+  }
+  return reasons;
+}
+
+export function getTemplePurposeIds(temple: Temple): string[] {
+  return Object.keys(getTemplePurposeReasons(temple));
 }
 
 export function countTemplesByPurpose() {
   const counts = new Map<string, number>(templePurposes.map((purpose) => [purpose.id, 0]));
   for (const temple of allTemples) {
-    if (!hasDetailPage(temple)) continue;
+    // 検索には個別ページへのリンクを出さない記録も含める。
     for (const id of getTemplePurposeIds(temple)) {
       counts.set(id, (counts.get(id) || 0) + 1);
     }

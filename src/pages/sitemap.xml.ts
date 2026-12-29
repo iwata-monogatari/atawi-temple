@@ -5,6 +5,7 @@ import { publicGuideArticles, tokushuArticles } from "../lib/editorial";
 import { researchArticles } from "../lib/research-articles";
 import { portalCategories } from "../lib/portal-articles";
 import { templeKnowledge } from "../lib/temple-knowledge";
+import { visitInfo } from "../lib/visits";
 import { getRefurbFacts } from "../lib/refurb";
 import { allDistricts, allSects, allTempleUpdates, allTemples } from "../lib/temples";
 
@@ -45,7 +46,8 @@ export const GET: APIRoute = ({ site }) => {
   ].sort().at(-1) || "2026-07-17";
   const urls = [
     ...discoveryArticles.map(a => ({path:`/readings/${a.slug}/`,lastmod:"2026-10-26"})),
-    ...staticPaths.map((path) => ({ path, lastmod: latestSiteDate })),
+    ...["/calendar/", "/heritage/"].map(path => ({ path, lastmod: "2026-12-29" })),
+    ...staticPaths.map((path) => ({ path, lastmod: ["/", "/search/", "/map/", "/status/"].includes(path) ? [latestSiteDate, "2026-12-29"].sort().at(-1) : latestSiteDate })),
     { path: blogIndexPath, lastmod: blogLastUpdated },
     ...blogPosts.map((post) => ({ path: `/blog/${post.slug}/`, lastmod: post.updated })),
     ...allDistricts.map((district) => ({ path: `/areas/${district.slug}/`, lastmod: latestSiteDate })),
@@ -57,7 +59,7 @@ export const GET: APIRoute = ({ site }) => {
     ...researchArticles.map((article) => ({ path: `/research/${article.slug}/`, lastmod: article.updated })),
     ...allTemples.map((temple) => ({
       path: `/temples/${temple.slug}/`,
-      lastmod: getRefurbFacts(temple.slug)?.last_updated || temple.last_verified_at || latestSiteDate,
+      lastmod: [getRefurbFacts(temple.slug)?.last_updated || temple.last_verified_at || latestSiteDate, visitInfo(temple).entry?.checked || ""].sort().at(-1),
     })),
   ];
 

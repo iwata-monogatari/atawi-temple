@@ -42,14 +42,14 @@ const principalLocation = record.principal_image?.location;
 <nav class="temple-page-toc" aria-label="ページ内目次">
   <strong>この寺院の記録</strong>
   <a href="#overview">寺院概要</a>
-  <a href="#history">沿革</a>
+  <a href={refurb ? "#record-history" : "#history"}>沿革</a>
   <a href="#abbots">歴代住職</a>
   <a href="#principal-image">本尊</a>
   <a href="#treasures">寺宝・文化財</a>
   <a href="#annual-services">年中法要</a>
   <a href="#cemetery">墓地情報</a>
   <a href="#danka-area">檀家地域</a>
-  <a href="#community">地域との関係</a>
+  <a href={refurb ? "#record-community" : "#community"}>地域との関係</a>
   <a href="#related-temples">周辺寺院との関係</a>
   <a href="#references">出典</a>
 </nav>
@@ -71,7 +71,7 @@ const principalLocation = record.principal_image?.location;
   </dl>
 </section>
 
-<section id="history" class="temple-db-section">
+<section id={refurb ? "record-history" : "history"} class="temple-db-section">
   <p class="section-number">Database 02</p><h2>沿革</h2>
   {(record.history_sections || record.historical_sections || []).length ? (
     <div class="history-timeline">{(record.history_sections || record.historical_sections).map((item: any) => <article><h3>{item.heading || item.year || "記録"}</h3><p>{item.body || item.summary}</p></article>)}</div>
@@ -113,7 +113,7 @@ const principalLocation = record.principal_image?.location;
   <p class="section-number">Database 08</p><h2>檀家地域</h2><p class={dankaArea === pending ? "pending-text" : ""}>{dankaArea}</p>
 </section>
 
-<section id="community" class="temple-db-section">
+<section id={refurb ? "record-community" : "community"} class="temple-db-section">
   <p class="section-number">Database 09</p><h2>地域との関係</h2>
   {community.length ? community.map((paragraph: string) => <p>{paragraph}</p>) : <p class="pending-text">{pending}</p>}
 </section>
