@@ -16,8 +16,18 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://temple.atawi.link/calendar/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://temple.atawi.link/heritage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://temple.atawi.link/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -37,7 +47,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/map/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -77,12 +87,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/status/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/search/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -3057,12 +3067,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/daijoin-nakaizumi/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/ioji-kamada/</loc>
-    <lastmod>2026-07-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3077,7 +3087,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/keiganji-mitsuke/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3087,7 +3097,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/zendoji-mitsuke/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3097,7 +3107,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/saiganji-nakaizumi/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3117,7 +3127,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/saikoji-mitsuke/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3127,7 +3137,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/hojuji-toyoshima/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3192,12 +3202,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jokoji-maeno/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jissaiji-samejima/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3217,32 +3227,32 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/zosanji-sagisaka/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shinpoin-mukasa/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/hounji-mukasa/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/anzenji-iwai/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/hofukuji-okubo/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shogenin-kojima/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3252,12 +3262,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jushouji-kusasaki/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/zenkaiji-nishijima/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3267,17 +3277,17 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/renjoji-shingai/</loc>
-    <lastmod>2026-07-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/zenkyuin-kamada/</loc>
-    <lastmod>2026-07-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/fukuoji-jonosaki/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3287,22 +3297,22 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jurinji-kamiohnogo/</loc>
-    <lastmod>2026-07-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/senkoji-mitsuke/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/eifukuji-nishikaizuka/</loc>
-    <lastmod>2026-07-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/kongoji-mitsuke/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3317,12 +3327,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/genmyoji-mitsuke/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/senshoji-iwai/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3347,12 +3357,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/saikoji-kaketsuka/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/kokuseiji-kaketsuka/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3367,7 +3377,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/gyokoji-ikeda/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3422,7 +3432,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/senryuji-kawabukuro/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3432,12 +3442,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/koshuji-kaketsuka/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jorakuji-horinochi/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3462,22 +3472,22 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/keishoji-fukude/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/chosenji-fukudenakajima/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/kannonji-fukude/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/ryuhoin-ohara/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3487,42 +3497,42 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jushouji-hiruike/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/rengakuji-ryuyonakajima/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/ganjoji-hirama/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/jikeian-komaba/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shingetsuji-ebijima/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/fukushoji-nishihiramatsu/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shojuji-oka/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/kinzoji-toyooka/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3532,7 +3542,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shuzoji-toyooka/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3542,7 +3552,7 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/chionsai-hitokoto/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3557,12 +3567,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shoi-ji-shimoban-no/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/fukuoji-morimoto/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3572,12 +3582,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/kotokuji-morishita/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/yofukuji-shimohongo/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3587,12 +3597,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/seidoin-ikeda/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/daienji-kamo/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -3602,27 +3612,27 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/shokyuin-mitsue/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/hoonan-kaminobe/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/tenryuin-kaminobe/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/ichiunsai-shimonobe/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://temple.atawi.link/temples/saikoji-matsunokijima/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
