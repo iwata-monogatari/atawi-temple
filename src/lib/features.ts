@@ -1,5 +1,15 @@
 import { tokushuArticles } from "./editorial";
 
+export const akiHigan = {
+  slug: "aki-higan-2027",
+  category: "令和九年　秋彼岸特集",
+  title: "2027年 磐田の秋のお彼岸・お墓参り",
+  subtitle: "9月20日（月・祝）から26日（日）まで。お墓参りの日を選び、磐田市営の8霊園への行き方や、磐田・浜松の秋の彼岸会を調べられます。",
+  description: "2027年の秋のお彼岸は9月20日（月・祝）から26日（日）、中日は23日（木・秋分の日）。磐田市の市営霊園8か所の地図・駐車場・バス停、持ち物リスト、磐田市内4寺と浜松市の頭陀寺の彼岸会をご案内します。",
+  updated: "2026-12-29",
+  priority: "",
+};
+
 export const obon = {
   slug: "obon-2027",
   category: "令和九年　お盆特集",
@@ -61,4 +71,4 @@ export const hatsumode = {
 };
 
 // 独自レイアウトの年次特集も、通常の読みものと同じ一覧・件数・サイトマップに含める。
-export const features = [obon, hanamatsuri, haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];
+export const features = [akiHigan, obon, hanamatsuri, haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];
