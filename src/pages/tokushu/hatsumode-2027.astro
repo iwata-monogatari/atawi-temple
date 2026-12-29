@@ -165,11 +165,12 @@ const structuredData = [
           <a href={star}>三仭坊の星祭りの案内 ↗</a></section>
       </div>
     </section>
-    <footer>
+    <!-- 本番では footer 要素がすべて差し替わるため、資料注記は本文に含める。 -->
+    <aside class="sources" aria-label="資料の確認日と関連ページ">
       <p>資料確認日　<time datetime={hatsumode.updated}>2026年12月29日</time>　／　写真は各寺院の平時の境内です。</p>
       <p>この特集はATAWI TEMPLEが各寺院・主催者の公表資料をもとに作成しました。変更の有無は、お出かけ前に各案内先でご確認ください。</p>
       <nav class="links" aria-label="関連ページ"><a href="/calendar/?month=1">1月の行事カレンダー</a><a href="/map/">磐田のお寺の地図</a><a href="/tokushu/">特集・読みもの</a></nav>
-    </footer>
+    </aside>
   </article>
 </BaseLayout>
 
@@ -246,7 +247,7 @@ const structuredData = [
   .ask span {display:block;font-weight:400;margin-top:4px}
   .more>div {grid-template-columns:repeat(2,minmax(0,1fr))}
   .more section {padding:20px 24px 12px;border-top:2px solid #bc965b;background:#fffdf6}
-  .newyear footer {font-size:.89rem;margin-top:38px;padding-top:22px;border-top:1px solid var(--hair);color:#5b554b}
+  .newyear .sources {font-size:.89rem;margin-top:38px;padding-top:22px;border-top:1px solid var(--hair);color:#5b554b}
   @media(max-width:990px){
     .three {grid-template-columns:1fr}
     .place {display:grid;grid-template-columns:34% 1fr}
