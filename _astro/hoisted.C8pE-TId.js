@@ -1,0 +1,1 @@
+import"./hoisted.9srC6PnO.js";const e=document.querySelector("[data-packing]");if(e){const n=[...e.querySelectorAll("input")],c=e.querySelector("output"),t=()=>{c.textContent=n.filter(o=>o.checked).length+" / "+n.length+" 項目",c.hidden=!1};e.addEventListener("change",t),e.addEventListener("reset",()=>requestAnimationFrame(t)),window.addEventListener("pageshow",t),t()}

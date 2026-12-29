@@ -1,1 +1,0 @@
-Date.now()>=Date.parse("2027-01-01T06:00:00+09:00")&&document.querySelectorAll("[data-joya-special]").forEach(e=>e.remove());Date.now()>=Date.parse("2027-02-01T00:00:00+09:00")&&document.querySelectorAll("[data-ny-special]").forEach(e=>e.remove());Date.now()>=Date.parse("2027-02-14T00:00:00+09:00")&&document.querySelectorAll("[data-season]").forEach(e=>e.remove());
