@@ -17,7 +17,7 @@
 - 寺院の基礎資料（6本）: https://temple.atawi.link/knowledge/
 - 家族のためのガイド（200本）: https://temple.atawi.link/topics/
 - 基礎ガイド（6本）: https://temple.atawi.link/guide/
-- 特集・読みもの（10本）: https://temple.atawi.link/tokushu/
+- 特集・読みもの（11本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
 ## ブログ｜大石浩之のお寺ノート（191本）
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-29 時点・全932ページ）
+（2026-12-29 時点・全933ページ）
