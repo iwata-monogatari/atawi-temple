@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ATAWI TEMPLE//Setsubun 2027//JA
+BEGIN:VEVENT
+UID:setsubun2027-hattasan-1400@temple.atawi.link
+DTSTAMP:20261229T090000Z
+DTSTART:20270203T050000Z
+SUMMARY:法多山 尊永寺 福豆まき
+LOCATION:静岡県袋井市豊沢2777
+DESCRIPTION:本堂前で福豆まき。電話 0538-43-3601
+URL:https://temple.atawi.link/tokushu/setsubun-2027/#hattasan
+END:VEVENT
+END:VCALENDAR

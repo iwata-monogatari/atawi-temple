@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ATAWI TEMPLE//Setsubun 2027//JA
+BEGIN:VEVENT
+UID:setsubun2027-ougaji-1530@temple.atawi.link
+DTSTAMP:20261229T090000Z
+DTSTART:20270203T063000Z
+SUMMARY:応賀寺 豆まき（時刻は目安）
+LOCATION:静岡県湖西市新居町中之郷68-1
+DESCRIPTION:時刻は目安です。電話 053-594-0196
+URL:https://temple.atawi.link/tokushu/setsubun-2027/#ougaji
+END:VEVENT
+END:VCALENDAR

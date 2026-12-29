@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ATAWI TEMPLE//Setsubun 2027//JA
+BEGIN:VEVENT
+UID:setsubun2027-zudaji-1400@temple.atawi.link
+DTSTAMP:20261229T090000Z
+DTSTART:20270213T050000Z
+SUMMARY:頭陀寺 星まつり
+LOCATION:静岡県浜松市中央区頭陀寺町214
+DESCRIPTION:豆まきは行事の後です。電話 053-463-8170
+URL:https://temple.atawi.link/tokushu/setsubun-2027/#zudaji
+END:VEVENT
+END:VCALENDAR
