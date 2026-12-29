@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { tokushuArticles } from "../../lib/editorial";
+import { features } from "../../lib/features";
 ---
 
 <BaseLayout
   title="特集・読みもの｜ATAWI TEMPLE"
-  description="磐田のお寺を深く読むための特集。法要の作法、これからのお寺、ソテツ、寺院建築を整理します。"
+  description="磐田のお寺を深く読むための特集。初もうで、法要の作法、これからのお寺、ソテツ、寺院建築を紹介します。"
 >
   <section class="page-title">
     <p class="eyebrow">Tokushu</p>
@@ -16,7 +16,7 @@ import { tokushuArticles } from "../../lib/editorial";
   <section class="section">
     <div class="article-card-grid">
       {
-        tokushuArticles.map((article) => (
+        features.map((article) => (
           <a class="reading-card" href={`/tokushu/${article.slug}/`}>
             <span>{article.category}</span>
             <h2>{article.title}</h2>

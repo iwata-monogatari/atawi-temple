@@ -1,5 +1,6 @@
 import { blogPosts } from "./blog";
-import { publicGuideArticles, tokushuArticles } from "./editorial";
+import { publicGuideArticles } from "./editorial";
+import { features } from "./features";
 import { portalArticles, portalCategories } from "./portal-articles";
 import { researchArticles } from "./research-articles";
 import { templeKnowledge } from "./temple-knowledge";
@@ -112,8 +113,8 @@ export const siteIndexGroups: IndexGroup[] = [
     ],
   },
   {
-    label: `特集・読みもの（${tokushuArticles.length}本）`,
-    entries: tokushuArticles.map((article) => ({
+    label: `特集・読みもの（${features.length}本）`,
+    entries: features.map((article) => ({
       path: `/tokushu/${article.slug}/`,
       title: article.title,
       description: article.description,

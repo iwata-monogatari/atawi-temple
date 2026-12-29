@@ -1,4 +1,5 @@
 ---
+import NewYearLink from "../components/NewYearLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { observances } from "../lib/annual-events";
 const temples = [...new Map(observances.map(e => [e.temple.slug,e])).values()]
@@ -20,6 +21,7 @@ const groups = [...months,"regular","other"].map(key => ({
       <h1>お寺の年間行事</h1>
       <p>年の始めの護摩から、暮れの除夜の鐘まで。気になる月を選ぶと、月例・定例の催しも一緒に探せます。</p>
     </header>
+    <NewYearLink />
     <p class="notice"><strong>例年の時期をまとめています。</strong> 年ごとに日程が変わることや、檀家向けの行事もあります。お出かけ前に、訪問する年の開催日と参加方法を寺院にご確認ください。</p>
     <div class="choices" hidden>
       <div class="month-picker" role="group" aria-label="月を選ぶ">

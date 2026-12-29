@@ -1,4 +1,5 @@
 ---
+import NewYearLink from "../components/NewYearLink.astro";
 import DiscoveryReading from "../components/DiscoveryReading.astro";
 import { discoverySummary } from "../lib/discovery";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -289,6 +290,7 @@ const homeFudosanUrl = fromTempleUrl("home_concern");
     <a href="/calendar/">年間行事カレンダー</a>
     <a href="/topics/#priority-guides">家族のガイド</a>
   </div>
+  <NewYearLink />
   <section class="section memorial" id="memorial" aria-label="永代供養と納骨">
     <h2>永代供養・納骨について調べる</h2>
     <p>資料に記載のある寺院を探せます。現在の受け入れや費用は、各寺院にお確かめください。</p>

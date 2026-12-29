@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { BLOG_DESCRIPTION, BLOG_TITLE, blogPosts } from "../lib/blog";
-import { publicGuideArticles, tokushuArticles } from "../lib/editorial";
+import { publicGuideArticles } from "../lib/editorial";
+import { features } from "../lib/features";
 import { portalArticles } from "../lib/portal-articles";
 import { researchArticles } from "../lib/research-articles";
 import { templeKnowledge } from "../lib/temple-knowledge";
@@ -40,7 +41,7 @@ export const GET: APIRoute = ({ site }) => {
     `- 寺院の基礎資料（${templeKnowledge.length}本）: ${base}/knowledge/`,
     `- 家族のためのガイド（${portalArticles.length}本）: ${base}/topics/`,
     `- 基礎ガイド（${publicGuideArticles.length}本）: ${base}/guide/`,
-    `- 特集・読みもの（${tokushuArticles.length}本）: ${base}/tokushu/`,
+    `- 特集・読みもの（${features.length}本）: ${base}/tokushu/`,
     `- 研究論文（${researchArticles.length}本）: ${base}/research/`,
     "",
     `## ブログ｜${BLOG_TITLE}（${blogPosts.length}本）`,

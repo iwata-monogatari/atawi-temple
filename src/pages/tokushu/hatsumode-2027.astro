@@ -1,0 +1,302 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { hatsumode } from "../../lib/features";
+import { getTempleBySlug, getVisibleTempleMediaPhotos } from "../../lib/temples";
+import { visitInfo } from "../../lib/visits";
+
+function place(slug: string, file: string) {
+  const temple = getTempleBySlug(slug);
+  const photo = getVisibleTempleMediaPhotos(slug).find(p => p.src.endsWith("/" + file + ".webp"));
+  if (!temple || !photo) throw new Error("寺院・写真を確認してください " + slug);
+  const { phone, entry } = visitInfo(temple);
+  if (!phone || !entry) throw new Error("連絡先を確認してください " + slug);
+  return {
+    slug, photo, phone, address: temple.address.replace(/^静岡県/, ""),
+    path: "/temples/" + slug + "/#visit",
+    map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(temple.address + " " + temple.name),
+    access: entry.sources[0].url
+  };
+}
+const main = place("daijoin-nakaizumi","mihirobo-front");
+const announcement = "https://mihirobo.or.jp/令和九年一月一日初護摩祈祷祭/";
+const star = "https://mihirobo.or.jp/令和九年厄年黒星の御祓い星祭り/";
+const annual = [
+  {
+    ...place("ioji-kamada","sanmon-front"),
+    name:"醫王寺（医王寺）", area:"鎌田", when:"元日", event:"元旦特別大護摩供",
+    text:"お檀家以外の方も参加できると、お寺が案内しています。2027年の開始時刻と受付方法は、事前にお尋ねください。",
+    route:"JR御厨駅南口から徒歩約5分。駐車台数は案内によって異なるため、車で向かう方はお寺にご確認ください。",
+    info:"https://www.iouji.net/event/"
+  },
+  {
+    ...place("renjoji-shingai","sanmon-view-to-hondo"),
+    name:"連城寺", area:"新貝", when:"元日 朝", event:"新年祈祷会",
+    text:"例年は午前8時から、檀家のご家族の幸せを願う祈祷会です。2027年の時刻や一般の方の参加については、お寺にご確認ください。",
+    route:"カーナビには新住所「新貝1丁目29-2」を。お寺の交通案内に、駐車場までの道順が写真で載っています。",
+    info:"https://iwata-renjyoji.com/event/"
+  },
+  {
+    ...place("saikoji-mitsuke","bell-gate"),
+    name:"東福山 西光寺", area:"見付", when:"大みそかの夜", event:"除夜の鐘",
+    text:"例年は年が明ける約10分前から、どなたでも予約や奉納料なしで鐘をつけます。2026年末の実施と正月の開門時刻はお寺にお確かめください。",
+    route:"掛塚にも西光寺があります。こちらは見付の鐘楼門が目印。通常は山門前に駐車場があります。",
+    info:"https://www.saikouji.pw/event/"
+  }
+];
+const url = "https://temple.atawi.link/tokushu/" + hatsumode.slug + "/";
+const structuredData = [
+  {
+    "@context":"https://schema.org", "@type":"Article", headline:hatsumode.title,
+    description:hatsumode.description, mainEntityOfPage:url, datePublished:hatsumode.updated,
+    dateModified:hatsumode.updated, image:new URL(main.photo.src,url).href, inLanguage:"ja",
+    publisher:{"@id":"https://www.fujigaoka-service.co.jp/#organization"}
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement: [["ホーム","/"],["特集・読みもの","/tokushu/"],[hatsumode.title,url]].map(([name,path],i)=>({
+      "@type":"ListItem", position:i+1, name, item:new URL(path,url).href
+    }))
+  }
+];
+---
+<BaseLayout title="2027年 磐田市のお寺で初もうで（初詣）｜元日の初護摩と交通案内｜ATAWI TEMPLE"
+  description={hatsumode.description} ogImage={main.photo.src} ogType="article"
+  publishedTime={hatsumode.updated} modifiedTime={hatsumode.updated} structuredData={structuredData}>
+  <article class="newyear">
+    <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> ／ <a href="/tokushu/">特集・読みもの</a> ／ 2027年の初もうで</nav>
+    <header class="cover">
+      <div class="paper">
+        <svg class="plum" viewBox="0 0 240 146" aria-hidden="true">
+          <g fill="none" stroke="#b18a49" stroke-width="2">
+            <path d="M244 2Q207 48 157 46T65 77L19 83M182 44L153 17 130 12M137 48L125 88 91 115M69 74L54 48"/>
+            <path d="M223 23Q198 50 174 74L157 105" stroke-width="1"/>
+          </g>
+          {[[66,66,19],[137,45,26],[172,85,16],[106,106,10],[150,16,10]].map(([x,y,r],i)=>(
+            <g transform={`translate(${x} ${y}) rotate(${23*i}) scale(${r/20})`}>
+              {[0,72,144,216,288].map(a=><ellipse cy="-10.6" rx="8.6" ry="9.6" fill={i===1||i===3?"#fffdfa":"#b83b27"} stroke={i===1||i===3?"#c29449":"#b83b27"} transform={`rotate(${a})`} />)}
+              {[0,45,90,135,180,225,270,315].map(a=><path d="M0 0V-7m0 0h.15" stroke="#daa348" stroke-linecap="round" stroke-width="1.4" transform={`rotate(${a})`} />)}
+              <circle r="3" fill="#ebbd64"/>
+            </g>
+          ))}
+          <circle cx="45" cy="80" r="5" fill="#b83b27"/><circle cx="54" cy="49" r="4" fill="#c6984d"/>
+        </svg>
+        <p class="era">令和九年　新春特集</p>
+        <h1><span>2027年</span>磐田のお寺で<br/><em>初もうで</em></h1>
+        <p class="days">1月1日（金・祝）／ 2日（土）／ 3日（日）</p>
+      </div>
+      <figure>
+        <img src={main.photo.src} width="1600" height="1200" alt={main.photo.alt} fetchpriority="high" />
+        <figcaption>中泉　大乗院 三仭坊</figcaption>
+      </figure>
+    </header>
+    <nav class="jump" aria-label="特集の目次">
+      <a href="#goma">元日の初護摩</a>
+      <a href="#annual">例年の行事</a>
+      <a href="#access">交通・駐車場</a>
+    </nav>
+    <section id="goma" class="goma">
+      <div class="stamp"><span>2027年の公式発表</span><time datetime="2027-01-01T10:00:00+09:00">1月1日（金・祝）<strong>午前10時<small>開始</small></strong></time></div>
+      <div class="details">
+        <h2><span>大乗院 三仭坊の</span><span>初護摩祈祷祭</span></h2>
+        <p class="reading">だいじょういん　みひろぼう　／　中泉</p>
+        <p>JR磐田駅から歩いて約5分。屋根の下に「三仭坊」と金色の文字が見えたら、そこが元日の会場です。初護摩（はつごま）は、新年最初の護摩祈祷。家族の健康や一年の無事を願います。</p>
+        <dl>
+          <div><dt>会場</dt><dd>三仭坊本堂（磐田市中泉1丁目10-6）<br/>「三仭坊別院」との取り違えにご注意ください。</dd></div>
+          <div><dt>祈祷料</dt><dd>ご祈祷を申し込む場合は、<strong>1組2,000円から</strong>の志納です。</dd></div>
+          <div><dt>授与品</dt><dd>志納したご家庭に破魔矢を1本ずつ。甘酒のふるまいも案内されています。</dd></div>
+        </dl>
+        <p class="note">午前10時は祈祷祭の開始時刻です。受付開始や予約の要否、当日の駐車場についてはお寺にご確認ください。</p>
+        <div class="buttons">
+          <a class="primary" href={announcement}>公式の元日案内 ↗</a>
+          <a href={main.map} data-track-click="temple_map_click">地図を開く ↗</a>
+          <a href={"tel:"+main.phone}>電話 {main.phone}</a>
+        </div>
+        <div class="links">
+          <a href={main.access}>公式の交通案内</a>
+          <a href={main.path}>境内の写真と基本情報</a>
+          <a href="/tokushu/hatsumode-2027/mihirobo.ics" download="mihirobo-2027.ics">予定を保存（.ics）</a>
+        </div>
+      </div>
+    </section>
+    <section id="annual" class="group">
+      <h2>年越しと元日、例年の行事</h2>
+      <p class="intro">次の3寺は、各寺の年間行事をもとに紹介します。<strong>2026年末・2027年始の個別の日程は未確認です。</strong></p>
+      <div class="three">
+        {annual.map(t=>
+          <section class="place">
+            <img loading="lazy" src={t.photo.src} width="800" height="600" alt={t.photo.alt}/>
+            <div class="place-copy">
+              <p class="label">{t.area}　／　例年の{t.when}</p>
+              <h3>{t.name}</h3>
+              <p class="event">{t.event}</p>
+              <p>{t.text}</p>
+              <div class="route"><strong>{t.address}</strong><p>{t.route}</p></div>
+              <div class="buttons">
+                <a href={t.map} data-track-click="temple_map_click" aria-label={t.name+"の地図を開く"}>地図 ↗</a>
+                <a href={"tel:"+t.phone}>電話 {t.phone}</a>
+              </div>
+              <div class="links">
+                <a href={t.info}>公式行事</a><a href={t.access}>交通案内</a><a href={t.path}>寺院詳細</a>
+              </div>
+            </div>
+          </section>
+        )}
+      </div>
+    </section>
+    <section id="access" class="group access">
+      <h2>三が日の交通・駐車場</h2>
+      <dl>
+        <div><dt>電車で</dt><dd><a href="#goma">大乗院 三仭坊</a>ならJR磐田駅、<a href="https://www.iouji.net/access/">醫王寺</a>なら隣のJR御厨駅の南口へ。お寺の案内ではどちらも駅から徒歩約5分です。</dd></div>
+        <div><dt>バスで</dt><dd>見付の西光寺へは、JR磐田駅北口から遠鉄バスで「加茂川」下車、徒歩約3分。<a href="https://bus.entetsu.co.jp/">遠鉄バス</a>は2026年12月29日から2027年1月1日まで日祝ダイヤです。2日・3日も、出発前に<a href="https://bus.entetsu.co.jp/search/timetable/">利用日の往復の時刻</a>を調べておきましょう。</dd></div>
+        <div><dt>車で</dt><dd>通常の駐車場が正月も使えるかは寺院ごとに異なります。<a href="https://iwata-renjyoji.com/access/">連城寺の写真付き道順</a>と<a href="https://www.saikouji.pw/worship/">見付の西光寺の駐車案内</a>を参考に、当日の入口や利用条件をご確認ください。</dd></div>
+      </dl>
+      <p class="ask">電話で聞くなら<span>「1月○日の午前中に家族で初もうでに伺いたいのですが、一般の参拝は何時からできますか。車を停められる場所も教えていただけますか」</span></p>
+    </section>
+    <section class="group more">
+      <h2>三が日のあとも、磐田で</h2>
+      <div>
+        <section><p class="label">1月15日（金）　受付終了</p>
+          <h3>見付の新春ウォーク</h3>
+          <p>見付天神にお参りし、<a href="/temples/kongoji-mitsuke/">金剛寺</a>で坐禅と法話を体験する催しです。磐田市観光協会はすでに受付を終了しています。</p>
+          <a href="https://kanko-iwata.jp/2026/12/post-16461/">磐田市観光協会のお知らせ ↗</a></section>
+        <section><p class="label">1月31日（日）午後1時30分　要予約</p>
+          <h3>三仭坊の厄除け星祭り</h3>
+          <p>元日の初護摩とは別に、厄除けの祈祷祭があります。2月7日と11日にも予定があり、いずれも事前予約が必要です。</p>
+          <a href={star}>三仭坊の星祭りの案内 ↗</a></section>
+      </div>
+    </section>
+    <footer>
+      <p>資料確認日　<time datetime={hatsumode.updated}>2026年12月29日</time>　／　写真は各寺院の平時の境内です。</p>
+      <p>この特集はATAWI TEMPLEが各寺院・主催者の公表資料をもとに作成しました。変更の有無は、お出かけ前に各案内先でご確認ください。</p>
+      <nav class="links" aria-label="関連ページ"><a href="/calendar/?month=1">1月の行事カレンダー</a><a href="/map/">磐田のお寺の地図</a><a href="/tokushu/">特集・読みもの</a></nav>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .newyear {
+    --plum:#a43121; --pine:#243f32; --ochre:#85602b; --hair:#ddcfb3;
+    --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif;
+    max-width:1164px;margin:auto;padding:0 28px 42px;color:#292a22;line-height:1.85;
+  }
+  .newyear :is(p,figure,dl,dd,h1,h2,h3) {margin:0}
+  .newyear :is(h1,h2,h3) {font-family:var(--serif);color:var(--pine);line-height:1.45;text-wrap:balance}
+  .newyear :is(h2,h3) {letter-spacing:.035em}
+  .newyear h2 {font-size:clamp(1.48rem,2.45vw,2rem)}
+  .newyear h3 {font-size:1.4rem}
+  .newyear a {text-underline-offset:4px}
+  .newyear a:focus-visible {outline:3px solid #106691;outline-offset:3px}
+  .newyear :target {scroll-margin-top:18px}
+  .crumbs {font-size:.87rem;padding:14px 0;color:#6b5b49}
+  .cover {display:grid;grid-template-columns:45% 55%;background:#fffaf0;border:1px solid var(--hair);isolation:isolate}
+  .paper {position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,55px);background:linear-gradient(127deg,#fffdf7,#fff5e1);isolation:isolate}
+  .paper::before {content:"";position:absolute;bottom:-6px;right:0;left:0;height:40px;z-index:-1;
+    background:radial-gradient(circle at bottom,transparent 19%,#ead7ab 20% 22%,transparent 23% 33%,#ead7ab 34% 36%, transparent 37% 46%,#ead7ab 47% 49%,transparent 50%) 0 0 / 60px 40px repeat-x}
+  .plum {position:absolute;top:-4px;right:-10px;width:49%;z-index:-1}
+  .era {font-weight:700;letter-spacing:.14em;color:var(--plum);font-size:.93rem}
+  .cover h1 {font-size:clamp(1.8rem,3.65vw,3rem);margin:8px 0 19px;letter-spacing:.04em}
+  .cover h1 span {font-family:Georgia,var(--serif);display:block;letter-spacing:.07em;font-size:.68em;margin-bottom:12px;color:var(--ochre)}
+  .cover h1 em {font-size:1.53em;letter-spacing:.09em;line-height:1.32;color:var(--plum);font-style:normal}
+  .days {font-size:clamp(.82rem,1.35vw,1rem);color:#53442f;font-weight:600}
+  .cover figure {position:relative;min-height:clamp(330px,35vw,427px)}
+  .cover img {width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 30%}
+  .cover figcaption {position:absolute;right:0;bottom:0;padding:5px 14px;background:#17221edb;color:white;font-size:.82rem;letter-spacing:.09em}
+  .jump {display:grid;grid-template-columns:repeat(3,1fr);background:var(--pine)}
+  .jump a {display:flex;text-decoration:none;align-items:center;justify-content:center;min-height:58px;color:white;font-weight:650;gap:1em;padding:5px}
+  .jump a+a {border-left:1px solid #ffffff42}
+  .jump a::after {content:"↓";color:#ffdc94}
+  .jump a:hover {background:#355843}
+  .newyear .jump a:focus-visible {outline-offset:-4px;outline-color:#ffc780}
+  .goma {display:grid;grid-template-columns:26% 1fr;gap:5%;padding:clamp(24px,4vw,52px) 4%;background:#fffdf7;border:1px solid var(--hair);border-top:0}
+  .stamp {color:var(--plum);text-align:center}
+  .stamp span {display:inline-block;background:var(--plum);color:white;font-weight:650;letter-spacing:.06em;padding:4px 14px;font-size:.9rem}
+  .stamp time {display:block;font-size:clamp(1.05rem,1.9vw,1.38rem);font-family:var(--serif);font-weight:bold;margin-top:12px}
+  .stamp small {font-size:.58em;letter-spacing:.05em;margin-left:.15em}
+  .details h2 span {display:inline-block}
+  .stamp strong {display:block;line-height:1.38;font-size:1.65em}
+  .newyear .reading {font-size:.88rem;color:#665e50;margin:2px 0 18px}
+  .newyear dl {margin:18px 0 12px}
+  .newyear dl>div {display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--hair)}
+  .newyear dl>div:last-child {border-bottom:1px solid var(--hair)}
+  .newyear dt {font-weight:700;color:var(--ochre)}
+  .note,.intro {color:#5b554b}
+  .note {font-size:.94rem}
+  .buttons,.links {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .buttons {margin-top:18px}
+  .buttons a {display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 14px;border:1px solid #9aab98;text-decoration:none;font-size:.96rem;font-weight:650;border-radius:4px;background:#fbfbf4}
+  .buttons .primary {background:var(--plum);color:white;border-color:var(--plum)}
+  .buttons a:hover {background:var(--pine);color:white}
+  .links {gap:0 21px;margin-top:5px}
+  .links a,.more section>a {display:inline-flex;min-height:44px;align-items:center;font-size:.92rem}
+  .group {margin-top:clamp(40px,5vw,64px)}
+  .group>h2 {display:flex;align-items:center;gap:12px;margin-bottom:13px}
+  .group>h2::before {content:"";width:6px;height:1.05em;background:var(--plum);border-right:3px solid #d1a053}
+  .three,.more>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+  .place {background:#fffdf7;border:1px solid var(--hair);display:flex;flex-direction:column}
+  .place img {width:100%;height:auto;aspect-ratio:1.65;object-fit:cover}
+  .place-copy {padding:20px 22px 14px;flex:1;display:flex;flex-direction:column}
+  .label {font-size:.88rem;color:var(--plum);font-weight:700}
+  .newyear .place h3,.newyear .more h3 {margin:5px 0}
+  .newyear .event {margin-bottom:10px;font-weight:650;color:#604722}
+  .place-copy>.route {margin-top:auto;padding-top:15px;font-size:.93rem}
+  .route strong {display:block;padding-top:12px;border-top:1px solid var(--hair);margin-bottom:4px}
+  .place .buttons a {flex:auto;font-size:.92rem;padding-inline:8px}
+  .place .links {justify-content:space-between;gap:0 10px}
+  .ask {padding:20px 24px;background:#e5eae1;color:var(--pine);font-weight:700}
+  .ask span {display:block;font-weight:400;margin-top:4px}
+  .more>div {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more section {padding:20px 24px 12px;border-top:2px solid #bc965b;background:#fffdf6}
+  .newyear footer {font-size:.89rem;margin-top:38px;padding-top:22px;border-top:1px solid var(--hair);color:#5b554b}
+  @media(max-width:990px){
+    .three {grid-template-columns:1fr}
+    .place {display:grid;grid-template-columns:34% 1fr}
+    .place img {height:100%;aspect-ratio:auto;min-height:0;object-fit:cover}
+    .place .links {justify-content:flex-start;gap:0 19px}
+    .place-copy {padding-top:16px}
+    .stamp strong {font-size:1.5em}
+  }
+  @media(max-width:760px){
+    .newyear {padding:0 16px 28px}
+    .cover {grid-template-columns:1fr}
+    .cover figure {min-height:0;aspect-ratio:2/1}
+    .paper {padding:20px 6% 22px}
+    .paper::before {height:22px;background-size:42px 24px}
+    .plum {width:min(44%,210px)}
+    .era {font-size:.8rem}
+    .cover h1 {font-size:clamp(1.65rem,7.5vw,2.1rem);margin:5px 0 8px}
+    .cover h1 span {font-size:.65em;margin-bottom:5px}
+    .cover h1 em {font-size:1.5em}
+    .days {font-size:clamp(.75rem,3.55vw,1rem)}
+    .cover figcaption {font-size:.75rem;padding:3px 10px}
+    .jump a {min-height:52px;gap:5px;font-size:clamp(.8rem,3.6vw,1rem);padding:5px 0}
+    .goma {display:block;padding:20px 17px 11px}
+    .stamp {text-align:left;margin-bottom:9px}
+    .stamp span {font-size:.8rem;padding:2px 9px}
+    .stamp time {font-size:clamp(.99rem,4.4vw,1.34rem);margin-top:7px}
+    .stamp strong {display:inline-block;font-size:1.23em}
+    .newyear h2 {font-size:clamp(1.22rem,5.6vw,1.58rem);letter-spacing:0}
+    .newyear .reading {font-size:.83rem;margin-bottom:12px}
+    .newyear dl>div {display:block}
+    .newyear dt {margin-bottom:3px}
+    .buttons a {flex:1 1 auto}
+    .more>div {grid-template-columns:1fr}
+    .ask {padding:16px}
+  }
+  @media(max-width:560px){
+    .place {display:flex}
+    .place img {aspect-ratio:1.75;height:auto}
+    .place-copy,.more section {padding:16px 17px 9px}
+    .links {gap:0 15px}
+    .buttons .primary {width:100%}
+    .crumbs {font-size:.78rem;padding:11px 0}
+    .jump a::after {display:none}
+  }
+  @media(max-width:370px){
+    .newyear {padding-inline:10px}
+    .goma,.place-copy {padding-inline:13px}
+    .links a,.place .links a {font-size:.85rem}
+    .buttons a {font-size:.88rem;padding-inline:8px}
+    .crumbs {font-size:.73rem}
+    .jump a {font-size:.78rem}
+  }
+</style>

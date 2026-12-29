@@ -1,7 +1,8 @@
 import { discoveryArticles } from "../lib/discovery-articles";
 import type { APIRoute } from "astro";
 import { blogLastUpdated, blogPosts } from "../lib/blog";
-import { publicGuideArticles, tokushuArticles } from "../lib/editorial";
+import { publicGuideArticles } from "../lib/editorial";
+import { features } from "../lib/features";
 import { researchArticles } from "../lib/research-articles";
 import { portalCategories } from "../lib/portal-articles";
 import { templeKnowledge } from "../lib/temple-knowledge";
@@ -47,7 +48,7 @@ export const GET: APIRoute = ({ site }) => {
   const urls = [
     ...discoveryArticles.map(a => ({path:`/readings/${a.slug}/`,lastmod:"2026-10-26"})),
     ...["/calendar/", "/heritage/"].map(path => ({ path, lastmod: "2026-12-29" })),
-    ...staticPaths.map((path) => ({ path, lastmod: ["/", "/search/", "/map/", "/status/"].includes(path) ? [latestSiteDate, "2026-12-29"].sort().at(-1) : latestSiteDate })),
+    ...staticPaths.map((path) => ({ path, lastmod: ["/", "/search/", "/map/", "/status/", "/tokushu/"].includes(path) ? [latestSiteDate, "2026-12-29"].sort().at(-1) : latestSiteDate })),
     { path: blogIndexPath, lastmod: blogLastUpdated },
     ...blogPosts.map((post) => ({ path: `/blog/${post.slug}/`, lastmod: post.updated })),
     ...allDistricts.map((district) => ({ path: `/areas/${district.slug}/`, lastmod: latestSiteDate })),
@@ -55,7 +56,7 @@ export const GET: APIRoute = ({ site }) => {
     ...publicGuideArticles.map((article) => ({ path: `/guide/${article.slug}/`, lastmod: latestSiteDate })),
     ...templeKnowledge.map((item) => ({ path: `/knowledge/${item.slug}/`, lastmod: latestSiteDate })),
     ...portalCategories.map((category) => ({ path: `/topics/${category.key}/`, lastmod: "2026-07-27" })),
-    ...tokushuArticles.map((article) => ({ path: `/tokushu/${article.slug}/`, lastmod: latestSiteDate })),
+    ...features.map((article) => ({ path: `/tokushu/${article.slug}/`, lastmod: [latestSiteDate, article.updated].sort().at(-1) })),
     ...researchArticles.map((article) => ({ path: `/research/${article.slug}/`, lastmod: article.updated })),
     ...allTemples.map((temple) => ({
       path: `/temples/${temple.slug}/`,
