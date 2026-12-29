@@ -1,5 +1,15 @@
 import { tokushuArticles } from "./editorial";
 
+export const haruHigan = {
+  slug: "haru-higan-2027",
+  category: "令和九年　春彼岸特集",
+  title: "2027年 磐田の春のお彼岸・お墓参り",
+  subtitle: "3月18日（木）から24日（水）まで。お墓参りの持ち物、磐田市の市営霊園8か所の行き方、お寺の彼岸会を紹介します。",
+  description: "2027年の春のお彼岸は3月18日から24日、中日は21日（日・春分の日）。お墓参りの準備と当日の流れ、磐田市の市営霊園8か所の駐車場・バス停、醫王寺・連城寺・頭陀寺の彼岸会をご案内します。",
+  updated: "2026-12-29",
+  priority: "",
+};
+
 export const setsubun = {
   slug: "setsubun-2027",
   category: "令和九年　節分特集",
@@ -31,4 +41,4 @@ export const hatsumode = {
 };
 
 // 独自レイアウトの年次特集も、通常の読みものと同じ一覧・件数・サイトマップに含める。
-export const features = [setsubun, joya, hatsumode, ...tokushuArticles];
+export const features = [haruHigan, setsubun, joya, hatsumode, ...tokushuArticles];

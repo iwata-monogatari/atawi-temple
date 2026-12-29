@@ -1,0 +1,341 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { haruHigan } from "../../lib/features";
+import { days } from "../../lib/haruHigan2027";
+import { getTempleBySlug, getVisibleTempleMediaPhotos } from "../../lib/temples";
+import { visitInfo } from "../../lib/visits";
+
+const path = "/tokushu/" + haruHigan.slug + "/";
+const url = "https://temple.atawi.link" + path;
+const cover = "/assets/tokushu/haru-higan-2027.webp";
+const map = (address: string, name: string) =>
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("静岡県" + address + " " + name);
+function local(slug: string, file: string) {
+  const temple = getTempleBySlug(slug);
+  const photo = getVisibleTempleMediaPhotos(slug).find(p => p.src.endsWith("/" + file + ".webp"));
+  if (!temple || !photo) throw new Error("寺院・写真を確認してください " + slug);
+  const { phone } = visitInfo(temple);
+  if (!phone) throw new Error("電話番号を確認してください " + slug);
+  return { photo, phone, address:temple.address.replace(/^静岡県/, ""), href:"/temples/" + slug + "/#visit" };
+}
+const iwata = [
+  {
+    ...local("ioji-kamada", "sanmon-front"),
+    name:"醫王寺（医王寺）", event:"お彼岸醫王寺会", info:"https://www.iouji.net/event/",
+    note:"例年、春分の日に落語会などを開きます。檀家以外の方も参加できます。2027年の開演時刻や演目、チケットの要否はお寺へ。"
+  },
+  {
+    ...local("renjoji-shingai", "sanmon-view-to-hondo"),
+    name:"連城寺", event:"春の彼岸会法要", info:"https://iwata-renjyoji.com/event/",
+    note:"年間行事では春分の日の午前9時から法要を営み、法要後のお墓参りを勧めています。2027年の参列対象と集合時刻、申し込みの要否はお寺にお確かめください。"
+  }
+];
+const checklist = [
+  ["行き先と待ち合わせ場所", "霊園名、区画番号、入口を家族で共有"],
+  ["手桶とひしゃく", "水場と貸し出しの有無を確認"],
+  ["掃除道具", "軍手、柔らかい布、小さなほうき"],
+  ["お花とお供え物", "墓地の決まりに合わせて用意"],
+  ["お線香と火をつける道具", "火気の使用が認められている場合に"],
+  ["持ち帰り用の袋", "枯れた花やごみ、飲食物の片付けに"]
+];
+const city = "https://www.city.iwata.shizuoka.jp/shisetsu_guide/kurashi/bochi/";
+const cemeteries = [
+  { id:1003199, name:"緑ケ丘霊園", address:"西貝塚3557-2外", parking:33, bus:"わかば台団地入口 または 磐田学園前", walk:5 },
+  { id:1003195, name:"八王子霊園", address:"小島30外", parking:61, bus:"千手堂 または 万正寺入口", walk:10 },
+  { id:1003197, name:"福田霊園", address:"大原3560-13外", parking:20, bus:"大原団地", walk:15 },
+  { id:1003198, name:"竜愛霊園", address:"飛平松29-1外", parking:8, bus:"中平松東", walk:15 },
+  { id:1003192, name:"駒場霊園", address:"駒場4916-10外", parking:34, bus:"駒場", walk:30 },
+  { id:1003194, name:"池田霊園", address:"池田57-4外", parking:5, bus:"長森", walk:30 },
+  { id:1003196, name:"富里霊園", address:"富里437-1外", parking:10, bus:"弘法入口", walk:10 },
+  { id:1003191, name:"加茂西霊園", address:"加茂1149外", parking:5, bus:"気賀坂", walk:30 },
+];
+const structuredData = [
+  {
+    "@context":"https://schema.org", "@type":"Article", headline:haruHigan.title, description:haruHigan.description,
+    mainEntityOfPage:url, datePublished:haruHigan.updated, dateModified:haruHigan.updated,
+    image:new URL(cover, url).href, inLanguage:"ja", publisher:{"@id":"https://www.fujigaoka-service.co.jp/#organization"}
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement:[["ホーム","/"],["特集・読みもの","/tokushu/"],[haruHigan.title,url]].map(([name,href],i)=>({
+      "@type":"ListItem", position:i+1, name, item:new URL(href,url).href
+    }))
+  }
+];
+---
+<BaseLayout title="2027年 春のお彼岸・お墓参り特集｜磐田の市営霊園・持ち物と彼岸会｜ATAWI TEMPLE"
+  description={haruHigan.description} ogImage={cover} ogType="article"
+  publishedTime={haruHigan.updated} modifiedTime={haruHigan.updated} structuredData={structuredData}>
+  <article class="spring">
+    <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a>　›　<a href="/tokushu/">特集・読みもの</a>　›　春彼岸</nav>
+    <div class="front">
+      <div class="copy">
+        <p class="kicker">2027年　磐田の春</p>
+        <h1>春のお彼岸<span>お墓参りガイド</span></h1>
+        <p class="range">3月18日<small>（木）</small>〜24日<small>（水）</small></p>
+        <p>中日は<strong>3月21日（日・春分の日）</strong>です。<br />翌22日（月）は振替休日です。</p>
+      </div>
+      <img src={cover} width="1536" height="1024" fetchpriority="high" alt="春の花が咲くお寺へ二人でお参りに向かう様子と、手桶や供花を描いた水彩の挿絵" />
+    </div>
+    <nav class="jump" aria-label="春彼岸特集の目次">
+      <a href="#days">お彼岸の7日間</a>
+      <a href="#checklist">持ち物とお参り</a>
+      <a href="#iwata">市営霊園の地図</a>
+      <a href="#temples">お寺の彼岸会</a>
+    </nav>
+
+    <section id="days">
+      <h2>お墓参りはいつ行く？</h2>
+      <p>春のお彼岸は、春分の日を中日（ちゅうにち）として、その前後3日ずつを合わせた7日間です。<br />
+        土日祝がお休みなら、<strong>3月20日（土）から22日（月）までの3連休</strong>が、家族で集まりやすい日程です。</p>
+      <p class="hint">日付を選ぶと、お墓参りの終日予定（.ics）をダウンロードできます。</p>
+      <div class="week">
+        {days.map(({date, day, weekday, label}) => (
+          <a href={path + date + ".ics"} download={date + ".ics"} class:list={{saturday:day === 20, equinox:day === 21, holiday:day === 22}}
+             aria-label={"3月"+day+"日（"+weekday+"）"+label+" お墓参りの予定を保存（.ics）"}>
+            <time datetime={"2027-03-" + day}><b>{day}</b>日<span>（{weekday}）</span></time>
+            <strong>{label}</strong>
+            <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3V7M17 3V7M3 10H21M9 15.5H15M12 12.5V18.5"/>
+            </svg>
+          </a>
+        ))}
+      </div>
+      <p class="note">ファイルをカレンダーアプリで開き、予定を追加してください。法要への参加を希望する方は、各寺に申し込みの要否をご確認ください。</p>
+    </section>
+
+    <section id="checklist">
+      <h2>お墓参りの持ち物と準備</h2>
+      <p>久しぶりに家族で行くときは、お墓の場所を知っている人に区画番号や目印を聞いておくと安心です。</p>
+      <form class="packing" data-packing>
+        <div class="pack-head">
+          <h3>出かける前のチェック</h3>
+          <output aria-live="polite" hidden></output>
+          <button type="reset">チェックを外す</button>
+        </div>
+        <div class="items">
+          {checklist.map(([task, detail])=>(
+            <label><input type="checkbox" /><span><strong>{task}</strong><small>{detail}</small></span></label>
+          ))}
+        </div>
+      </form>
+      <h3 class="steps-heading">お墓に着いたら</h3>
+      <ol class="steps">
+        <li><strong>お墓の周りを整える</strong>手を合わせ、古い花や落ち葉を集めます。花立てを洗い、傷みやすいところは柔らかい布でそっと拭きます。</li>
+        <li><strong>お花を供えて手を合わせる</strong>ご家族やお寺の習わしに沿ってお参りしましょう。故人の好きだったものや、最近の出来事を家族で話す時間にもなります。</li>
+        <li><strong>帰る前にもう一度確認</strong>火を使ったら、完全に消えたことを確かめます。飲食物やごみを持ち帰り、借りた手桶やひしゃくを元の場所に戻します。</li>
+      </ol>
+      <p class="note">火気やお供え物の扱いは墓地ごとに異なります。現地の掲示と管理者の案内に従ってください。<a href="/blog/20260915-ohaka-osonae-mochikaeri-iwata/">お供え物の持ち帰り方を読む</a></p>
+    </section>
+
+    <section id="iwata">
+      <h2>磐田市の市営霊園へ行く</h2>
+      <p><a href="https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/juutaku_pet_seikatsu/bochi/1001525.html">磐田市の市営墓地一覧</a>にある8か所です。霊園名から市の施設案内へ、「地図」からGoogleマップへ移動できます。</p>
+      <div class="places">
+        {cemeteries.map(c=>(
+          <div class="place">
+            <div>
+              <h3><a href={city+c.id+".html"}>{c.name}</a></h3>
+              <p>磐田市{c.address}</p>
+            </div>
+            <a class="map" href={map("磐田市"+c.address.replace("外",""), c.name)} aria-label={c.name+"の地図（Googleマップ）"}>地図 ↗</a>
+            <p class="route"><b>駐車場 {c.parking}台</b><span>「{c.bus}」から徒歩{c.walk}分</span></p>
+          </div>
+        ))}
+      </div>
+      <p class="note">駐車台数とバス停からの徒歩時間は市の施設ガイド掲載値です。空き状況は当日変わります。出発前に<a href="https://bus.entetsu.co.jp/search/timetable/">遠鉄バスの時刻表</a>で往復の便をご確認ください。</p>
+      <p>市営霊園についてのお問い合わせ　磐田市 環境課 生活環境グループ　<a href="tel:0538372702">0538-37-2702</a></p>
+    </section>
+
+    <section id="temples">
+      <h2>お寺の彼岸会に参加するには</h2>
+      <p>彼岸会（ひがんえ）は、お彼岸にお寺で営む法要です。お墓参りとあわせて参列する方は、受付の時刻や申し込み方法を先に確認しましょう。</p>
+      <h3 class="steps-heading">磐田市内の年間行事</h3>
+      <p>次の2寺は例年のご案内です。2027年の詳しい開催内容は各寺へお問い合わせください。</p>
+      <div class="local">
+        {iwata.map(t=>(
+          <div>
+            <img src={t.photo.src} width="800" height="600" alt={t.photo.alt} loading="lazy" />
+            <h4>{t.name}<span>{t.event}</span></h4>
+            <p>{t.note}</p>
+            <p class="address">{t.address}　<a href={"tel:"+t.phone}>{t.phone}</a></p>
+            <div class="links"><a href={t.info}>公式の年間行事</a><a href={t.href}>{t.name}への行き方</a></div>
+          </div>
+        ))}
+      </div>
+      <div class="near">
+        <p class="kicker">2027年の発表あり　要申込</p>
+        <h3>浜松市・頭陀寺<span>3月21日（日・祝）</span></h3>
+        <dl>
+          <div><dt>午前10時</dt><dd>春彼岸会</dd></div>
+          <div><dt>午後1時30分</dt><dd>ペット彼岸会</dd></div>
+        </dl>
+        <p>どちらも申し込みが必要です。締切や費用は頭陀寺にお尋ねください。</p>
+        <p class="address">浜松市中央区頭陀寺町214　<a href="tel:0534638170">053-463-8170</a></p>
+        <div class="links">
+          <a href="https://zudaji.or.jp/category/news/令和九丁未年　頭陀寺　年中行事/">令和9年の行事</a>
+          <a href="https://zudaji.or.jp/about/#m03">3月の法要と申込要否</a>
+          <a href="https://zudaji.or.jp/inquiry/">お寺に問い合わせる</a>
+          <a href={map("浜松市中央区頭陀寺町214","頭陀寺")}>頭陀寺の地図</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="references" aria-label="確認日と関連ページ">
+      <h2>暦とお参りの参考資料</h2>
+      <p>確認日　<time datetime={haruHigan.updated}>2026年12月29日</time></p>
+      <div class="links">
+        <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html">国立天文台の暦要項</a>
+        <a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府の祝日・休日</a>
+        <a href="https://www.iouji.net/knowledge/20150817187/">醫王寺「お彼岸について」</a>
+        <a href="https://jodo.or.jp/event/spr-higane/">浄土宗「春季彼岸会」</a>
+        <a href="https://www.tendai.or.jp/qa/05.html">天台宗のお墓参りの作法</a>
+      </div>
+      <nav class="links" aria-label="関連ページ">
+        <a href="/calendar/?month=3">3月の行事カレンダー</a>
+        <a href="/tokushu/setsubun-2027/">2027年 節分・豆まき</a>
+        <a href="/tokushu/">特集・読みもの一覧</a>
+      </nav>
+    </aside>
+  </article>
+</BaseLayout>
+
+<script>
+  const packing = document.querySelector<HTMLFormElement>("[data-packing]");
+  if (packing) {
+    const checks = [...packing.querySelectorAll("input")];
+    const count = packing.querySelector("output")!;
+    const update = () => {
+      count.textContent = checks.filter(input => input.checked).length + " / " + checks.length + " 項目";
+      count.hidden = false;
+    };
+    packing.addEventListener("change", update);
+    packing.addEventListener("reset", () => requestAnimationFrame(update));
+    window.addEventListener("pageshow", update);
+    update();
+  }
+</script>
+
+<style>
+  .spring {
+    --pine:#233f35;--rose:#923b54;--line:#dbd1c1;--ivory:#fffdf7;
+    --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif;
+    max-width:1164px;margin:auto;padding:0 28px 48px;line-height:1.85;color:#322f29;
+  }
+  .spring :is(h1,h2,h3,h4,p,dl,dd,ol){margin:0}
+  .spring :is(h1,h2,h3,h4){font-family:var(--serif);line-height:1.45;color:var(--pine);text-wrap:balance}
+  .spring h2{font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:.03em;margin-bottom:13px}
+  .spring h3,.spring h4{font-size:clamp(1.25rem,2vw,1.53rem)}
+  .spring a{color:#255444;text-underline-offset:4px}
+  .spring a[href^="tel:"]{white-space:nowrap}
+  .spring :focus-visible{outline:3px solid #2366a1;outline-offset:3px}
+  .spring :target{scroll-margin-top:18px}
+  .crumbs{display:block;padding:14px 0;font-size:.87rem;color:#625640}
+  .front{display:grid;grid-template-columns:45% 55%;background:linear-gradient(125deg,#f4dfe0,#fff8ed 52%)}
+  .copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px clamp(25px,4vw,56px)}
+  .kicker{color:var(--rose);font:700 .98rem/1.6 var(--serif);letter-spacing:.15em;display:flex;align-items:center;gap:12px}
+  .kicker::before{content:"";width:33px;height:1px;background:currentColor}
+  .front h1{font-size:clamp(2.3rem,4.6vw,3.8rem);line-height:1.32;letter-spacing:.09em;margin:16px 0 22px}
+  .front h1 span{display:block;font-size:.69em;letter-spacing:.08em;margin-top:5px}
+  .front .range{border-block:1px solid #d1aaa2;padding:10px 0 9px;margin-bottom:14px;color:var(--rose);font:700 clamp(1.2rem,2.1vw,1.67rem)/1.45 var(--serif)}
+  .range small{font-size:.72em}
+  .front img{width:100%;height:100%;object-fit:cover;object-position:47% 50%}
+  .jump{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--pine)}
+  .jump a{display:flex;align-items:center;justify-content:center;gap:12px;padding:15px 0;color:white;text-decoration:none;font-weight:bold}
+  .jump a+a{border-left:1px solid #ffffff48}
+  .jump a::after{content:"";width:7px;height:7px;transform:translateY(-2px) rotate(45deg);border:solid #edcf98;border-width:0 2px 2px 0}
+  .jump a:is(:hover,:focus-visible){background:#396051;text-decoration:underline}
+  .spring section,.references{padding:42px 0}
+  .spring section+section,.references{border-top:1px solid var(--line)}
+  .spring section>h2::before{display:block;content:"";background:var(--rose);width:38px;height:3px;margin-bottom:12px}
+  .spring p+p,.local h4+p{margin-top:9px}
+  .spring .hint{font-size:.94rem;margin-top:20px;font-weight:650;color:var(--pine)}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+  .week a{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:5px;text-decoration:none;border:1px solid var(--line);color:var(--pine);background:var(--ivory);padding:12px 0 13px;line-height:1.5}
+  .week time{font-size:.94rem;white-space:nowrap}
+  .week time b{font:700 1.78rem/1.45 var(--serif)}
+  .week strong{font-size:clamp(.78rem,1.25vw,.94rem)}
+  .week svg{margin-top:4px}
+  .week .saturday{color:#254f7a}
+  .week .holiday{background:#fff2f2;color:var(--rose)}
+  .week .equinox{background:var(--rose);color:white;border-color:var(--rose)}
+  .week a:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px currentColor}
+  .spring .note,.address{font-size:.92rem;color:#605442}
+  .packing{margin-top:21px;padding:22px 26px;background:var(--ivory);border-block:1px solid var(--line)}
+  .pack-head,.links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px}
+  .pack-head h3{margin-right:auto}
+  .pack-head output{font-weight:bold;color:var(--pine);font-variant-numeric:tabular-nums}
+  .pack-head button,.spring .map{color:var(--pine);background:transparent;border:1px solid #91a69c;border-radius:4px;padding:7px 13px;font-size:.9rem;font-weight:650;text-decoration:none;cursor:pointer}
+  .pack-head button:hover,.spring .map:hover{background:#e6eee5}
+  .items,.places,.local{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:18px}
+  .items label{display:flex;align-items:center;gap:16px;padding:14px 0;cursor:pointer;border-top:1px dashed var(--line)}
+  .items input{flex:none;margin:0;width:24px;height:24px;accent-color:var(--pine);cursor:pointer}
+  .items small{font-size:.9rem;display:block;color:#625742}
+  .items input:checked+span strong{text-decoration:line-through;color:#56684f}
+  .spring .steps-heading{margin:30px 0 10px}
+  .spring .steps{display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;gap:26px;margin:20px 0;counter-reset:step}
+  .steps li{counter-increment:step}
+  .steps strong{display:block;color:var(--pine);font-size:1.08rem;margin-bottom:6px}
+  .steps strong::before{content:"0" counter(step);color:var(--rose);font-family:var(--serif);margin-right:10px}
+  .places{border-bottom:1px solid var(--line);margin-bottom:14px}
+  .place{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 16px;padding:21px 0;border-top:1px solid var(--line)}
+  .place h3{font-size:1.35rem}
+  .place p{font-size:.92rem}
+  .route{display:flex;flex-wrap:wrap;gap:3px 12px;grid-column:1/-1}
+  .route b{color:var(--rose)}
+  .local{gap:32px}
+  .local img{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover;margin-bottom:16px}
+  .local span,.near h3 span{display:inline-block;color:var(--rose);font-size:.77em;margin-left:.8em}
+  .links{margin-top:14px;font-size:.95rem}
+  .near{background:#f9eae7;margin-top:30px;padding:24px 30px}
+  .near h3{margin:10px 0}
+  .near dl{display:flex;flex-wrap:wrap;gap:10px 30px;padding:12px 0;margin:10px 0;border-block:1px solid #d5b8af}
+  .near dl div{display:flex;gap:14px;font-weight:bold}
+  .near dt{color:var(--rose)}
+  .references{font-size:.92rem;padding-bottom:0}
+  .references h2{font-size:1.35rem}
+  .references nav{margin-top:20px;font-weight:bold}
+  @media(max-width:920px){
+    .copy{padding:20px}
+    .front h1{margin:8px 0 14px}
+    .copy p:last-child{font-size:.9rem}
+    .week time span{display:block}
+    .steps strong{font-size:1rem}
+  }
+  @media(max-width:760px){
+    .spring{padding:0 16px 30px;font-size:.96rem;line-height:1.75}
+    .crumbs{font-size:.79rem;padding:11px 0}
+    .front{grid-template-columns:1fr}
+    .front img{height:auto;aspect-ratio:1.85;object-position:50% 55%}
+    .copy{align-items:center;text-align:center;padding:22px 10px 18px}
+    .copy .kicker::after{content:"";background:currentColor;height:1px;width:33px}
+    .front h1{font-size:clamp(2rem,9vw,2.55rem)}
+    .front .range{font-size:1.32rem;padding:7px 0;margin-bottom:10px}
+    .jump{grid-template-columns:1fr 1fr;font-size:.89rem}
+    .jump a{padding:11px 0;gap:8px}
+    .jump a:nth-child(3){border-left:none}
+    .jump a:nth-child(n+3){border-top:1px solid #ffffff48}
+    .spring section,.references{padding:30px 0}
+    .spring h2{letter-spacing:0;font-size:clamp(1.21rem,5.45vw,1.56rem)}
+    .week{grid-template-columns:1fr;gap:3px}
+    .week a{display:flex;gap:14px;padding:7px 14px;align-items:center}
+    .week time b{font-size:1.35rem}
+    .week time span{display:inline}
+    .week strong{font-size:.88rem}
+    .week svg{margin:0 0 0 auto}
+    .items,.places,.local,.spring .steps{grid-template-columns:1fr}
+    .packing,.near{padding:16px}
+    .pack-head h3{width:100%;margin-bottom:4px}
+    .pack-head button{margin-left:auto}
+    .items label{gap:12px}
+    .items small,.place p,.address,.spring .note{font-size:.87rem}
+    .spring .steps{gap:18px}
+    .place{gap:5px 9px;padding:16px 0}
+    .route{display:grid}
+    .near h3 span,.local h4 span{display:block;margin:4px 0 0}
+    .kicker{letter-spacing:.09em;font-size:.89rem}
+    .near dl{display:grid}
+    .near dt{min-width:6em}
+    .links{gap:10px 16px;font-size:.9rem}
+  }
+</style>
