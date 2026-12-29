@@ -20,7 +20,7 @@
 - 特集・読みもの（11本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（191本）
+## ブログ｜大石浩之のお寺ノート（192本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 浜名湖七福神の限定御朱印は7寺で3,500円｜2月28日まで（2026-12-30）: https://temple.atawi.link/blog/20261230-hamanako-shichifukujin-goshuin-iwata/
 - 大洞院の除夜の鐘は23時30分整理券｜駐車50台無料（2026-12-29）: https://temple.atawi.link/blog/20261229-daitoin-joya-sanganichi-iwata/
 - 舘山寺の除夜の鐘は23時40分｜駐車は30分無料（2026-12-28）: https://temple.atawi.link/blog/20261228-kanzanji-joya-chushajo-iwata/
 - 方広寺は12月27日から5日拝観休止｜元日入山無料（2026-12-27）: https://temple.atawi.link/blog/20261227-houkouji-haikan-kyushi-iwata/
@@ -48,7 +49,6 @@
 - 五重塔とは｜心柱と相輪、磐田の七重塔跡の大きさ（2026-12-14）: https://temple.atawi.link/blog/20261214-gojunoto-iwata/
 - 七堂伽藍とは｜寺の7つの建物と禅・奈良の並べ方（2026-12-13）: https://temple.atawi.link/blog/20261213-shichido-garan-iwata/
 - 鐘楼とは｜梵鐘を吊す建物の見方と名鐘楼（2026-12-12）: https://temple.atawi.link/blog/20261212-shoro-iwata/
-- 御朱印とは｜納経の証と参拝の記録、いただき方（2026-12-11）: https://temple.atawi.link/blog/20261211-goshuin-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2026-12-29 時点・全933ページ）
+（2026-12-30 時点・全934ページ）
