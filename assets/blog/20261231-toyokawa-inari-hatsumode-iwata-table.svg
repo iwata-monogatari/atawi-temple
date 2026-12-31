@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#f7f2e7"/>
+<text x="60" y="70" font-size="40" font-weight="bold" fill="#2b2b2b">豊川稲荷：大駐車場は1時間500円・上限なし</text>
+<g font-size="30" fill="#2b2b2b">
+<text x="60" y="150">2026年12月24日から（旧料金は1台600円）</text>
+<text x="60" y="230">1時間</text><rect x="320" y="202" width="125" height="34" fill="#8a5a3b"/><text x="470" y="230">500円</text>
+<text x="60" y="310">2時間</text><rect x="320" y="282" width="250" height="34" fill="#8a5a3b"/><text x="595" y="310">1,000円</text>
+<text x="60" y="390">3時間</text><rect x="320" y="362" width="375" height="34" fill="#8a5a3b"/><text x="720" y="390">1,500円</text>
+<text x="60" y="470">4時間</text><rect x="320" y="442" width="500" height="34" fill="#8a5a3b"/><text x="845" y="470">2,000円</text>
+<text x="60" y="530" font-size="26">ご祈祷を受けた人は無料／駐車券の紛失は5,000円</text>
+</g></svg>
