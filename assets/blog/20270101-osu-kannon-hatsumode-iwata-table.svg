@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#f7f2e7"/>
+<text x="60" y="70" font-size="40" font-weight="bold" fill="#2b2b2b">大須駐車場：休日は30分300円</text>
+<g font-size="30" fill="#2b2b2b">
+<text x="60" y="150">三が日は休日料金（平日は最大1,000円）</text>
+<text x="60" y="230">1時間</text><rect x="320" y="202" width="150" height="34" fill="#8a3b2e"/><text x="495" y="230">600円</text>
+<text x="60" y="310">2時間</text><rect x="320" y="282" width="300" height="34" fill="#8a3b2e"/><text x="645" y="310">1,200円</text>
+<text x="60" y="390">3時間</text><rect x="320" y="362" width="450" height="34" fill="#8a3b2e"/><text x="795" y="390">1,800円</text>
+<text x="60" y="470">4時間</text><rect x="320" y="442" width="600" height="34" fill="#8a3b2e"/><text x="945" y="470">2,400円</text>
+<text x="60" y="530" font-size="26">閉門は午後10時〜午前7時／大須観音に駐車場なし</text>
+</g></svg>

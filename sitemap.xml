@@ -142,7 +142,12 @@
   </url>
   <url>
     <loc>https://temple.atawi.link/blog/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://temple.atawi.link/blog/20270101-osu-kannon-hatsumode-iwata/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
