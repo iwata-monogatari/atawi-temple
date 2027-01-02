@@ -20,7 +20,7 @@
 - 特集・読みもの（11本）: https://temple.atawi.link/tokushu/
 - 研究論文（343本）: https://temple.atawi.link/research/
 
-## ブログ｜大石浩之のお寺ノート（194本）
+## ブログ｜大石浩之のお寺ノート（195本）
 
 - 一覧: https://temple.atawi.link/blog/
 - RSS: https://temple.atawi.link/feed.xml
@@ -29,6 +29,7 @@
 
 データベース本体が運営組織名義の事実の整理であるのに対し、ブログは大石浩之個人の署名記事です。現場で見たことと本人の判断を含みます。
 
+- 成田山の市営駐車場は1月12日まで閉鎖｜東和田400円（2027-01-02）: https://temple.atawi.link/blog/20270102-naritasan-shinshoji-hatsumode-iwata/
 - 大須観音は駐車場なし｜市営は休日30分300円（2027-01-01）: https://temple.atawi.link/blog/20270101-osu-kannon-hatsumode-iwata/
 - 豊川稲荷の駐車は1時間500円｜本殿拝観は予約制（2026-12-31）: https://temple.atawi.link/blog/20261231-toyokawa-inari-hatsumode-iwata/
 - 浜名湖七福神の限定御朱印は7寺で3,500円｜2月28日まで（2026-12-30）: https://temple.atawi.link/blog/20261230-hamanako-shichifukujin-goshuin-iwata/
@@ -48,7 +49,6 @@
 - 合格祈願はいつ受ける｜共通テスト31日前の逆算（2026-12-16）: https://temple.atawi.link/blog/20261216-goukaku-kigan-iwata/
 - 2027年の厄年は誰｜法多山・油山寺の祈祷料（2026-12-15）: https://temple.atawi.link/blog/20261215-yakudoshi-2027-iwata/
 - 磐田・袋井の除夜の鐘2026｜法多山・可睡斎・油山寺の確認先（2026-12-15）: https://temple.atawi.link/blog/20261215-joya-no-kane-iwata/
-- 五重塔とは｜心柱と相輪、磐田の七重塔跡の大きさ（2026-12-14）: https://temple.atawi.link/blog/20261214-gojunoto-iwata/
 
 ## 家族向けの無料ツール
 
@@ -73,4 +73,4 @@
 
 - https://temple.atawi.link/llms-full.txt
 
-（2027-01-01 時点・全936ページ）
+（2027-01-02 時点・全937ページ）
